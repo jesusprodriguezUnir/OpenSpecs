@@ -37,7 +37,7 @@ Documentación de proyecto (léela cuando el change lo requiera, no entera en ca
 ## Spec-driven development (OpenSpec)
 - Todo cambio de comportamiento pasa por un change (`/opsx:propose` o `/roadmap-propose NN`).
 - NUNCA edites `openspec/specs/` por iniciativa propia: solo cambia mediante `/opsx:archive` o `/opsx:sync` (la sincronización edita las specs principales; por eso `.claude/settings.json` pide confirmación en esa ruta en lugar de denegarla).
-- Cada Scenario debe tener un test cuyo nombre contenga `Scenario: <nombre>`.
+- Cada Scenario debe tener un test cuyo nombre contenga `Scenario: <nombre>`. La CI lo exige con `npm run scenarios:check`; los huecos heredados están en `tests/escenarios-sin-test.json`, que solo puede menguar: no añadas entradas, escribe el test.
 - Nombre del change = nombre de la rama = `wNN-<slug>` (roadmap) o `fix-<slug>` / `chore-<slug>`.
 - Cambios solo editoriales: sin change, PR con etiqueta `no-spec`.
 - Tras `/opsx:apply`, usa el subagente `spec-verifier` antes de archivar.

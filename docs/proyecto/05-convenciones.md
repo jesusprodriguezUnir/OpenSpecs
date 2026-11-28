@@ -33,6 +33,7 @@
 
 - Cada Scenario → un test (Playwright o Vitest) cuyo nombre contenga el nombre del Scenario, para que `spec-verifier` lo encuentre por búsqueda.
   - `test('Scenario: Ruta inexistente muestra 404 propia', …)`
+- La CI lo comprueba de forma determinista (`npm run scenarios:check`, job `escenarios`). Los escenarios heredados sin test están en `tests/escenarios-sin-test.json`; la lista solo puede menguar: al escribir el test de uno, se quita en el mismo commit.
 - Los tests E2E corren contra `astro build && astro preview`, no contra `astro dev`.
 
 ## Definition of Done

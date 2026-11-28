@@ -1,0 +1,22 @@
+{
+	"despliegue": [
+		"Preview por PR"
+	],
+	"landing": [
+		"Cada bloque enlaza a una guía existente",
+		"Comando inexistente detectado",
+		"Comandos /opsx documentados",
+		"Contenido como texto y no como imagen",
+		"Cuatro bloques en orden",
+		"Cuatro pasos en orden",
+		"Cursor visible al terminar",
+		"Iconos decorativos ocultos a tecnologías de apoyo",
+		"Infografía tras el bloque de tres frases",
+		"Ninguna animación infinita en la landing",
+		"Sin desbordamiento horizontal a 360 px",
+		"Sin referencias a un stack concreto",
+		"Terminal oculta a tecnologías de apoyo",
+		"Terminal visible con JavaScript desactivado",
+		"Tres frases bajo el encabezado"
+	]
+}

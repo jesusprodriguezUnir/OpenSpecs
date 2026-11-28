@@ -15,7 +15,8 @@
     "links": "node scripts/links.mjs",
     "snapshot:openspec": "node scripts/openspec-help-snapshot.mjs",
     "manual:pdf": "node scripts/manual-pdf.mjs",
-    "manual:check": "node scripts/manual-check.mjs"
+    "manual:check": "node scripts/manual-check.mjs",
+    "scenarios:check": "node scripts/scenario-coverage.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.4",
