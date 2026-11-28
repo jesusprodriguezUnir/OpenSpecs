@@ -20,6 +20,9 @@ pnpm-debug.log*
 # macOS-specific files
 .DS_Store
 
+# Libros de referencia con derechos reservados (no redistribuir)
+docs/desarrollo-agentico-de-software-basado-en-especificaciones.pdf
+
 # Claude Code (preferencias personales)
 .claude/settings.local.json
 

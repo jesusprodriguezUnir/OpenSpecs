@@ -18,4 +18,4 @@
 ## 4. Cierre
 
 - [x] 4.1 `npm run scenarios:check`, `npm run test:unit`, `npx astro check` y `openspec validate --all --strict --no-interactive` en verde
-- [ ] 4.2 Ratificar el delta de `calidad`, pasar `spec-verifier` y archivar el change en esta PR (commit propio)
+- [x] 4.2 Ratificar el delta de `calidad`, pasar `spec-verifier` y archivar el change en esta PR (commit propio)

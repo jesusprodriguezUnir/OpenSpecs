@@ -247,6 +247,14 @@ previews por PR. Escenarios sobre las cabeceras observables en la respuesta.
 
 ---
 
+## 19 · `w19-migracion-openspec-2`
+
+**Objetivo**: migrar el sitio y el repositorio a OpenSpec 2.x (los comandos `/opsx:*` desaparecen en 2.0.0 y se sustituyen por skills en `.agents/skills/`). Depende de decidir qué pasa con los changes abiertos (w11, w16, w18).
+
+**Prompt**: ver `openspec/changes/w19-migracion-openspec-2/proposal.md`.
+
+---
+
 ## Backlog v2 (sin priorizar)
 
 - Versión en inglés (i18n Starlight).
