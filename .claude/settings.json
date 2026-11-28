@@ -31,7 +31,9 @@
       "Bash(git push:*)",
       "Bash(git commit:*)",
       "Edit(./openspec/specs/**)",
-      "Write(./openspec/specs/**)"
+      "Write(./openspec/specs/**)",
+      "Edit(./tests/escenarios-sin-test.json)",
+      "Write(./tests/escenarios-sin-test.json)"
     ],
     "deny": [
       "Read(./.env)",

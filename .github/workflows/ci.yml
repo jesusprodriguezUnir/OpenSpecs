@@ -30,6 +30,17 @@ jobs:
       - run: npm i -g @fission-ai/openspec@${{ env.OPENSPEC_VERSION }}
       - run: openspec validate --all --strict --no-interactive
 
+  escenarios:
+    name: Cobertura de escenarios
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Cada Scenario de openspec/specs/ necesita un test; los huecos conocidos están en tests/escenarios-sin-test.json.
+      - run: npm run scenarios:check
+
   build:
     name: Check y build
     runs-on: ubuntu-latest

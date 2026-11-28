@@ -54,6 +54,12 @@ describe('calidad: workflow de CI', () => {
 		expect(playwrightConfig).not.toMatch(/astro dev|npm run dev/);
 	});
 
+	test('Scenario: Job de cobertura de escenarios en CI', () => {
+		const escenarios = job('escenarios');
+		expect(escenarios).toContain('npm run scenarios:check');
+		expect(escenarios).not.toContain('needs:');
+	});
+
 	test('Scenario: Un fallo no oculta a los demás jobs', () => {
 		expect(ci).not.toContain('continue-on-error');
 		expect(ci).not.toContain('fail-fast');

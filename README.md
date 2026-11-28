@@ -22,6 +22,7 @@ Guía web en español para aprender a usar [OpenSpec](https://openspec.dev) desd
 | `npm run test` | Unitarios y después E2E |
 | `npm run links` | Enlaces internos de `dist/` (requiere `npm run build` y lychee) |
 | `openspec validate --all --strict` | Valida specs y changes |
+| `npm run scenarios:check` | Cada Scenario de `openspec/specs/` tiene un test (línea base en `tests/escenarios-sin-test.json`) |
 
 ## Comprobar enlaces
 
