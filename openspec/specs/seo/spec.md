@@ -110,7 +110,7 @@ Cada página bajo `/empieza/`, `/guias/`, `/agentes/`, `/equipo/` y `/referencia
 - **THEN** ningún JSON-LD es de tipo `TechArticle`
 
 ### Requirement: JSON-LD BreadcrumbList
-Cada página de contenido excepto la landing y la 404 SHALL incluir un JSON-LD de tipo `BreadcrumbList` cuyo primer elemento sea "Inicio" con la URL del origen, seguido de la sección y, si la página no es una página de primer nivel, de la propia página, con `position` consecutivas desde 1 y URLs absolutas. La URL de la miga de sección SHALL ser la de la primera página de la sección según el orden de la navegación lateral, nunca una ruta `/<seccion>/` inexistente. Toda URL de las migas SHALL existir en el sitio construido.
+Cada página de contenido excepto la landing y la 404 SHALL incluir un JSON-LD `BreadcrumbList` con «Inicio», la sección y, si aplica, la página, con posiciones consecutivas desde 1 y URLs absolutas existentes. La miga de sección SHALL apuntar a la primera página de la sección según el orden de la navegación lateral, nunca a una ruta `/<seccion>/` inexistente.
 
 #### Scenario: Migas de una guía
 - **WHEN** se genera el `BreadcrumbList` de `/guias/formato-de-specs/`

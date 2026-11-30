@@ -37,13 +37,13 @@ Fuentes: registro npm de `@fission-ai/openspec` (`npm view … time`), notas de 
 - **JavaScript de cliente**: ninguno nuevo.
 - **Terceros / almacenamiento**: sin cambios. Sin impacto LSSI-CE/RGPD.
 - **Dependencias**: OpenSpec CLI 2.2.0 global en CI y en local (requiere Node.js compatible; comprobar en design).
-- **Changes abiertos** (`w11`, `w16`, `w18`, `chore-cobertura-escenarios`): sus artefactos mencionan `/opsx:*`; hay que decidir si se archivan antes o se migran.
+- **Changes abiertos** (`w11`, `w16`, `w18`): no bloquean w19 (opción B). Sus artefactos siguen con `/opsx:*` hasta su archivo; w16 se reescribe a 2.x en la tarea 0.3. `chore-cobertura-escenarios` ya está archivado.
 
 ## Preguntas abiertas
 
-1. ~~¿Se archivan los changes abiertos antes o se migran en caliente?~~ **Decidido (28/11/2026)** según su avance:
-   - `w18-rediseno-visual` (24/28), `w11-legal-y-analitica` (9/10) y `chore-cobertura-escenarios` (9/10): se terminan y archivan **antes** de aplicar w19. Tras archivar w18, sus requisitos de `landing` con `/opsx:*` se migran dentro de w19.
-   - `w16-caso-completo-reservas` (0/21): no bloquea; sus artefactos se reescriben a la sintaxis 2.x antes de su `apply`.
-2. ¿Se renombra `/guias/flujo-opsx/` (p. ej. a `/guias/flujo/`) con redirección 301, o se mantiene la URL?
-3. ¿El sitio enseña solo 2.x o mantiene una nota/tabla para lectores en 1.x?
-4. ¿Se fija 2.2.0 o la última 2.x disponible en el momento del apply?
+1. ~~¿Se archivan los changes abiertos antes o se migran en caliente?~~ **Revisado (30/11/2026), opción B**: w19 no espera a `w18-rediseno-visual`, `w11-legal-y-analitica` ni `w16-caso-completo-reservas`. `chore-cobertura-escenarios` ya está archivado.
+   - Requisitos de `landing` que nombran `/opsx:*`: se migran al archivar w18, no en w19, salvo que el delta de w18 no toque ese requisito; entonces w19 añade su propio delta `MODIFIED`. Decisión por requisito en `design.md` D5.
+   - `w16-caso-completo-reservas`: sus artefactos se reescriben a la sintaxis 2.x (tarea 0.3) para que no arrastren `/opsx:*`.
+2. **Decidido (30/11/2026)**: `/guias/flujo-opsx/` conserva su URL; cambian la etiqueta del sidebar y el contenido. Sin redirección.
+3. **Decidido (30/11/2026)**: el sitio enseña solo OpenSpec 2.x. Los lectores de 1.x se atienden con la guía de migración (equivalencias, `openspec update --dry-run`, qué se borra y qué se conserva); no hay notas por página.
+4. **Decidido (30/11/2026)**: se fija 2.2.0 exacto.

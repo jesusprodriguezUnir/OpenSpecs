@@ -55,7 +55,7 @@ El repositorio SHALL versionar los artefactos del ejemplo como un proyecto OpenS
 - **THEN** el texto de cada bloque de artefacto de `/empieza/primer-cambio/` es idéntico al del fichero correspondiente de la instantánea
 
 ### Requirement: Infografía del ciclo de vida
-`/empieza/primer-cambio/` SHALL incluir, antes del paso 1, una figura con nombre accesible «Ciclo de vida de OpenSpec» que muestre, en orden, las etapas explorar, proponer, revisar, implementar, verificar y archivar, y para cada una su entrada, su salida y su criterio de «hecho». Cada comando `openspec` o `/opsx:*` que aparezca SHALL estar en la fixture de la CLI de la versión fijada.
+`/empieza/primer-cambio/` SHALL incluir, antes del paso 1, una figura con nombre accesible «Ciclo de vida de OpenSpec» que muestre, en orden, las etapas explorar, proponer, revisar, implementar, verificar y archivar, y para cada una su entrada, su salida y su criterio de «hecho». Cada comando `openspec` o `/openspec-*` que aparezca SHALL estar en la fixture de la CLI de la versión fijada.
 
 #### Scenario: Etapas en orden
 - **WHEN** se carga `/empieza/primer-cambio/`
@@ -66,7 +66,7 @@ El repositorio SHALL versionar los artefactos del ejemplo como un proyecto OpenS
 - **THEN** contiene los rótulos «Entrada», «Salida» y «Hecho cuando» con texto no vacío
 
 #### Scenario: Comando inexistente en la figura
-- **WHEN** la figura menciona un comando `/opsx:*` u `openspec` que no está en la fixture de la CLI
+- **WHEN** la figura menciona un comando `/openspec-*` u `openspec` que no está en la fixture de la CLI
 - **THEN** la comprobación falla nombrando el comando
 
 ### Requirement: Infografía de la anatomía de un change

@@ -6,7 +6,7 @@
 - La infografía de w15 (`src/components/InfografiaSdd.astro`) es HTML más CSS Grid con SVG en línea. Sus tokens de color `--ig-*` son locales a su `<style>` y no tiene `<script>`. w15 está implementado pero **sin archivar** (falta la tarea 5.2) y sus deltas no están en `openspec/specs/`.
 - El manual (`src/lib/manual-order.ts`) incluye por directorio todas las páginas de `empieza/`, así que lo que se añada al tutorial aparece en `/manual/` y obliga a regenerar `public/manual-openspec.pdf` (`calidad`: «Manual PDF al día en CI»).
 - La CLI de OpenSpec solo está instalada en el job `openspec` de `.github/workflows/ci.yml` (versión fijada en `OPENSPEC_VERSION`), no en el job de tests.
-- La fixture de la CLI (`tests/fixtures/openspec-cli-1.14.0.json`) incluye `/opsx:explore`, `/opsx:propose`, `/opsx:apply`, `/opsx:archive` y `/opsx:sync`. **No incluye `/opsx:verify`**.
+- La fixture de la CLI (`tests/fixtures/openspec-cli-2.2.0.json`) lista las skills del perfil ampliado, incluida `/openspec-verify-change`. El perfil core no instala `/openspec-verify-change`.
 - Se aplica ADR-0001: salida estática, cero JS de cliente por defecto y Starlight con Expressive Code.
 
 ## Goals / Non-Goals
@@ -27,10 +27,10 @@
 ```
 examples/reservas-demo/
 ├── captura.json                 # { openspecVersion, agent, capturedAt }
-├── propuesta/openspec/          # estado tras /opsx:propose (tareas sin marcar)
+├── propuesta/openspec/          # estado tras /openspec-propose (tareas sin marcar)
 │   ├── config.yaml
 │   └── changes/reservas-cancelacion/{.openspec.yaml, proposal.md, design.md, tasks.md, specs/reservas/spec.md}
-└── archivado/openspec/          # estado tras /opsx:archive
+└── archivado/openspec/          # estado tras /openspec-archive-change
     ├── config.yaml
     ├── specs/reservas/spec.md
     └── changes/archive/<fecha>-reservas-cancelacion/…
@@ -75,14 +75,14 @@ Para compartir la paleta, los tokens `--ig-*` pasan de `InfografiaSdd.astro` a `
 
 | Etapa | Comando o acción | Entrada | Salida | Hecho cuando |
 |---|---|---|---|---|
-| Explorar | `/opsx:explore` (opcional) | Idea o problema | Notas y alcance | El alcance cabe en un change |
-| Proponer | `/opsx:propose` | Requisito descrito | proposal, specs, design, tasks | `openspec validate <change> --strict` pasa |
+| Explorar | `/openspec-explore` (opcional) | Idea o problema | Notas y alcance | El alcance cabe en un change |
+| Proponer | `/openspec-propose` | Requisito descrito | proposal, specs, design, tasks | `openspec validate <change> --strict` pasa |
 | Revisar | Revisión humana | Artefactos del change | Change aprobado | Escenarios cubren reglas y casos límite |
-| Implementar | `/opsx:apply` | tasks.md | Código, tests y tareas marcadas | Todas las tareas `[x]` |
+| Implementar | `/openspec-apply-change` | tasks.md | Código, tests y tareas marcadas | Todas las tareas `[x]` |
 | Verificar | `openspec validate` + revisión contra specs | Código y specs | Informe sin escenarios sin cubrir | Tests en verde |
-| Archivar | `/opsx:archive` | Change verificado | Specs principales actualizadas | `openspec/specs/` refleja el cambio |
+| Archivar | `/openspec-archive-change` | Change verificado | Specs principales actualizadas | `openspec/specs/` refleja el cambio |
 
-Verificar **no** se presenta como `/opsx:verify`, porque no está en la fixture 1.14.0. El test de comandos reutiliza el helper `undocumentedCommands` que ya usa `landing.spec.ts`.
+Verificar **no** se presenta como `/openspec-verify-change` en el tutorial de perfil core, porque no está instalada en ese perfil. El test de comandos reutiliza el helper `undocumentedCommands` que ya usa `landing.spec.ts`.
 
 ### D7 · Duración y estructura de la página
 
