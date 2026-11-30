@@ -1,8 +1,8 @@
 ---
 title: "Gobierno del cambio"
 description: "Cuándo una spec manda de verdad: espectro de autoridad, verja frente a detección temprana, reparto de papeles, cierre calculado y lo que OpenSpec deja fuera."
-openspecVersion: "1.14.0"
-lastReviewed: 2026-10-30
+openspecVersion: "2.2.0"
+lastReviewed: 2026-11-30
 level: avanzado
 sidebar:
   order: 4
@@ -44,14 +44,14 @@ Mantén las tres, pero no las confundas: un verde local no protege `main`. Junto
 
 | Papel | Responsable | Ejemplo con reservas |
 |---|---|---|
-| Propone | El agente | `/opsx:propose` genera la delta spec de cancelación con sus escenarios |
+| Propone | El agente | `/openspec-propose` genera la delta spec de cancelación con sus escenarios |
 | Ratifica | Una persona | El revisor aprueba la PR de la propuesta sobre un commit concreto |
 | Comprueba | Un programa | La pipeline ejecuta el validador y el test de cada escenario |
 
 Ningún mecanismo debe permitir que el modelo ratifique su propio resultado. En la práctica, esto implica tres cosas:
 
 - **Ratificación ligada a una versión.** La aprobación es una aprobación de PR o un comentario con el commit revisado, no un «ok» en el chat.
-- **Tests aprobados protegidos.** Escribe primero los tests de los escenarios, revísalos con la propuesta y comprueba que fallan (en rojo) antes de `/opsx:apply`. En la PR, cualquier cambio posterior en esos tests se revisa aparte, para que el agente no los «ajuste» hasta que pasen.
+- **Tests aprobados protegidos.** Escribe primero los tests de los escenarios, revísalos con la propuesta y comprueba que fallan (en rojo) antes de `/openspec-apply-change`. En la PR, cualquier cambio posterior en esos tests se revisa aparte, para que el agente no los «ajuste» hasta que pasen.
 - **Specs protegidas.** `openspec/specs/` solo cambia al archivar dentro de la PR.
 
 ## El cierre se calcula, no se declara

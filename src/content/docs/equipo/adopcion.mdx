@@ -1,8 +1,8 @@
 ---
 title: "Plan de adopción y riesgos"
 description: "Plan por fases para adoptar OpenSpec en un equipo: elección del piloto, definición de hecho, métricas, riesgos con su mitigación y checklist de arranque."
-openspecVersion: "1.14.0"
-lastReviewed: 2026-10-30
+openspecVersion: "2.2.0"
+lastReviewed: 2026-11-30
 level: avanzado
 sidebar:
   order: 5
@@ -61,7 +61,7 @@ Criterio de corte: si sube la trazabilidad pero también los defectos y el tiemp
 | El agente ajusta los tests para que pasen | Tests de los escenarios escritos y revisados antes de implementar; cualquier cambio posterior en ellos se revisa en la PR |
 | El agente modifica el backlog | MCP en solo lectura y estados por automatizaciones nativas |
 | Skills de terceros que se actualizan solas | Cambian el comportamiento del agente sin revisión: instálalas como ficheros versionados y actualízalas por PR. Ver [Skills complementarias](/agentes/skills/) |
-| Solape de comandos de skills con `/opsx:*` | Selección cerrada de skills; una sola fuente para specs y tareas |
+| Solape de comandos de skills con `/openspec-*` | Selección cerrada de skills; una sola fuente para specs y tareas |
 | Versiones y tutoriales desactualizados | Versión fijada y `openspec update` controlado |
 | Rotura por actualizar OpenSpec | Versión fijada en CI y actualización en una rama dedicada |
 | Limitación del MCP remoto de Azure DevOps con Claude Code | Servidor local; revisa el estado periódicamente |

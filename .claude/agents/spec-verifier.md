@@ -1,6 +1,6 @@
 ---
 name: spec-verifier
-description: Verifica de forma independiente que la implementación de un change OpenSpec cumple sus specs. Úsalo después de /opsx:apply y antes de /opsx:archive o de abrir la PR.
+description: Verifica de forma independiente que la implementación de un change OpenSpec cumple sus specs. Úsalo después de /openspec-apply-change y antes de /openspec-archive-change o de abrir la PR.
 tools: Read, Grep, Glob, Bash
 model: opus
 ---

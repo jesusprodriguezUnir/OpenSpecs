@@ -9,6 +9,7 @@ export const siteMapSlugs = [
   "/guias/recetas/",
   "/guias/brownfield/",
   "/guias/configuracion/",
+  "/guias/migracion-2x/",
   "/agentes/claude-code/",
   "/agentes/otros/",
   "/agentes/skills/",

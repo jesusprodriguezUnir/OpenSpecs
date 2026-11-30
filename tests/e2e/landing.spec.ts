@@ -158,13 +158,13 @@ test.describe('landing', () => {
 
 	test('Scenario: Paso opcional y paso del perfil ampliado marcados', async ({ page }) => {
 		const step = (cmd: string) => cycleItems(page).filter({ has: page.locator('code', { hasText: cmd }) });
-		await expect(step('/opsx:explore')).toContainText('opcional');
-		await expect(step('/opsx:verify')).toContainText('perfil ampliado');
+		await expect(step('/openspec-explore')).toContainText('opcional');
+		await expect(step('/openspec-verify')).toContainText('perfil ampliado');
 	});
 
 	test('Scenario: Comandos /opsx de la home documentados', async ({ page }) => {
 		const text = (await page.locator('body').textContent()) ?? '';
-		expect(text).toMatch(/\/opsx:/);
+		expect(text).toMatch(/\/openspec-/);
 		expect(undocumentedCommands(text, await chatReference(page))).toEqual([]);
 	});
 
@@ -172,7 +172,7 @@ test.describe('landing', () => {
 		const home = (await page.locator('body').textContent()) ?? '';
 		const reference = await chatReference(page);
 		expect(reference.workflows).toContain('verify');
-		expect(undocumentedCommands(`${home} /opsx:deploy`, reference)).toEqual(['deploy']);
+		expect(undocumentedCommands(`${home} /openspec-deploy`, reference)).toEqual(['deploy']);
 	});
 
 	test('Scenario: Figura con nombre accesible y texto de spec', async ({ page }) => {

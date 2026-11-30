@@ -1,8 +1,8 @@
 ---
 title: "Proyectos existentes (brownfield)"
 description: "Cómo introducir OpenSpec en un proyecto existente: sin documentar todo de golpe, con un piloto acotado, cambios pequeños y los riesgos habituales mitigados."
-openspecVersion: "1.14.0"
-lastReviewed: 2026-10-04
+openspecVersion: "2.2.0"
+lastReviewed: 2026-11-30
 level: intermedio
 sidebar:
   order: 4
@@ -26,7 +26,7 @@ OpenSpec está pensado para proyectos que ya tienen código. La clave es no inte
 ## Primeros changes
 
 1. Empieza por changes **pequeños y reales**: un bugfix o una funcionalidad menor, no una épica.
-2. Antes de proponer, usa `/opsx:explore` para que el agente lea el código del área afectada.
+2. Antes de proponer, usa `/openspec-explore` para que el agente lea el código del área afectada.
 3. Revisa con atención la primera delta spec: es la que fija el estilo de las siguientes.
 4. Archiva dentro de la misma PR y comprueba que `openspec/specs/` refleja lo esperado.
 
@@ -36,7 +36,7 @@ OpenSpec está pensado para proyectos que ya tienen código. La clave es no inte
 |---|---|
 | Specs que se desactualizan respecto al código | Archive obligatorio dentro de la PR; `openspec validate` en CI. |
 | Sobrecarga de proceso en cambios triviales | Cambios editoriales o triviales sin change; receta rápida para lo pequeño. |
-| El agente inventa comportamiento que no existe | `/opsx:explore` antes de proponer y revisión humana de las specs. |
+| El agente inventa comportamiento que no existe | `/openspec-explore` antes de proponer y revisión humana de las specs. |
 | Specs demasiado ligadas a la implementación | Revisión con la checklist de [Escribir specs](/guias/formato-de-specs/). |
 | Abandono tras el piloto | Métricas sencillas y retrospectiva al cerrar el piloto. |
 

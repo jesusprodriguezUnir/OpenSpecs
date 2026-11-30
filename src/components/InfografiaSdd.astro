@@ -1,6 +1,6 @@
 ---
 // One-page summary of OpenSpec, rebuilt from the author's reference image as real text.
-// Every string cites the site page it comes from. Content: OpenSpec 1.14 (core profile).
+// Every string cites the site page it comes from. Content: OpenSpec 2.2.0 (core profile).
 type Icon = keyof typeof icons;
 type Item = { icon?: Icon; code?: string; text: string; extended?: boolean };
 type Block = {
@@ -77,20 +77,20 @@ const blocks: Block[] = [
 		],
 	},
 	{
-		title: 'El ciclo diario con /opsx',
+		title: 'El ciclo diario con OpenSpec',
 		color: 'teal',
 		icon: 'loop',
 		kind: 'steps',
 		// /referencia/comandos-chat/ (core table and «Workflows del perfil ampliado»)
 		items: [
-			{ icon: 'search', code: '/opsx:explore', text: 'Investiga el problema sin escribir artefactos ni código.' },
-			{ icon: 'docPlus', code: '/opsx:propose', text: 'Crea el change con proposal, specs, design y tasks.' },
-			{ icon: 'code', code: '/opsx:apply', text: 'Implementa las tareas y las marca al completarlas.' },
-			{ icon: 'check', code: '/opsx:verify', text: 'Comprueba que el código cumple specs, design y tasks.', extended: true },
-			{ icon: 'archive', code: '/opsx:archive', text: 'Fusiona las delta specs y archiva el change.' },
+			{ icon: 'search', code: '/openspec-explore', text: 'Investiga el problema sin escribir artefactos ni código.' },
+			{ icon: 'docPlus', code: '/openspec-propose', text: 'Crea el change con proposal, specs, design y tasks.' },
+			{ icon: 'code', code: '/openspec-apply-change', text: 'Implementa las tareas y las marca al completarlas.' },
+			{ icon: 'check', code: '/openspec-verify-change', text: 'Comprueba que el código cumple specs, design y tasks.', extended: true },
+			{ icon: 'archive', code: '/openspec-archive-change', text: 'Fusiona las delta specs y archiva el change.' },
 		],
 		links: [
-			{ href: '/guias/flujo-opsx/', label: 'Flujo /opsx' },
+			{ href: '/guias/flujo-opsx/', label: 'Flujo de OpenSpec' },
 			{ href: '/referencia/comandos-chat/', label: 'Comandos de chat' },
 		],
 	},
@@ -105,7 +105,7 @@ const blocks: Block[] = [
 			// /equipo/ci/
 			{ icon: 'shield', code: 'openspec validate --all --strict', text: 'En la pipeline de cada PR, con una versión fija de OpenSpec.' },
 			// /referencia/plantillas/ (CLAUDE.md rule) and /referencia/comandos-chat/ (sync)
-			{ icon: 'lock', code: 'openspec/specs/', text: 'Regla de oro: no se edita a mano; solo cambia con /opsx:archive o /opsx:sync.' },
+			{ icon: 'lock', code: 'openspec/specs/', text: 'Regla de oro: no se edita a mano; solo cambia con /openspec-archive-change o /openspec-sync-specs.' },
 		],
 		links: [
 			{ href: '/equipo/jira/', label: 'Jira' },
@@ -334,7 +334,7 @@ const { class: className } = Astro.props;
 		height: 1.35em;
 	}
 
-	/* Block 3: /opsx commands, one per row on narrow screens. */
+	/* Block 3: /openspec-* commands, one per row on narrow screens. */
 	.ig-steps {
 		display: grid;
 		gap: 0.6em;

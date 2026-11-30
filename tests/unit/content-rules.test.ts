@@ -118,23 +118,23 @@ describe('contenido: campo commands', () => {
 	const withCommands = (commands: unknown) => ({ ...complete, commands });
 
 	test('Scenario: Lista de comandos válida', () => {
-		expect(validateGuideFrontmatter('guias/flujo-opsx', withCommands(['/opsx:propose', '/opsx:apply']))).toEqual([]);
+		expect(validateGuideFrontmatter('guias/flujo-opsx', withCommands(['/openspec-propose', '/openspec-apply-change']))).toEqual([]);
 	});
 
 	test('Scenario: Comando con forma inválida', () => {
-		for (const bad of ['opsx:propose', '/opsx:Propose', '/opsx:', '/openspec:apply', '/opsx:apply now']) {
-			const issues = validateGuideFrontmatter('guias/flujo-opsx', withCommands(['/opsx:apply', bad]));
+		for (const bad of ['openspec-propose', '/openspec-Propose', '/openspec-', '/opsx:apply', '/openspec:apply', '/openspec-apply now']) {
+			const issues = validateGuideFrontmatter('guias/flujo-opsx', withCommands(['/openspec-apply-change', bad]));
 			expect(issues.join('\n'), bad).toMatch(/guias\/flujo-opsx.*commands/);
 		}
 	});
 
 	test('Scenario: Comando repetido', () => {
-		const issues = validateGuideFrontmatter('guias/flujo-opsx', withCommands(['/opsx:apply', '/opsx:apply']));
+		const issues = validateGuideFrontmatter('guias/flujo-opsx', withCommands(['/openspec-apply-change', '/openspec-apply-change']));
 		expect(issues.join('\n')).toMatch(/commands.*repetidos/);
 	});
 
 	test('Scenario: Lista vacía o demasiado larga', () => {
-		const nine = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i'].map((n) => `/opsx:${n}`);
+		const nine = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i'].map((n) => `/openspec-${n}`);
 		expect(validateGuideFrontmatter('guias/flujo-opsx', withCommands([])).join('\n')).toMatch(/commands/);
 		expect(validateGuideFrontmatter('guias/flujo-opsx', withCommands(nine)).join('\n')).toMatch(/commands/);
 		expect(validateGuideFrontmatter('guias/flujo-opsx', withCommands(nine.slice(0, 8)))).toEqual([]);

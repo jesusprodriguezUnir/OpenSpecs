@@ -1,8 +1,8 @@
 ---
 title: "CLI openspec"
-description: "Referencia de la CLI openspec 1.14.0 extraída de su ayuda: instalación, comandos, subcomandos y flags más usados, con variantes para PowerShell y bash."
-openspecVersion: "1.14.0"
-lastReviewed: 2026-10-04
+description: "Referencia de la CLI openspec 2.2.0 extraída de su ayuda: instalación, comandos, subcomandos y flags más usados, con variantes para PowerShell y bash."
+openspecVersion: "2.2.0"
+lastReviewed: 2026-11-30
 sidebar:
   order: 2
 ---
@@ -22,7 +22,7 @@ Requiere Node.js 20.19 o superior. Fija la versión en lugar de usar `@latest`.
 <Tabs syncKey="shell">
   <TabItem label="PowerShell">
 ```powershell title="PowerShell"
-npm install -g @fission-ai/openspec@1.14.0
+npm install -g @fission-ai/openspec@2.2.0
 openspec --version
 # Versión instalada y si hay actualización disponible
 openspec version --check
@@ -33,7 +33,7 @@ $env:OPENSPEC_TELEMETRY = "0"
   </TabItem>
   <TabItem label="bash">
 ```bash title="bash"
-npm install -g @fission-ai/openspec@1.14.0
+npm install -g @fission-ai/openspec@2.2.0
 openspec --version
 # Versión instalada y si hay actualización disponible
 openspec version --check
@@ -52,9 +52,10 @@ Opciones globales: `--no-color` desactiva el color de la salida y `-h` / `--help
 
 | Comando | Qué hace |
 |---|---|
-| `openspec init [ruta]` | Inicializa OpenSpec en el proyecto. `--tools claude` evita el asistente interactivo; `--language` fija el idioma de los artefactos nuevos; `--profile core` o `custom`; `--force` limpia ficheros legacy. |
+| `openspec init [ruta]` | Inicializa OpenSpec en el proyecto. Usa `--scope project` para no escribir en las carpetas globales de skills. `--tools claude` evita el asistente interactivo; `--language` fija el idioma de los artefactos nuevos; `--profile core` o `custom`; `--force` limpia ficheros legacy. |
 | `openspec update [ruta]` | Regenera los ficheros de instrucciones (comandos y skills) tras subir de versión. `--force` los regenera aunque estén al día. |
 | `openspec config` | Configuración global: `path`, `list`, `get`, `set`, `unset`, `reset`, `edit` y `profile`. |
+| `openspec install [version]` | Instala la CLI autónoma de OpenSpec, que funciona sin Node.js. Sin `[version]`, instala la última versión publicada. |
 | `openspec completion` | Autocompletado de la shell: `generate`, `install` y `uninstall`. |
 | `openspec version` | Versión instalada; con `--check` comprueba si hay actualización. |
 | `openspec feedback <mensaje>` | Envía feedback sobre OpenSpec; `--body` añade detalle. |
@@ -78,7 +79,7 @@ Opciones globales: `--no-color` desactiva el color de la salida y `-h` / `--help
 | Comando | Qué hace |
 |---|---|
 | `openspec schemas` | Lista los schemas de workflow disponibles. |
-| `openspec schema` | *(Experimental)* `which`, `validate`, `fork` e `init` para schemas propios. |
+| `openspec schema` | `which`, `validate`, `fork` e `init` para schemas propios. |
 | `openspec templates` | Rutas resueltas de las plantillas de cada artefacto de un schema. |
 | `openspec instructions [artefacto]` | Instrucciones enriquecidas para un artefacto, apply o archive; es lo que consultan las skills. |
 
@@ -97,7 +98,7 @@ Opciones globales: `--no-color` desactiva el color de la salida y `-h` / `--help
   <TabItem label="PowerShell">
 ```powershell title="PowerShell"
 # Inicializar sin preguntas para Claude Code
-openspec init --tools claude
+openspec init --tools claude --scope project
 # Crear un change del dominio de reservas
 openspec new change rechazo-reservas-solapadas
 # Ver estado y validar antes de la PR
@@ -110,7 +111,7 @@ openspec archive rechazo-reservas-solapadas --yes
   <TabItem label="bash">
 ```bash title="bash"
 # Inicializar sin preguntas para Claude Code
-openspec init --tools claude
+openspec init --tools claude --scope project
 # Crear un change del dominio de reservas
 openspec new change rechazo-reservas-solapadas
 # Ver estado y validar antes de la PR

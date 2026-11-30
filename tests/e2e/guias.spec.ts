@@ -7,8 +7,10 @@ const GUIAS = [
 	'/guias/recetas/',
 	'/guias/brownfield/',
 	'/guias/configuracion/',
+	'/guias/migracion-2x/',
 ];
-const NEXT_STEP = [...GUIAS.slice(1), '/agentes/claude-code/'];
+// La guía de migración es lateral: su siguiente paso es Claude Code, como el de Configuración.
+const NEXT_STEP = [...GUIAS.slice(1, 5), '/agentes/claude-code/', '/agentes/claude-code/'];
 
 // Link inside the "Siguiente paso" section, skipping Starlight's heading anchor.
 const nextStepLink = (page: import('@playwright/test').Page) =>

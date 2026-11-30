@@ -4,17 +4,17 @@
 type Step = { name: string; desc: string; note?: string; href?: string };
 
 const steps: Step[] = [
-	{ name: '/opsx:explore', note: 'opcional', desc: 'Piensa el cambio con el agente antes de escribir nada.' },
-	{ name: '/opsx:propose', desc: 'El agente redacta propuesta, delta specs, diseño y tareas.' },
+	{ name: '/openspec-explore', note: 'opcional', desc: 'Piensa el cambio con el agente antes de escribir nada.' },
+	{ name: '/openspec-propose', desc: 'El agente redacta propuesta, delta specs, diseño y tareas.' },
 	{ name: 'Revisión humana', desc: 'Lees y ajustas los artefactos antes de que se escriba código.' },
-	{ name: '/opsx:apply', desc: 'El agente implementa las tareas contra la spec acordada.' },
+	{ name: '/openspec-apply-change', desc: 'El agente implementa las tareas contra la spec acordada.' },
 	{
-		name: '/opsx:verify',
+		name: '/openspec-verify-change',
 		note: 'perfil ampliado',
 		href: '/referencia/comandos-chat/',
 		desc: 'Comprueba que la implementación cumple specs, diseño y tareas.',
 	},
-	{ name: '/opsx:archive', desc: 'Fusiona las deltas en openspec/specs/ y cierra el change.' },
+	{ name: '/openspec-archive-change', desc: 'Fusiona las deltas en openspec/specs/ y cierra el change.' },
 ];
 ---
 
@@ -28,7 +28,7 @@ const steps: Step[] = [
 						{String(i + 1).padStart(2, '0')}
 					</span>
 					<span class="nombre">
-						{s.name.startsWith('/opsx:') ? <code>{s.name}</code> : s.name}
+						{s.name.startsWith('/openspec-') ? <code>{s.name}</code> : s.name}
 						{s.note && ' '}
 						{s.note && s.href && (
 							<a class="nota" href={s.href}>
@@ -43,7 +43,7 @@ const steps: Step[] = [
 		}
 	</ol>
 	<p class="mas">
-		Más detalle en <a href="/guias/flujo-opsx/">el flujo /opsx paso a paso</a> y en
+		Más detalle en <a href="/guias/flujo-opsx/">el flujo de OpenSpec paso a paso</a> y en
 		<a href="/guias/recetas/">las recetas por tipo de cambio</a>.
 	</p>
 </section>

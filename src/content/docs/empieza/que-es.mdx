@@ -1,10 +1,10 @@
 ---
 title: "¿Qué es OpenSpec?"
 description: "OpenSpec es un framework ligero de spec-driven development: humanos y agentes de IA acuerdan qué construir antes de escribir código, y ese acuerdo vive en Git."
-openspecVersion: "1.14.0"
-lastReviewed: 2026-10-04
+openspecVersion: "2.2.0"
+lastReviewed: 2026-11-30
 level: inicio
-commands: ["/opsx:explore", "/opsx:propose", "/opsx:apply", "/opsx:archive"]
+commands: ["/openspec-explore", "/openspec-propose", "/openspec-apply-change", "/openspec-archive-change"]
 sidebar:
   order: 1
 ---
@@ -43,12 +43,12 @@ openspec/
 
 El ciclo básico se maneja con comandos en el chat del agente:
 
-`/opsx:propose` → *revisión humana* → `/opsx:apply` → `/opsx:archive`
+`/openspec-propose` → *revisión humana* → `/openspec-apply-change` → `/openspec-archive-change`
 
-Al archivar, las delta specs se fusionan en `openspec/specs/` y el cambio pasa a `openspec/changes/archive/`. Si hay incertidumbre previa, `/opsx:explore` sirve para investigar sin escribir nada.
+Al archivar, las delta specs se fusionan en `openspec/specs/` y el cambio pasa a `openspec/changes/archive/`. Si hay incertidumbre previa, `/openspec-explore` sirve para investigar sin escribir nada.
 
 <Aside type="caution" title="Novedad respecto a versiones anteriores">
-`/opsx:update` (experimental) revisa los artefactos de planificación de un cambio y los mantiene coherentes entre sí, sin tocar código. Es útil tras recibir feedback en la revisión de la propuesta.
+`/openspec-update-change` revisa los artefactos de planificación de un cambio y los mantiene coherentes entre sí, sin tocar código. Es útil tras recibir feedback en la revisión de la propuesta.
 </Aside>
 
 ## Comparativa con alternativas

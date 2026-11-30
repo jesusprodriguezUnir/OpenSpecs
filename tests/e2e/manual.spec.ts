@@ -236,7 +236,7 @@ async function manualInfographicText(page: Page): Promise<string> {
 test.describe('manual: infografía fiel a OpenSpec', () => {
 	test('Scenario: Comandos /opsx del manual documentados', async ({ page }) => {
 		const text = await manualInfographicText(page);
-		expect(text).toMatch(/\/opsx:/);
+		expect(text).toMatch(/\/openspec-/);
 		expect(undocumentedCommands(text, await chatReference(page))).toEqual([]);
 	});
 
@@ -244,12 +244,12 @@ test.describe('manual: infografía fiel a OpenSpec', () => {
 		const text = await manualInfographicText(page);
 		const reference = await chatReference(page);
 		expect(reference.workflows).toContain('verify');
-		expect(undocumentedCommands(`${text} /opsx:deploy`, reference)).toEqual(['deploy']);
+		expect(undocumentedCommands(`${text} /openspec-deploy`, reference)).toEqual(['deploy']);
 	});
 
 	test('Scenario: Comando del perfil ampliado marcado en el manual', async ({ page }) => {
 		await page.goto('/manual/');
-		const step = manualInfographic(page).locator('li', { has: page.locator('code', { hasText: '/opsx:verify' }) });
+		const step = manualInfographic(page).locator('li', { has: page.locator('code', { hasText: '/openspec-verify-change' }) });
 		await expect(step).toHaveCount(1);
 		await expect(step).toContainText('perfil ampliado');
 	});

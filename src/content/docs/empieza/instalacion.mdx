@@ -1,8 +1,8 @@
 ---
 title: "Instalación"
-description: "Instala OpenSpec 1.14.0, inicializa un repositorio con una herramienta de IA, entiende la estructura generada y conoce los comandos de terminal esenciales."
-openspecVersion: "1.14.0"
-lastReviewed: 2026-10-04
+description: "Instala OpenSpec 2.2.0, inicializa un repositorio con una herramienta de IA, entiende la estructura generada y conoce los comandos de terminal esenciales."
+openspecVersion: "2.2.0"
+lastReviewed: 2026-11-30
 level: inicio
 sidebar:
   order: 3
@@ -33,7 +33,7 @@ openspec --version
   </TabItem>
 </Tabs>
 
-También puedes instalarlo con pnpm, yarn, bun o nix. Esta web está escrita contra la versión **1.14.0**.
+También puedes instalarlo con pnpm, yarn, bun o nix. Esta web está escrita contra la versión **2.2.0**.
 
 La telemetría solo recoge el nombre del comando y la versión. En entornos corporativos conviene desactivarla; en CI ya se desactiva sola.
 
@@ -62,13 +62,13 @@ Desde la raíz del proyecto, de forma interactiva:
   <TabItem label="PowerShell">
 ```powershell
 cd MiProyecto
-openspec init
+openspec init --scope project
 ```
   </TabItem>
   <TabItem label="bash">
 ```bash
 cd MiProyecto
-openspec init
+openspec init --scope project
 ```
   </TabItem>
 </Tabs>
@@ -78,17 +78,17 @@ Para saltarte el selector, indica la herramienta con `--tools`. Es la ruta rápi
 <Tabs syncKey="shell">
   <TabItem label="PowerShell">
 ```powershell
-openspec init --tools claude
+openspec init --tools claude --scope project
 ```
   </TabItem>
   <TabItem label="bash">
 ```bash
-openspec init --tools claude
+openspec init --tools claude --scope project
 ```
   </TabItem>
 </Tabs>
 
-<Aside type="caution" title="Cambios respecto a la 1.13">
+<Aside type="caution" title="Cambios respecto a la 1.x">
 `--tools` admite más de 40 herramientas, además de los valores especiales `all` y `none`, y acepta una lista separada por comas. Ejecuta `openspec init --help` para ver los identificadores válidos de tu versión.
 </Aside>
 
@@ -105,7 +105,7 @@ Opciones útiles de `init`:
 
 ```text
 MiProyecto/
-├── .claude/                     # skills y comandos de OpenSpec (con --tools claude)
+├── .claude/                     # skills de OpenSpec (con --tools claude)
 └── openspec/
     ├── config.yaml              # contexto y reglas para la IA
     ├── specs/                   # fuente de verdad, por dominio
@@ -113,16 +113,18 @@ MiProyecto/
         └── archive/             # cambios completados
 ```
 
-Con el perfil `core` y Claude Code se generan 6 skills y 6 comandos en `.claude/`. No los edites a mano: `openspec update` los regenera y los sobrescribe.
+Con el perfil `core` y Claude Code se generan 6 skills en `.claude/skills/`. No los edites a mano: `openspec update` los regenera y los sobrescribe.
 
 <Tabs syncKey="shell">
   <TabItem label="PowerShell">
 ```powershell
+openspec update --dry-run
 openspec update
 ```
   </TabItem>
   <TabItem label="bash">
 ```bash
+openspec update --dry-run
 openspec update
 ```
   </TabItem>
@@ -130,17 +132,17 @@ openspec update
 
 ## Comandos de chat
 
-Los comandos `/opsx:*` se escriben en el chat de tu agente, no en la terminal.
+Los comandos `/openspec-*` se escriben en el chat de tu agente, no en la terminal.
 
 | Comando | Qué hace | Perfil |
 |---|---|---|
-| `/opsx:propose <nombre>` | Crea el change con proposal, delta specs, design y tasks | core |
-| `/opsx:explore` | Investiga el problema y el código sin escribir nada | core |
-| `/opsx:apply [<nombre>]` | Implementa las tareas de `tasks.md` y las marca | core |
-| `/opsx:sync` | Sincroniza las delta specs con las specs principales sin archivar | core |
-| `/opsx:archive` | Fusiona los deltas en `specs/` y archiva el change | core |
-| `/opsx:update` | Revisa los artefactos de planificación y los mantiene coherentes | core, experimental |
-| `/opsx:verify`, `/opsx:new`, `/opsx:continue`, `/opsx:ff`, `/opsx:bulk-archive`, `/opsx:onboard` | Control incremental, verificación, archivado masivo y tutorial guiado | Perfil ampliado |
+| `/openspec-propose <nombre>` | Crea el change con proposal, delta specs, design y tasks | core |
+| `/openspec-explore` | Investiga el problema y el código sin escribir nada | core |
+| `/openspec-apply-change [<nombre>]` | Implementa las tareas de `tasks.md` y las marca | core |
+| `/openspec-sync-specs` | Sincroniza las delta specs con las specs principales sin archivar | core |
+| `/openspec-archive-change` | Fusiona los deltas en `specs/` y archiva el change | core |
+| `/openspec-update-change` | Revisa los artefactos de planificación y los mantiene coherentes | core |
+| `/openspec-verify-change`, `/openspec-new-change`, `/openspec-continue-change`, `/openspec-ff-change`, `/openspec-bulk-archive-change`, `/openspec-onboard` | Control incremental, verificación, archivado masivo y tutorial guiado | Perfil ampliado |
 
 Para activar el perfil ampliado:
 
@@ -157,8 +159,8 @@ openspec config profile
   </TabItem>
 </Tabs>
 
-<Aside type="caution" title="Nuevo y experimental">
-`/opsx:update` no existía en la 1.13. Solo modifica artefactos de planificación y nunca toca código. Al ser experimental, su comportamiento puede cambiar entre versiones.
+<Aside type="caution" title="Nuevo en 2.x">
+`/openspec-update-change` sustituye a `/opsx:update` de 1.x. Solo modifica artefactos de planificación y nunca toca código.
 </Aside>
 
 ## `config.yaml`

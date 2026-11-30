@@ -1,60 +1,49 @@
 ---
-title: "Comandos de chat /opsx:*"
-description: "Referencia de los comandos de chat /opsx:* que genera openspec init en OpenSpec 1.14: qué hace cada uno, cuándo usarlo y qué workflows añade el perfil ampliado."
-openspecVersion: "1.14.0"
-lastReviewed: 2026-10-04
+title: "Comandos de chat de OpenSpec"
+description: "Referencia de los skills de chat de OpenSpec 2.2: qué hace cada uno, cuándo usarlo y qué workflows añade el perfil ampliado."
+openspecVersion: "2.2.0"
+lastReviewed: 2026-11-30
 sidebar:
   order: 1
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Los comandos `/opsx:*` se escriben en el chat de tu asistente de IA, no en la terminal. `openspec init` los genera para la herramienta elegida; con Claude Code quedan en `.claude/commands/opsx/` junto a sus skills en `.claude/skills/`. Esta página recoge los que genera la versión 1.14.0 con el perfil **core**.
+Los skills de chat se escriben en el asistente de IA, no en la terminal. `openspec init` los instala para la herramienta elegida; con Claude Code quedan en `.claude/skills/openspec-*/`. Esta página recoge los que instala la versión 2.2.0: el perfil **core** y los workflows del perfil ampliado.
 
 <Aside type="note">
 No edites a mano los ficheros generados: `openspec update` los regenera al subir de versión y sobrescribe tus cambios.
 </Aside>
 
-## Comandos del perfil core
+## Skills por workflow
 
-| Comando | Qué hace | Cuándo usarlo |
-|---|---|---|
-| `/opsx:explore` | Modo exploración: investiga el problema y el código sin escribir artefactos ni código. | Antes de proponer, cuando hay incertidumbre. |
-| `/opsx:propose <nombre>` | Crea el change y genera proposal, delta specs, design y tasks en un solo paso. | Para iniciar cualquier cambio de comportamiento. |
-| `/opsx:apply [<nombre>]` | Implementa las tareas de `tasks.md` y las marca al completarlas. | Cuando la propuesta está revisada y aprobada. |
-| `/opsx:update [<nombre>]` | *(Experimental)* Revisa los artefactos de planificación de un change y los mantiene coherentes entre sí. No toca código. | Tras el feedback de la revisión de la propuesta. |
-| `/opsx:sync [<nombre>]` | Fusiona las delta specs del change en `openspec/specs/` sin archivarlo. | Cuando necesitas las specs principales al día antes de archivar. |
-| `/opsx:archive [<nombre>]` | Fusiona las delta specs y mueve el change a `openspec/changes/archive/`. | Al terminar, dentro de la misma PR que el código. |
+| Workflow | Perfil | Skill en el chat | Qué hace | Cuándo usarlo |
+|---|---|---|---|---|
+| `explore` | core | `/openspec-explore` | Modo exploración: investiga el problema y el código sin escribir artefactos ni código. | Antes de proponer, cuando hay incertidumbre. |
+| `propose` | core | `/openspec-propose` | Crea el change y genera proposal, delta specs, design y tasks en un solo paso. | Para iniciar cualquier cambio de comportamiento. |
+| `apply` | core | `/openspec-apply-change` | Implementa las tareas de `tasks.md` y las marca al completarlas. | Cuando la propuesta está revisada y aprobada. |
+| `update` | core | `/openspec-update-change` | Revisa los artefactos de planificación de un change y los mantiene coherentes entre sí. No toca código. | Tras el feedback de la revisión de la propuesta. |
+| `sync` | core | `/openspec-sync-specs` | Fusiona las delta specs del change en `openspec/specs/` sin archivarlo. | Cuando necesitas las specs principales al día antes de archivar. |
+| `archive` | core | `/openspec-archive-change` | Fusiona las delta specs y mueve el change a `openspec/changes/archive/`. | Al terminar, dentro de la misma PR que el código. |
+| `new` | ampliado | `/openspec-new-change` | Crea el change vacío, sin generar artefactos. | Cuando quieres ir artefacto a artefacto. |
+| `continue` | ampliado | `/openspec-continue-change` | Genera el siguiente artefacto pendiente, uno cada vez. | Para avanzar un change paso a paso. |
+| `ff` | ampliado | `/openspec-ff-change` | Genera de una vez todos los artefactos que faltan. | Cuando el alcance ya está claro. |
+| `verify` | ampliado | `/openspec-verify-change` | Comprueba que la implementación cumple specs, design y tasks. | Antes de archivar. |
+| `bulk-archive` | ampliado | `/openspec-bulk-archive-change` | Archiva varios changes terminados a la vez. | Al cerrar un lote de changes en paralelo. |
+| `onboard` | ampliado | `/openspec-onboard` | Tutorial guiado que recorre un change completo sobre tu propio código. | La primera vez que usas OpenSpec en un proyecto. |
+
+El router `/openspec` responde a peticiones generales (dónde está un change, qué toca después) y delega en los skills anteriores.
 
 ### Ejemplo en el dominio de reservas
 
 ```text
-/opsx:explore ¿Qué pasa hoy si dos clientes reservan la misma franja?
-/opsx:propose rechazo-reservas-solapadas
-/opsx:apply rechazo-reservas-solapadas
-/opsx:archive rechazo-reservas-solapadas
+/openspec-explore ¿Qué pasa hoy si dos clientes reservan la misma franja?
+/openspec-propose rechazo-reservas-solapadas
+/openspec-apply-change rechazo-reservas-solapadas
+/openspec-archive-change rechazo-reservas-solapadas
 ```
 
-## Diferencias con la KB (1.13)
-
-- `/opsx:sync` ya no «sincroniza el estado»: fusiona las delta specs en las specs principales sin archivar.
-- `/opsx:update` es nuevo en 1.14.
-- Los tutoriales anteriores a la 1.x usaban `/openspec:proposal` y `project.md`; hoy son los comandos `/opsx:*` y `openspec/config.yaml`.
-
-## Workflows del perfil ampliado
-
-`openspec init` con el perfil core no genera más comandos. Con `openspec config profile` puedes activar workflows adicionales; cada uno añade su comando de chat con el mismo prefijo:
-
-| Workflow | Qué hace |
-|---|---|
-| `new` | Crea el change vacío, sin generar artefactos. |
-| `continue` | Genera el siguiente artefacto pendiente, uno cada vez. |
-| `ff` | Genera de una vez todos los artefactos que faltan. |
-| `verify` | Comprueba que la implementación cumple specs, design y tasks. |
-| `bulk-archive` | Archiva varios changes terminados a la vez. |
-| `onboard` | Tutorial guiado que recorre un change completo sobre tu propio código. |
-
-El uso detallado de estos workflows está en [Flujo /opsx de principio a fin](/guias/flujo-opsx/).
+El uso detallado de estos workflows está en [Flujo de OpenSpec de principio a fin](/guias/flujo-opsx/).
 
 ## Siguiente paso
 

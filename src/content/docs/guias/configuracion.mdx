@@ -1,8 +1,8 @@
 ---
 title: "config.yaml y schemas personalizados"
 description: "Cómo ajustar OpenSpec a tu proyecto con openspec/config.yaml (schema, context, rules y operations) y cómo crear schemas de flujo personalizados."
-openspecVersion: "1.14.0"
-lastReviewed: 2026-10-04
+openspecVersion: "2.2.0"
+lastReviewed: 2026-11-30
 level: avanzado
 sidebar:
   order: 5
@@ -45,7 +45,7 @@ operations:
 - **`operations`**: orientación para la ejecución de apply y archive.
 
 <Aside>
-`operations.apply.guidance` y `operations.archive.guidance` son nuevos en 1.14 y no aparecen en la KB. Separan las instrucciones de ejecución de las reglas de cada artefacto.
+`operations.apply.guidance` y `operations.archive.guidance` Separan las instrucciones de ejecución de las reglas de cada artefacto.
 </Aside>
 
 ## CLAUDE.md o config.yaml
@@ -63,7 +63,7 @@ operations:
 Un schema define qué artefactos tiene un change y en qué orden se generan. Puedes partir del estándar o crear uno desde cero.
 
 <Aside type="caution">
-`openspec schema` está marcado como **experimental** en 1.14: los comandos y el formato pueden cambiar entre versiones.
+Los comandos `openspec schema` pueden cambiar entre versiones: consulta `openspec schema --help` en la versión que fijes.
 </Aside>
 
 <Tabs syncKey="shell">
