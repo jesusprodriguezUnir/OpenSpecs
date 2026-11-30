@@ -3,8 +3,8 @@
 Backlog ordenado del proyecto. **Cada fila es un change de OpenSpec** (= una rama = una PR). No hay Jira: este fichero hace de backlog y el `id` es la clave.
 
 - Nombre del change y de la rama: `wNN-<slug>` (p. ej. `w01-fundacion-starlight`).
-- Lanzar con `/roadmap-propose NN` (comando del proyecto) o copiando el prompt en `/opsx:propose`.
-- Revisar **siempre** proposal + delta specs antes de `/opsx:apply`.
+- Lanzar con `/roadmap-propose NN` (comando del proyecto) o copiando el prompt en `/openspec-propose`.
+- Revisar **siempre** proposal + delta specs antes de `/openspec-apply-change`.
 - Dominios de spec previstos: `navegacion`, `contenido`, `seo`, `accesibilidad`, `busqueda`, `calidad`, `despliegue`, `showcase`, `legal`.
 
 ## Resumen
@@ -47,7 +47,7 @@ Lo hace `docs/bootstrap/bootstrap.ps1`. No es un change: es la infraestructura m
 
 **Prompt**
 ```
-/opsx:propose w01-fundacion-starlight
+/openspec-propose w01-fundacion-starlight
 Configura la base del sitio Starlight según docs/proyecto/02-adr-0001-stack.md y
 docs/proyecto/03-arquitectura-de-informacion.md: locale root es-ES, título
 "OpenSpec desde cero", sidebar con las secciones Empieza, Guías, Con tu agente,
@@ -72,7 +72,7 @@ y canónicas. Fuera de alcance: landing, contenido real, despliegue.
 
 **Prompt**
 ```
-/opsx:propose w02-calidad-ci
+/openspec-propose w02-calidad-ci
 Añade la puerta de calidad: scripts npm (check, test:unit con Vitest, test:e2e con
 Playwright, links), y ajusta .github/workflows/ci.yml para ejecutar
 openspec validate --all --strict, astro check, build, tests y comprobación de
@@ -94,7 +94,7 @@ escenarios observables (qué hace fallar el pipeline).
 
 **Prompt**
 ```
-/opsx:propose w03-esquema-de-contenido
+/openspec-propose w03-esquema-de-contenido
 Extiende docsSchema con openspecVersion, lastReviewed, level y duration
 (ver docs/proyecto/03-arquitectura-de-informacion.md; z desde 'astro/zod').
 Las páginas bajo /empieza, /guias, /agentes, /equipo y /referencia deben
@@ -117,7 +117,7 @@ cabecera.
 
 **Prompt**
 ```
-/opsx:propose w04-landing
+/openspec-propose w04-landing
 Crea la landing (template splash) con hero, bloque "qué es en 3 frases", diagrama
 SVG accesible del ciclo /opsx, tres recorridos (Inicio, Equipo, Consulta) y CTA.
 Sin islas de cliente. Imágenes con <Image /> de astro:assets. Escenarios de
@@ -132,10 +132,10 @@ contenido observable, CTA y peso de la página (sin JS propio).
 
 **Prompt**
 ```
-/opsx:propose w05-seccion-empieza
+/openspec-propose w05-seccion-empieza
 Redacta las páginas de la sección Empieza según docs/proyecto/03-arquitectura-de-informacion.md
 usando docs/openspec-kb/01, 03 y 05 como fuente, actualizadas a OpenSpec 1.14
-(docs/proyecto/07-novedades-openspec-1.14.md). Ejemplos con dominio neutro
+(docs/proyecto/07-novedades-openspec-2.md). Ejemplos con dominio neutro
 (gestión de reservas), comandos con Tabs PowerShell/bash. El tutorial
 "Tu primer cambio" debe poder completarse en <30 min sobre un repo vacío.
 Specs: solo comportamiento verificable (frontmatter, enlace "Siguiente paso",
@@ -148,7 +148,7 @@ presencia en sidebar); la calidad editorial se revisa en la PR.
 
 **Prompt**
 ```
-/opsx:propose w06-seccion-guias
+/openspec-propose w06-seccion-guias
 Redacta las páginas de Guías (formato de specs, flujo /opsx, recetas, brownfield,
 configuración) desde docs/openspec-kb/03, 04, 05 y 09. Usa Expressive Code con
 marcadores de diff para ADDED/MODIFIED/REMOVED. Mismas reglas editoriales.
@@ -160,7 +160,7 @@ marcadores de diff para ADDED/MODIFIED/REMOVED. Mismas reglas editoriales.
 
 **Prompt**
 ```
-/opsx:propose w07-agentes-y-equipo
+/openspec-propose w07-agentes-y-equipo
 Redacta Con tu agente (Claude Code, otros agentes) y En equipo (Jira, Azure DevOps,
 CI, adopción) desde docs/openspec-kb/06, 07, 08 y 09. Avisos de RGPD con Aside.
 Las plantillas largas se enlazan a /referencia/plantillas/ en lugar de duplicarse.
@@ -179,7 +179,7 @@ Las plantillas largas se enlazan a /referencia/plantillas/ en lugar de duplicars
 
 **Prompt**
 ```
-/opsx:propose w08-referencia-y-recursos
+/openspec-propose w08-referencia-y-recursos
 Crea la sección Referencia (comandos de chat, CLI, plantillas, glosario, FAQ) y la
 página Recursos con una colección `resources` (YAML + Zod) a partir de
 docs/openspec-kb/02. Filtro por tipo con el mínimo JS posible. Valida que la
@@ -199,7 +199,7 @@ referencia de comandos coincide con `openspec --help` de la versión fijada.
 
 **Prompt**
 ```
-/opsx:propose w09-como-se-hizo
+/openspec-propose w09-como-se-hizo
 Crea la página /como-se-hizo/ que, en build, lea openspec/changes/archive/*/proposal.md
 y openspec/specs/*/spec.md mediante colecciones con glob() loader (base fuera de src).
 Lista de changes con fecha y resumen, enlace al repo (REPO_URL), y resumen de
@@ -212,7 +212,7 @@ dominios de spec con nº de requisitos. Tests Vitest del parseo y Playwright de 
 
 **Prompt**
 ```
-/opsx:propose w10-seo-avanzado
+/openspec-propose w10-seo-avanzado
 Añade Open Graph/Twitter cards por página (imagen OG generada en build o estática
 por sección), JSON-LD (WebSite + TechArticle con dateModified = lastReviewed,
 BreadcrumbList), robots.txt y meta description obligatoria en guías.
@@ -225,7 +225,7 @@ Override mínimo del componente Head de Starlight.
 
 **Prompt**
 ```
-/opsx:propose w11-legal-y-analitica
+/openspec-propose w11-legal-y-analitica
 Añade páginas de aviso legal y privacidad (LSSI-CE art. 10, RGPD art. 13) y
 analítica sin cookies (Vercel Web Analytics). Sin banner de cookies mientras no
 haya cookies ni almacenamiento no exento; documenta el criterio en design.md y
@@ -238,7 +238,7 @@ añade un test que falle si alguna página establece cookies.
 
 **Prompt**
 ```
-/opsx:propose w12-despliegue-vercel
+/openspec-propose w12-despliegue-vercel
 Configura el despliegue estático en Vercel sin adapter: vercel.json con cabeceras
 de seguridad (CSP compatible con Starlight/Pagefind, HSTS, Referrer-Policy,
 X-Content-Type-Options), caché inmutable para /_astro/*, redirecciones y

@@ -177,3 +177,8 @@
   url: https://www.youtube.com/watch?v=OdYZFDBHLk4
   type: video
   lang: en
+- id: libro-canales-sdd
+  title: "Desarrollo de Software Basado en Especificaciones (Roberto Canales, 2026): libro en español sobre OpenSpec, Spec Kit, Kiro y Tessl"
+  url: https://leanpub.com/desarrollo-agentico-de-software-basado-en-especificaciones
+  type: comunidad
+  lang: es

@@ -1,8 +1,8 @@
 ---
 title: "Claude Code"
 description: "Cómo configurar Claude Code para trabajar con OpenSpec: estructura versionada, permisos, hook de validación, modelos por fase y subagente verificador."
-openspecVersion: "1.14.0"
-lastReviewed: 2026-10-04
+openspecVersion: "2.2.0"
+lastReviewed: 2026-11-30
 level: intermedio
 sidebar:
   order: 1
@@ -10,13 +10,12 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-OpenSpec genera los comandos `/opsx:*` y los skills, pero el trabajo en equipo exige algo más: permisos acotados, validación automática y un reparto claro de contexto. Esta página recoge la configuración de Claude Code que funciona bien con OpenSpec y que conviene versionar en el repositorio.
+OpenSpec genera las skills `/openspec-*`, pero el trabajo en equipo exige algo más: permisos acotados, validación automática y un reparto claro de contexto. Esta página recoge la configuración de Claude Code que funciona bien con OpenSpec y que conviene versionar en el repositorio.
 
 ## Estructura versionada en el repositorio
 
 ```text
 .claude/
-├── commands/opsx/…          # generados por openspec init (no editar)
 ├── skills/…                 # generados por openspec init (no editar)
 ├── agents/spec-verifier.md  # subagente de verificación independiente
 └── settings.json            # permisos, hooks y variables de entorno
@@ -25,7 +24,7 @@ CLAUDE.md                    # stack y convenciones de código
 openspec/config.yaml         # contexto de dominio y reglas de specs
 ```
 
-Con `openspec init --tools claude` y el perfil `core` se generan 6 skills y 6 comandos en `.claude/`. No los edites a mano: `openspec update` los regenera y los sobrescribe.
+Con `openspec init --tools claude` y el perfil `core` se generan 6 skills en `.claude/skills/`. No los edites a mano: `openspec update` los regenera y los sobrescribe.
 
 Versiona todo salvo las preferencias personales, que van en `.claude/settings.local.json`. Así todo el equipo trabaja igual.
 
@@ -36,7 +35,7 @@ Versiona todo salvo las preferencias personales, que van en `.claude/settings.lo
 | `CLAUDE.md` | Siempre, en toda la sesión | Stack, arquitectura, convenciones de código, comandos de build y test, reglas del repositorio |
 | `openspec/config.yaml` | Al generar artefactos OpenSpec | Glosario de dominio, reglas de proposal, specs, design y tasks |
 
-Una regla imprescindible en `CLAUDE.md`: **nunca se edita `openspec/specs/` directamente; solo cambia mediante `/opsx:archive` o `/opsx:sync`**. Si ya usas `config.yaml`, repasa [su guía](/guias/configuracion/) para no duplicar contexto en ambos ficheros.
+Una regla imprescindible en `CLAUDE.md`: **nunca se edita `openspec/specs/` directamente; solo cambia mediante `/openspec-archive-change` o `/openspec-sync-specs`**. Si ya usas `config.yaml`, repasa [su guía](/guias/configuracion/) para no duplicar contexto en ambos ficheros.
 
 Las plantillas completas de `CLAUDE.md`, `config.yaml`, del comando `/ticket-propose` y del subagente están en [Plantillas](/referencia/plantillas/); aquí no se repiten.
 
@@ -95,7 +94,7 @@ Usa alias (`opus`, `sonnet`) en lugar de versiones concretas para que la configu
 
 ## Subagente verificador
 
-Un subagente definido en `.claude/agents/spec-verifier.md` revisa, sin modificar nada, que cada requisito y escenario del change tenga código y test, ejecuta los tests y detecta tareas marcadas como hechas que no lo están. Complementa a `/opsx:verify` porque trabaja en un contexto limpio.
+Un subagente definido en `.claude/agents/spec-verifier.md` revisa, sin modificar nada, que cada requisito y escenario del change tenga código y test, ejecuta los tests y detecta tareas marcadas como hechas que no lo están. Complementa a `/openspec-verify-change` porque trabaja en un contexto limpio.
 
 Se invoca desde la conversación:
 
@@ -114,7 +113,7 @@ Código, specs y tickets que envías al modelo pueden contener datos personales.
 
 ## Entorno de trabajo
 
-- Funciona igual en la **terminal** y en la **extensión de VS Code**: los comandos `/opsx:*`, el `.mcp.json` y el `settings.json` son los mismos.
+- Funciona igual en la **terminal** y en la **extensión de VS Code**: los comandos `/openspec-*`, el `.mcp.json` y el `settings.json` son los mismos.
 - Para cambios en paralelo usa **git worktrees**, con una sesión de Claude Code por worktree.
 
 ## Siguiente paso

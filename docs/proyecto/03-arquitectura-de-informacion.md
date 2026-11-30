@@ -10,7 +10,7 @@
 | | Instalación | `/empieza/instalacion/` | 03 | inicio |
 | | Tu primer cambio en 30 minutos | `/empieza/primer-cambio/` | 05 (receta 1) | inicio |
 | **Guías** | Escribir specs | `/guias/formato-de-specs/` | 04 | intermedio |
-| | Flujo /opsx de principio a fin | `/guias/flujo-opsx/` | 05 | intermedio |
+| | Flujo de OpenSpec de principio a fin | `/guias/flujo-opsx/` | 05 | intermedio |
 | | Recetas: feature, bugfix, refactor, paralelo | `/guias/recetas/` | 05 | intermedio |
 | | Proyectos existentes (brownfield) | `/guias/brownfield/` | 01, 09 | intermedio |
 | | config.yaml y schemas personalizados | `/guias/configuracion/` | 03 | avanzado |
@@ -22,7 +22,7 @@
 | | Pipeline y validación en CI | `/equipo/ci/` | 06, 08 | avanzado |
 | | Gobierno del cambio | `/equipo/gobierno/` | 12, 09 | avanzado |
 | | Plan de adopción y riesgos | `/equipo/adopcion/` | 09 | avanzado |
-| **Referencia** | Comandos de chat `/opsx:*` | `/referencia/comandos-chat/` | 05 + 07-novedades | — |
+| **Referencia** | Comandos de chat `/openspec-*` | `/referencia/comandos-chat/` | 05 + 07-novedades | — |
 | | CLI `openspec` | `/referencia/cli/` | 03 + 07-novedades | — |
 | | Plantillas | `/referencia/plantillas/` | 08 | — |
 | | Glosario | `/referencia/glosario/` | 00 | — |

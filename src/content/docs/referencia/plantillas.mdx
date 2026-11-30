@@ -1,8 +1,8 @@
 ---
 title: "Plantillas"
 description: "Plantillas para copiar: CLAUDE.md, openspec/config.yaml, /ticket-propose, el subagente spec-verifier, la validación en CI y las plantillas de PR y ticket."
-openspecVersion: "1.14.0"
-lastReviewed: 2026-10-04
+openspecVersion: "2.2.0"
+lastReviewed: 2026-11-30
 sidebar:
   order: 3
 ---
@@ -39,8 +39,8 @@ En la raíz del repositorio. Claude Code lo carga siempre: reserva para él el s
 - Nada de lógica de negocio en controladores.
 
 ## Spec-driven development (OpenSpec)
-- Todo cambio de comportamiento pasa por un change de OpenSpec (/opsx:propose).
-- NUNCA edites openspec/specs/ directamente: solo cambia mediante /opsx:archive.
+- Todo cambio de comportamiento pasa por un change de OpenSpec (/openspec-propose).
+- NUNCA edites openspec/specs/ directamente: solo cambia mediante /openspec-archive-change.
 - Cada Scenario de una spec debe tener un test automatizado.
 - Nombre del change = nombre de la rama = <clave-ticket>-<slug>.
 ```
@@ -83,7 +83,7 @@ operations:
       - Confirma que el subagente spec-verifier no reporta escenarios sin cubrir
 ```
 
-El bloque `operations` (orientación para apply y archive) aparece en la plantilla que genera la 1.14 y no figura en la KB.
+El bloque `operations` (orientación para apply y archive) aparece en la plantilla que generaba la 1.14.
 
 ## Comando /ticket-propose
 
@@ -98,20 +98,20 @@ model: opus
 1. Lee el ticket $ARGUMENTS con el MCP correspondiente (título, descripción,
    criterios de aceptación, enlaces). Solo lectura: no modifiques el ticket.
 2. Si hay criterios ambiguos o contradictorios, lístalos y PARA; pregúntame antes de seguir.
-3. Ejecuta /opsx:propose con el nombre `<clave-ticket-en-minúsculas>-<slug-kebab-case>`.
+3. Ejecuta /openspec-propose con el nombre `<clave-ticket-en-minúsculas>-<slug-kebab-case>`.
    - proposal.md: enlace al ticket en la primera línea.
    - specs: al menos un Scenario por criterio de aceptación.
-4. Muéstrame un resumen de proposal.md y de las delta specs para revisión antes de /opsx:apply.
+4. Muéstrame un resumen de proposal.md y de las delta specs para revisión antes de /openspec-apply-change.
 ```
 
 ## Subagente spec-verifier
 
-Subagente en `.claude/agents/spec-verifier.md`: verifica la implementación sin modificar nada, después de `/opsx:apply` y antes de abrir la PR.
+Subagente en `.claude/agents/spec-verifier.md`: verifica la implementación sin modificar nada, después de `/openspec-apply-change` y antes de abrir la PR.
 
 ```markdown title=".claude/agents/spec-verifier.md"
 ---
 name: spec-verifier
-description: Verifica de forma independiente que la implementación de un cambio OpenSpec cumple sus specs. Úsalo después de /opsx:apply y antes de abrir la PR.
+description: Verifica de forma independiente que la implementación de un cambio OpenSpec cumple sus specs. Úsalo después de /openspec-apply-change y antes de abrir la PR.
 tools: Read, Grep, Glob, Bash
 model: opus
 ---
@@ -135,7 +135,7 @@ pool: { vmImage: ubuntu-latest }
 steps:
   - task: NodeTool@0
     inputs: { versionSpec: '22.x' }
-  - script: npm i -g @fission-ai/openspec@1.14.0
+  - script: npm i -g @fission-ai/openspec@2.2.0
     displayName: Install OpenSpec
   - script: openspec validate --all --strict --no-interactive
     displayName: Validate specs

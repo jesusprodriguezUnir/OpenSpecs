@@ -39,7 +39,7 @@ export const MANUAL_READING_ROUTE = [
 	},
 	{
 		when: 'Día 3',
-		what: 'Aprender a escribir specs, recorrer el flujo /opsx y las recetas por tipo de cambio.',
+		what: 'Aprender a escribir specs, recorrer el flujo de OpenSpec y las recetas por tipo de cambio.',
 		slugs: ['guias/formato-de-specs', 'guias/flujo-opsx', 'guias/recetas'],
 	},
 	{
@@ -79,6 +79,6 @@ export const MANUAL_SOURCES = [
 	{
 		title: 'Matt Pocock — Skills',
 		url: 'https://github.com/mattpocock/skills',
-		note: 'Colección de skills de agente que complementan el flujo /opsx.',
+		note: 'Colección de skills de agente que complementan el flujo de OpenSpec.',
 	},
 ];

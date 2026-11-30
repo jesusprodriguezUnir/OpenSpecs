@@ -1,8 +1,8 @@
 ---
 title: "Integración con Jira"
 description: "Cómo conectar OpenSpec con Jira sin duplicar información: mapeo de conceptos, convención de nombres, servidor MCP de solo lectura y estados por automatización."
-openspecVersion: "1.14.0"
-lastReviewed: 2026-10-04
+openspecVersion: "2.2.0"
+lastReviewed: 2026-11-30
 level: avanzado
 sidebar:
   order: 1
@@ -64,7 +64,7 @@ Un comando propio, por ejemplo `/ticket-propose RES-123`, encadena los pasos hab
 
 1. Lee el ticket vía MCP, en solo lectura.
 2. Si los criterios son ambiguos, para y pregunta.
-3. Ejecuta `/opsx:propose` con el nombre `<clave>-<slug>`, enlaza el ticket y convierte cada criterio en un escenario.
+3. Ejecuta `/openspec-propose` con el nombre `<clave>-<slug>`, enlaza el ticket y convierte cada criterio en un escenario.
 4. Presenta un resumen para revisión antes de pasar a `apply`.
 
 La plantilla completa está en [Plantillas](/referencia/plantillas/).
@@ -84,7 +84,7 @@ Los tickets pueden contener datos personales (capturas, correos, identificadores
 
 ## Si el ticket cambia después
 
-Si el equipo edita los criterios en Jira después de aprobar la propuesta, hay que actualizar el change (con `/opsx:update`) o crear uno nuevo. Decide cuál de los dos desde el primer día y déjalo escrito.
+Si el equipo edita los criterios en Jira después de aprobar la propuesta, hay que actualizar el change (con `/openspec-update-change`) o crear uno nuevo. Decide cuál de los dos desde el primer día y déjalo escrito.
 
 ## Siguiente paso
 

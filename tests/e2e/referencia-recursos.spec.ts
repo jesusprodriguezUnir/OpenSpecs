@@ -11,7 +11,7 @@ const REFERENCIA = [
 ];
 const NEXT_STEP = [...REFERENCIA.slice(1), '/recursos/'];
 
-const fixture = JSON.parse(readFileSync('tests/fixtures/openspec-cli-1.14.0.json', 'utf8')) as {
+const fixture = JSON.parse(readFileSync('tests/fixtures/openspec-cli-2.2.0.json', 'utf8')) as {
 	commands: Record<string, unknown>;
 };
 

@@ -9,7 +9,7 @@ Documentación de proyecto (léela cuando el change lo requiera, no entera en ca
 - `docs/proyecto/04-roadmap-de-changes.md` — backlog de changes
 - `docs/proyecto/05-convenciones.md` — git, código, tests, DoD
 - `docs/proyecto/06-calidad-seo-legal.md` — budgets, SEO, a11y, LSSI-CE/RGPD
-- `docs/proyecto/07-novedades-openspec-1.14.md` — diferencias con la KB
+- `docs/proyecto/07-novedades-openspec-2.md` — diferencias con la KB
 - `docs/openspec-kb/` — fuente del contenido editorial (escrita para OpenSpec 1.13)
 
 ## Stack
@@ -35,9 +35,9 @@ Documentación de proyecto (léela cuando el change lo requiera, no entera en ca
 - No inventes comandos ni flags de OpenSpec: compruébalos con `openspec --help` / `openspec <cmd> --help`.
 
 ## Spec-driven development (OpenSpec)
-- Todo cambio de comportamiento pasa por un change (`/opsx:propose` o `/roadmap-propose NN`).
-- NUNCA edites `openspec/specs/` por iniciativa propia: solo cambia mediante `/opsx:archive` o `/opsx:sync` (la sincronización edita las specs principales; por eso `.claude/settings.json` pide confirmación en esa ruta en lugar de denegarla).
+- Todo cambio de comportamiento pasa por un change (`/openspec-propose` o `/roadmap-propose NN`).
+- NUNCA edites `openspec/specs/` por iniciativa propia: solo cambia mediante `/openspec-archive-change` o `/openspec-sync-specs` (la sincronización edita las specs principales; por eso `.claude/settings.json` pide confirmación en esa ruta en lugar de denegarla).
 - Cada Scenario debe tener un test cuyo nombre contenga `Scenario: <nombre>`. La CI lo exige con `npm run scenarios:check`; los huecos heredados están en `tests/escenarios-sin-test.json`, que solo puede menguar: no añadas entradas, escribe el test.
 - Nombre del change = nombre de la rama = `wNN-<slug>` (roadmap) o `fix-<slug>` / `chore-<slug>`.
 - Cambios solo editoriales: sin change, PR con etiqueta `no-spec`.
-- Tras `/opsx:apply`, usa el subagente `spec-verifier` antes de archivar.
+- Tras `/openspec-apply-change`, usa el subagente `spec-verifier` antes de archivar.

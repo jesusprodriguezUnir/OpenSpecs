@@ -1,0 +1,104 @@
+---
+title: "Migrar de OpenSpec 1.x a 2.x"
+description: "Pasa un proyecto de OpenSpec 1.x a 2.x: tabla de equivalencias de comandos, openspec update con dry-run y qué se borra y qué se conserva."
+openspecVersion: "2.2.0"
+lastReviewed: 2026-11-30
+level: intermedio
+sidebar:
+  order: 6
+---
+
+import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+
+OpenSpec 2.x cambia cómo se invocan los flujos en el chat: los comandos `/opsx:*` de 1.x se sustituyen por skills `/openspec-*`. Esta guía sirve si tu proyecto todavía usa 1.x. Los artefactos de tus changes (`openspec/changes/`) y tus specs (`openspec/specs/`) no cambian de formato.
+
+<Aside type="caution">
+Esta guía describe el paso de 1.x a 2.x. El resto del sitio documenta solo 2.x; si no tienes que migrar, no necesitas leerla.
+</Aside>
+
+## Equivalencias de comandos
+
+Cada comando `/opsx:*` de 1.x tiene su skill en 2.x. Las skills de los perfiles ampliados solo aparecen si activas ese perfil con `openspec config profile`.
+
+| Workflow | Perfil | Comando 1.x | Skill en 2.x |
+|---|---|---|---|
+| propose | core | `/opsx:propose` | `/openspec-propose` |
+| explore | core | `/opsx:explore` | `/openspec-explore` |
+| apply | core | `/opsx:apply` | `/openspec-apply-change` |
+| update | core | `/opsx:update` | `/openspec-update-change` |
+| sync | core | `/opsx:sync` | `/openspec-sync-specs` |
+| archive | core | `/opsx:archive` | `/openspec-archive-change` |
+| new | ampliado | `/opsx:new` | `/openspec-new-change` |
+| continue | ampliado | `/opsx:continue` | `/openspec-continue-change` |
+| ff | ampliado | `/opsx:ff` | `/openspec-ff-change` |
+| verify | ampliado | `/opsx:verify` | `/openspec-verify-change` |
+| onboard | ampliado | `/opsx:onboard` | `/openspec-onboard` |
+| bulk-archive | ampliado | `/opsx:bulk-archive` | `/openspec-bulk-archive-change` |
+
+El router `/openspec` no tiene equivalente en 1.x: es el punto de entrada cuando no sabes qué skill usar.
+
+## Actualizar el proyecto
+
+Actualiza la CLI fijando la versión, y después refresca los ficheros generados del proyecto. Primero revisa el resultado sin escribir nada.
+
+<Tabs>
+  <TabItem label="PowerShell">
+
+```powershell
+npm install -g @fission-ai/openspec@2.2.0
+openspec --version
+openspec update --dry-run
+openspec update
+```
+
+  </TabItem>
+  <TabItem label="bash">
+
+```bash
+npm install -g @fission-ai/openspec@2.2.0
+openspec --version
+openspec update --dry-run
+openspec update
+```
+
+  </TabItem>
+</Tabs>
+
+<Aside type="caution">
+En nuestra prueba con 2.2.0, `openspec update` también escribió en las carpetas de skills globales (`~/.claude/skills` y `~/.agents/skills`), aunque se ejecutara dentro del proyecto. Revisa la salida de `--dry-run` antes de ejecutar la versión real y comprueba las carpetas globales después.
+</Aside>
+
+## Qué cambia y qué no
+
+| Ruta | Qué pasa |
+|---|---|
+| `.claude/skills/openspec*/` y `.agents/skills/` | Se añaden o se actualizan las skills 2.x. |
+| `.claude/commands/opsx/` | Se borra: sus comandos ya no existen en 2.x. |
+| `openspec/config.yaml` | Se conserva. |
+| `openspec/specs/` y `openspec/changes/` | Se conservan. Los changes en curso siguen funcionando. |
+| `CLAUDE.md`, `AGENTS.md` | No los toca `update`. Si mencionan `/opsx:*`, actualízalos a mano. |
+
+Tras la actualización, busca referencias a la sintaxis antigua en tu repositorio:
+
+<Tabs>
+  <TabItem label="PowerShell">
+
+```powershell
+rg -n "/opsx:" --glob "!openspec/changes/**"
+```
+
+  </TabItem>
+  <TabItem label="bash">
+
+```bash
+rg -n "/opsx:" --glob '!openspec/changes/**'
+```
+
+  </TabItem>
+</Tabs>
+
+Si la búsqueda devuelve líneas en `CLAUDE.md`, `AGENTS.md` o en tus plantillas de equipo, sustitúyelas por la skill equivalente de la tabla.
+
+## Siguiente paso
+
+[Claude Code](/agentes/claude-code/)

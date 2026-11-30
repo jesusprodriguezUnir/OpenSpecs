@@ -1,8 +1,8 @@
 ---
 title: "Conceptos: specs, changes y deltas"
 description: "Los tres conceptos de OpenSpec: specs como fuente de verdad, changes como unidad de trabajo y deltas ADDED, MODIFIED y REMOVED, con ejemplos de reservas."
-openspecVersion: "1.14.0"
-lastReviewed: 2026-10-04
+openspecVersion: "2.2.0"
+lastReviewed: 2026-11-30
 level: inicio
 sidebar:
   order: 2
@@ -50,7 +50,7 @@ Un change es una carpeta en `openspec/changes/<nombre>/` con todo lo necesario p
 | `design.md` | Decisiones técnicas | Responsable técnico |
 | `tasks.md` | Checklist de implementación con progreso | Quien implementa |
 
-Varios changes pueden convivir en paralelo sin pisarse, porque cada uno vive en su carpeta. Cuando se completa, `/opsx:archive` lo mueve a `openspec/changes/archive/`.
+Varios changes pueden convivir en paralelo sin pisarse, porque cada uno vive en su carpeta. Cuando se completa, `/openspec-archive-change` lo mueve a `openspec/changes/archive/`.
 
 ## Deltas: lo que cambia
 
@@ -103,7 +103,7 @@ Un comportamiento que desaparece. Exige motivo y migración.
 
 ## Del delta a la spec principal
 
-Al ejecutar `/opsx:archive`, OpenSpec fusiona los deltas en `openspec/specs/` y archiva el change. Así la fuente de verdad solo cambia a través de un change revisado.
+Al ejecutar `/openspec-archive-change`, OpenSpec fusiona los deltas en `openspec/specs/` y archiva el change. Así la fuente de verdad solo cambia a través de un change revisado.
 
 Un refactor que no altera el comportamiento no lleva delta: se archiva con `openspec archive <cambio> --skip-specs`.
 

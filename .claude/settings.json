@@ -47,7 +47,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "openspec validate --all --no-interactive 1>&2 || exit 2"
+            "command": "openspec validate --all --strict --no-interactive 1>&2 || exit 2"
           }
         ]
       }

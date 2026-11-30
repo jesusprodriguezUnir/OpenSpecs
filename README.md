@@ -42,7 +42,7 @@ Sin lychee, `npm run links` falla con un mensaje claro y los tests de enlaces de
 
 1. Elige el siguiente change en [`docs/proyecto/04-roadmap-de-changes.md`](docs/proyecto/04-roadmap-de-changes.md).
 2. En Claude Code: `/roadmap-propose NN` → revisa proposal y specs.
-3. `/opsx:apply` → subagente `spec-verifier` → `/opsx:archive`.
+3. `/openspec-apply-change` → subagente `spec-verifier` → `/openspec-archive-change`.
 4. PR contra `main` (plantilla incluida) → CI verde → merge.
 
 Detalles en [`docs/00-EMPIEZA-AQUI.md`](docs/00-EMPIEZA-AQUI.md) y [`docs/proyecto/05-convenciones.md`](docs/proyecto/05-convenciones.md).

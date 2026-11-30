@@ -8,7 +8,7 @@ Fuera de roadmap: revisión externa de la web; la mejora prioritaria es un caso 
 
 ## What Changes
 
-- El tutorial `/empieza/primer-cambio/` incorpora, en cada paso, el artefacto real que produjo una ejecución de OpenSpec 1.14 sobre el mismo requisito de cancelación de reservas: `proposal.md`, `specs/reservas/spec.md`, `design.md`, `tasks.md` y, tras archivar, la spec principal `openspec/specs/reservas/spec.md`.
+- El tutorial `/empieza/primer-cambio/` incorpora, en cada paso, el artefacto real que produjo una ejecución de OpenSpec 2.2.0 sobre el mismo requisito de cancelación de reservas: `proposal.md`, `specs/reservas/spec.md`, `design.md`, `tasks.md` y, tras archivar, la spec principal `openspec/specs/reservas/spec.md`.
 - Cada artefacto se muestra en un bloque de código copiable cuyo título es la ruta del fichero, seguido de una nota breve «Qué mirar» y de un enlace a la página de concepto relacionada.
 - La página indica de dónde salen los artefactos (versión de OpenSpec, agente y fecha de captura) y advierte de que la salida del lector será distinta, aunque equivalente en estructura.
 - Los artefactos capturados se versionan en el repositorio como una instantánea de un proyecto de ejemplo. La página los incluye desde esos ficheros, sin copiarlos a mano, y un test comprueba que la instantánea pasa `openspec validate --strict`.
@@ -47,6 +47,6 @@ Ninguna. Todo encaja en el dominio permitido `contenido`.
 
 ## Preguntas abiertas
 
-- ¿Quién captura los artefactos reales? Se propone que lo haga el autor (o el agente de apply en una sesión aparte) con Claude Code y OpenSpec 1.14 en un repositorio temporal, siguiendo el procedimiento descrito en `design.md`. Hay que confirmar qué agente se cita como fuente.
+- ¿Quién captura los artefactos reales? Se propone que lo haga el autor (o el agente de apply en una sesión aparte) con Claude Code y OpenSpec 2.2.0 en un repositorio temporal, siguiendo el procedimiento descrito en `design.md`. Hay que confirmar qué agente se cita como fuente.
 - ¿Las infografías deben reutilizarse también en `/empieza/conceptos/` (anatomía) y `/guias/flujo-opsx/` (ciclo de vida)? Esta propuesta las coloca solo en el tutorial; reutilizarlas sería un change posterior.
 - Supuesto registrado en `design.md` (D7): se mantiene `duration: 30` porque los artefactos se presentan como referencia para comparar, no como pasos nuevos. Si en la revisión se considera que la lectura supera los 30 minutos, habrá que modificar el requisito «Duración del tutorial Tu primer cambio».

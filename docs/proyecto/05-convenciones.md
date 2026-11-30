@@ -13,7 +13,7 @@
 
 ## OpenSpec
 
-- Todo cambio de **comportamiento** del sitio pasa por un change (`/opsx:propose`).
+- Todo cambio de **comportamiento** del sitio pasa por un change (`/openspec-propose`).
 - Cambios puramente editoriales (erratas, redacción) no necesitan change: PR con etiqueta `no-spec`.
 - Actualizaciones de dependencias: change sin delta specs, archivado con `--skip-specs`.
 - **Nunca** editar `openspec/specs/` a mano.
@@ -39,7 +39,7 @@
 ## Definition of Done
 
 - [ ] Change propuesto y revisado antes de implementar (o `no-spec` justificado).
-- [ ] `/opsx:apply` completo; `tasks.md` refleja la realidad.
+- [ ] `/openspec-apply-change` completo; `tasks.md` refleja la realidad.
 - [ ] `spec-verifier` sin escenarios "sin cubrir".
 - [ ] `npm run check`, `npm run test`, `openspec validate --all --strict` en verde.
 - [ ] Preview de Vercel revisado en móvil (360 px) y escritorio.

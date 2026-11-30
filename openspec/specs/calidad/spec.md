@@ -17,7 +17,7 @@ El repositorio SHALL exponer los scripts npm `check`, `test:unit`, `test:e2e`, `
 - **THEN** se ejecutan primero los tests unitarios y después los E2E, y el comando falla si falla cualquiera de los dos
 
 ### Requirement: Validación de specs en CI
-La CI SHALL ejecutar `openspec validate --all --strict --no-interactive` con OpenSpec fijado a la versión 1.14.0 y MUST fallar si alguna spec o change es inválido.
+La CI SHALL ejecutar `openspec validate --all --strict --no-interactive` con OpenSpec fijado a la versión 2.2.0 y MUST fallar si alguna spec o change es inválido.
 
 #### Scenario: Un PR con specs inválidas falla el job openspec
 - **WHEN** un PR introduce una spec con un Requirement sin Scenario
@@ -25,7 +25,7 @@ La CI SHALL ejecutar `openspec validate --all --strict --no-interactive` con Ope
 
 #### Scenario: Versión de OpenSpec fijada
 - **WHEN** se inspecciona el workflow de CI
-- **THEN** OpenSpec se instala en la versión exacta 1.14.0, sin rangos ni `latest`
+- **THEN** OpenSpec se instala en la versión exacta 2.2.0, sin rangos ni `latest`
 
 ### Requirement: Tipos y contenido validados en CI
 La CI SHALL ejecutar la comprobación de tipos y de esquema de contenido (`astro check`) y el build de producción, y MUST fallar si cualquiera de los dos falla.

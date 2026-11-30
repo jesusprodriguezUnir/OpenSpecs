@@ -58,14 +58,23 @@ export function extractCliUsages(source: string, fixture: CliFixture): CliUsage[
 	return usages;
 }
 
-/** `/opsx:<name>` chat commands in the code of a page. */
+/**
+ * Chat commands in the code of a page: 2.x skills (`/openspec`, `/openspec-propose`) and the retired
+ * 1.x `/opsx:<name>` form. The lookbehind/lookahead keep package scopes and paths
+ * (`@fission-ai/openspec`, `openspec/specs/`) from matching.
+ */
 export function extractChatCommands(source: string): string[] {
 	const found = new Set<string>();
 	for (const fragment of codeFragments(source)) {
-		for (const match of fragment.matchAll(/\/opsx:[a-z][a-z-]*/g)) found.add(match[0]);
+		for (const match of fragment.matchAll(/(?<![\w@./-])\/(?:openspec(?:-[a-z]+)*|opsx:[a-z][a-z-]*)(?![\w@./-])/g)) {
+			found.add(match[0]);
+		}
 	}
 	return [...found];
 }
+
+/** 2.x skill that replaces a retired 1.x `/opsx:<name>` command. */
+export const skillForRetired = (command: string): string => `/openspec-${command.slice('/opsx:'.length)}`;
 
 /** `openspecVersion` declared in the frontmatter, if any. */
 export function pageVersion(source: string): string | undefined {
@@ -106,11 +115,15 @@ export function checkCliPage(source: string, fixture: CliFixture, page = '/refer
 	return issues;
 }
 
-/** Issues of the chat commands page: unknown `/opsx:*` commands or version mismatch. */
+/** Issues of the chat commands page: unknown skills, retired `/opsx:*` commands or version mismatch. */
 export function checkChatPage(source: string, fixture: CliFixture, page = '/referencia/comandos-chat/'): string[] {
 	const issues = versionIssues(source, fixture, page);
 	for (const command of extractChatCommands(source)) {
-		if (!fixture.chatCommands.includes(command)) {
+		if (command.startsWith('/opsx:')) {
+			issues.push(
+				`[cli] ${page} documenta el comando de chat retirado "${command}" (OpenSpec 2.x); usa "${skillForRetired(command)}"`,
+			);
+		} else if (!fixture.chatCommands.includes(command)) {
 			issues.push(`[cli] ${page} documenta el comando de chat "${command}", que no existe en la fixture`);
 		}
 	}

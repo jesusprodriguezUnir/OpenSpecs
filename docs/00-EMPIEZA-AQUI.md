@@ -18,7 +18,7 @@ docs/
 │   ├── 01-vision-y-alcance.md         ← qué construimos, para quién, qué no
 │   ├── 02-adr-0001-stack.md           ← Starlight vs Astro a medida vs alternativas
 │   ├── 03-arquitectura-de-informacion.md ← mapa del sitio y mapeo KB → páginas
-│   ├── 04-roadmap-de-changes.md       ← backlog ordenado de changes + prompt /opsx:propose de cada uno
+│   ├── 04-roadmap-de-changes.md       ← backlog ordenado de changes + prompt /openspec-propose de cada uno
 │   ├── 05-convenciones.md             ← ramas, commits, idioma, PR, DoD
 │   ├── 06-calidad-seo-legal.md        ← SEO, accesibilidad, rendimiento, LSSI-CE/RGPD
 │   └── 07-novedades-openspec-1.14.md  ← diferencias entre la KB (1.13) y la versión actual
@@ -53,9 +53,9 @@ docs/
    ```
    El script crea el proyecto Starlight, instala OpenSpec 1.14.0, ejecuta `openspec init --tools claude`, copia los ficheros de `docs/bootstrap/` a la raíz y hace el primer commit.
 3. **Revisa** `CLAUDE.md` y `openspec/config.yaml`: son el contexto que el agente leerá en cada change. Ajusta lo que no encaje antes del primer `propose`.
-4. **Abre Claude Code** en la raíz y comprueba que aparecen `/opsx:propose`, `/opsx:apply`, `/opsx:archive` y `/roadmap-propose`.
-5. **Primer change**: `/roadmap-propose 01` (equivale a `/opsx:propose` con el prompt del roadmap). Revisa `proposal.md` y las delta specs **antes** de aplicar.
-6. **Ciclo**: `/opsx:apply` → subagente `spec-verifier` → `/opsx:archive` → PR → merge. Repite con el siguiente change del roadmap.
+4. **Abre Claude Code** en la raíz y comprueba que aparecen `/openspec-propose`, `/openspec-apply-change`, `/openspec-archive-change` y `/roadmap-propose`.
+5. **Primer change**: `/roadmap-propose 01` (equivale a `/openspec-propose` con el prompt del roadmap). Revisa `proposal.md` y las delta specs **antes** de aplicar.
+6. **Ciclo**: `/openspec-apply-change` → subagente `spec-verifier` → `/openspec-archive-change` → PR → merge. Repite con el siguiente change del roadmap.
 
 ## Decisiones ya tomadas (ver ADR-0001)
 

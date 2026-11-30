@@ -6,8 +6,8 @@
 
 ## 1. Captura de la instantánea (manual, autor)
 
-- [ ] 1.1 En un directorio temporal fuera del repo, con `@fission-ai/openspec@1.14.0` y Claude Code, seguir `/empieza/primer-cambio/` al pie de la letra (mismo requisito de cancelación de reservas); copiar `openspec/` tras `/opsx:propose` a `examples/reservas-demo/propuesta/openspec/` y tras `/opsx:archive` a `examples/reservas-demo/archivado/openspec/`; verificar que ambos árboles coinciden con D1
-- [ ] 1.2 Crear `examples/reservas-demo/captura.json` con `openspecVersion`, `agent` y `capturedAt` (ISO 8601); verificar que el JSON parsea y que la versión es `1.14.0`
+- [ ] 1.1 En un directorio temporal fuera del repo, con `@fission@fission-ai/openspec@2.2.0` y Claude Code, seguir `/empieza/primer-cambio/` al pie de la letra (mismo requisito de cancelación de reservas); copiar `openspec/` tras `/openspec-propose` a `examples/reservas-demo/propuesta/openspec/` y tras `/openspec-archive-change` a `examples/reservas-demo/archivado/openspec/`; verificar que ambos árboles coinciden con D1
+- [ ] 1.2 Crear `examples/reservas-demo/captura.json` con `openspecVersion`, `agent` y `capturedAt` (ISO 8601); verificar que el JSON parsea y que la versión es `2.2.0`
 - [ ] 1.3 Añadir a `CLAUDE.md` una línea que indique que `examples/` es contenido de ejemplo y solo se toca para recapturar; verificar que el fichero sigue por debajo de su tamaño actual más una línea
 
 ## 2. Validación de la instantánea

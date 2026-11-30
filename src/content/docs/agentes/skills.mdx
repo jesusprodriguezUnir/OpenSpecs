@@ -1,8 +1,8 @@
 ---
 title: "Skills complementarias"
-description: "Qué skills de terceros conviene enchufar alrededor de /opsx:* (interrogar el ticket, TDD, diagnóstico de bugs, revisión, retro), cuáles no y cómo instalarlas."
-openspecVersion: "1.14.0"
-lastReviewed: 2026-10-30
+description: "Qué skills de terceros conviene enchufar junto a /openspec-* (interrogar el ticket, TDD, diagnóstico, revisión, retro), cuáles no y cómo instalarlas."
+openspecVersion: "2.2.0"
+lastReviewed: 2026-11-30
 level: intermedio
 sidebar:
   order: 3
@@ -23,17 +23,17 @@ El catálogo de skills cambia a menudo. Los veredictos de esta página son un pu
 | Invocada por el usuario | Solo la persona, como comando (`/grill-me`) | Orquestar un flujo |
 | Invocada por el modelo | La persona o el agente, cuando la tarea encaja | Aportar una disciplina reutilizable (`tdd`, `code-review`) |
 
-Una skill invocada por el usuario puede apoyarse en skills invocadas por el modelo, pero no en otras skills de usuario. Por eso las skills de disciplina (`tdd`) combinan bien con `/opsx:apply`.
+Una skill invocada por el usuario puede apoyarse en skills invocadas por el modelo, pero no en otras skills de usuario. Por eso las skills de disciplina (`tdd`) combinan bien con `/openspec-apply-change`.
 
 ## Qué usar en cada fase
 
 | Fase | Skill | Cómo encaja | Veredicto |
 |---|---|---|---|
-| Antes de `/opsx:propose` | `grill-with-docs` | Interroga el ticket hasta cerrar ambigüedades (límites, errores, casos simultáneos) y deja el glosario y las decisiones por escrito | Adoptar |
+| Antes de `/openspec-propose` | `grill-with-docs` | Interroga el ticket hasta cerrar ambigüedades (límites, errores, casos simultáneos) y deja el glosario y las decisiones por escrito | Adoptar |
 | Contexto de dominio | `domain-modeling` | Afina el lenguaje del dominio contra casos límite; necesita un glosario único (ver conflictos) | Adoptar |
-| Propuesta | `to-spec` | Solapa con `/opsx:propose` y publica la spec en el gestor de tickets: rompe «el qué en el backlog, el cómo en Git» | No usar |
+| Propuesta | `to-spec` | Solapa con `/openspec-propose` y publica la spec en el gestor de tickets: rompe «el qué en el backlog, el cómo en Git» | No usar |
 | Desglose | `to-tickets` | Solapa con `tasks.md` y duplicaría las subtareas | No usar |
-| Implementación | `tdd` | Refuerza `/opsx:apply`: cada escenario empieza como un test en rojo | Adoptar |
+| Implementación | `tdd` | Refuerza `/openspec-apply-change`: cada escenario empieza como un test en rojo | Adoptar |
 | Bugfix | `diagnosing-bugs` | Reproduce en rojo, minimiza, formula hipótesis y deja el test de regresión, que es el escenario del requisito MODIFIED | Adoptar |
 | Verificación | `code-review` | Su eje «Spec» comprueba si el código implementa fielmente la spec; compáralo con el subagente verificador | Probar |
 | PR | `pr` | Aporta riesgo de merge y evidencias antes y después; fusiónalo con tu plantilla de PR | Inspirarse |
@@ -46,7 +46,7 @@ Una skill invocada por el usuario puede apoyarse en skills invocadas por el mode
 
 1. **Un solo glosario.** Las skills de dominio mantienen un `GLOSSARY.md`, y OpenSpec tiene el glosario en el `context` de `openspec/config.yaml`. Deja el glosario en `GLOSSARY.md`, en la raíz, y haz que `config.yaml` lo referencie («Usa la terminología de GLOSSARY.md»).
 2. **Una sola palabra para «spec».** La spec de `to-spec` es un PRD con historias de usuario. En el repositorio, *spec* significa siempre spec de OpenSpec: requisitos con SHALL y escenarios.
-3. **Un solo comando de implementación.** La colección trae `implement`. Usa `/opsx:apply`, que marca `tasks.md`, y añade a `CLAUDE.md`: «Durante apply, sigue la disciplina de la skill `tdd`».
+3. **Un solo comando de implementación.** La colección trae `implement`. Usa `/openspec-apply-change`, que marca `tasks.md`, y añade a `CLAUDE.md`: «Durante apply, sigue la disciplina de la skill `tdd`».
 4. **Gestor de tickets.** El asistente de configuración solo trae plantillas para GitHub, GitLab y Markdown local. Con Jira o Azure DevOps, describe el flujo en prosa: «lectura vía MCP, nunca escritura; los estados los mueven automatizaciones nativas». Más en [Integración con Jira](/equipo/jira/).
 5. **Carpeta compartida.** `openspec init` y `openspec update` generan sus propias skills en `.claude/skills/`. Las de terceros conviven en la misma carpeta con nombres distintos; no edites las de OpenSpec.
 

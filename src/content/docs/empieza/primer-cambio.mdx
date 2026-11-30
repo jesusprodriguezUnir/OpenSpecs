@@ -1,10 +1,10 @@
 ---
 title: "Tu primer cambio en 30 minutos"
-description: "Tutorial práctico sobre un repositorio vacío: openspec init, /opsx:propose, /opsx:apply y /opsx:archive con un único requisito de gestión de reservas."
-openspecVersion: "1.14.0"
-lastReviewed: 2026-10-04
+description: "Tutorial práctico en un repositorio vacío: openspec init, /openspec-propose, /openspec-apply-change y /openspec-archive-change, con un requisito pequeño."
+openspecVersion: "2.2.0"
+lastReviewed: 2026-11-30
 level: inicio
-commands: ["/opsx:propose", "/opsx:apply", "/opsx:archive"]
+commands: ["/openspec-propose", "/openspec-apply-change", "/openspec-archive-change"]
 duration: 30
 sidebar:
   order: 4
@@ -12,11 +12,11 @@ sidebar:
 
 import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 
-Vas a recorrer el ciclo completo de OpenSpec sobre un repositorio vacío con **un solo requisito pequeño** de gestión de reservas: `openspec init`, `/opsx:propose`, `/opsx:apply` y `/opsx:archive`. Cada paso termina con lo que deberías ver, para que verifiques sin adivinar.
+Vas a recorrer el ciclo completo de OpenSpec sobre un repositorio vacío con **un solo requisito pequeño** de gestión de reservas: `openspec init`, `/openspec-propose`, `/openspec-apply-change` y `/openspec-archive-change`. Cada paso termina con lo que deberías ver, para que verifiques sin adivinar.
 
 ## Antes de empezar
 
-- OpenSpec 1.14.0 instalado y Node.js 20.19.0 o superior (ver la página de instalación).
+- OpenSpec 2.2.0 instalado y Node.js 20.19.0 o superior (ver la página de instalación).
 - Git.
 - **Un agente de IA compatible** con comandos de chat, por ejemplo Claude Code. Los pasos 2 a 4 se ejecutan en su chat, no en la terminal. Esta guía usa Claude Code; con otra herramienta, cambia el valor de `--tools`.
 
@@ -32,7 +32,7 @@ El agente es no determinista: los textos exactos de lo que genere variarán. Ver
 mkdir reservas-demo
 cd reservas-demo
 git init
-openspec init --tools claude
+openspec init --tools claude --scope project
 ```
   </TabItem>
   <TabItem label="bash">
@@ -40,7 +40,7 @@ openspec init --tools claude
 mkdir reservas-demo
 cd reservas-demo
 git init
-openspec init --tools claude
+openspec init --tools claude --scope project
 ```
   </TabItem>
 </Tabs>
@@ -49,7 +49,7 @@ openspec init --tools claude
 
 ```text
 reservas-demo/
-├── .claude/                 # skills y comandos /opsx:*
+├── .claude/                 # skills /openspec-*
 └── openspec/
     ├── config.yaml
     ├── specs/               # vacía
@@ -81,12 +81,12 @@ context: |
   Documentación y specs en español; palabras normativas (SHALL) y GIVEN/WHEN/THEN en inglés.
 ```
 
-## 2. Proponer el cambio con `/opsx:propose` (8 min)
+## 2. Proponer el cambio con `/openspec-propose` (8 min)
 
 En el chat del agente:
 
 ```text
-/opsx:propose reservas-cancelacion
+/openspec-propose reservas-cancelacion
 ```
 
 Describe el requisito cuando te lo pida, o pégalo directamente: «Un cliente puede cancelar una reserva hasta 24 horas antes de su inicio. Si falta menos, se rechaza».
@@ -128,13 +128,13 @@ openspec list --changes
 
 **Deberías ver** el change como válido y listado con su progreso de tareas, todavía a 0.
 
-## 3. Implementar con `/opsx:apply` (10 min)
+## 3. Implementar con `/openspec-apply-change` (10 min)
 
 ```text
-/opsx:apply
+/openspec-apply-change
 ```
 
-Con un único change activo no hace falta indicar el nombre; si tuvieras varios, usa `/opsx:apply reservas-cancelacion`. El agente implementa las tareas de `tasks.md` y las va marcando.
+Con un único change activo no hace falta indicar el nombre; si tuvieras varios, usa `/openspec-apply-change reservas-cancelacion`. El agente implementa las tareas de `tasks.md` y las va marcando.
 
 **Deberías ver:**
 
@@ -161,10 +161,10 @@ git status --short
 
 **Deberías ver** el change con todas las tareas completadas y los ficheros nuevos sin confirmar en Git.
 
-## 4. Archivar con `/opsx:archive` (5 min)
+## 4. Archivar con `/openspec-archive-change` (5 min)
 
 ```text
-/opsx:archive
+/openspec-archive-change
 ```
 
 OpenSpec fusiona el delta en la spec principal y mueve el change a `archive/`.
@@ -210,7 +210,7 @@ Archiva siempre antes del merge, dentro de la misma PR: así el código y las sp
 
 ## Si algo falla
 
-- **El agente no reconoce `/opsx:propose`.** Reinicia el agente en la carpeta del repositorio para que cargue `.claude/`, o regenera los ficheros con `openspec update`.
+- **El agente no reconoce `/openspec-propose`.** Reinicia el agente en la carpeta del repositorio para que cargue `.claude/`, o regenera los ficheros con `openspec update`.
 - **`validate --strict` falla.** Lee el mensaje: casi siempre es un requisito sin `SHALL` o sin escenarios, o un encabezado mal escrito. Corrígelo en el delta y vuelve a validar.
 - **El change es mayor de lo previsto.** Reduce el alcance a un único requisito antes de aplicar: un change pequeño es más fácil de revisar.
 

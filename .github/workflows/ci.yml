@@ -14,7 +14,7 @@ permissions:
   contents: read
 
 env:
-  OPENSPEC_VERSION: 1.14.0
+  OPENSPEC_VERSION: 2.2.0
   OPENSPEC_TELEMETRY: '0'
   ASTRO_TELEMETRY_DISABLED: '1'
 

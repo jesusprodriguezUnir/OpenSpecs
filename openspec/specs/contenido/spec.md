@@ -142,11 +142,11 @@ Las páginas `/guias/formato-de-specs/`, `/guias/flujo-opsx/`, `/guias/recetas/`
 - **THEN** ninguna contiene el texto "Página en preparación"
 
 ### Requirement: Orden de Guías en el sidebar
-El grupo Guías del sidebar SHALL listar sus páginas en este orden: Escribir specs, Flujo /opsx, Recetas, Proyectos existentes (brownfield), config.yaml y schemas personalizados.
+El grupo Guías del sidebar SHALL listar sus páginas en este orden: Escribir specs, Flujo de OpenSpec de principio a fin, Recetas, Proyectos existentes (brownfield), config.yaml y schemas personalizados, Migrar de OpenSpec 1.x a 2.x.
 
 #### Scenario: Orden de las páginas de Guías
 - **WHEN** se carga `/guias/formato-de-specs/`
-- **THEN** los enlaces del grupo Guías apuntan, en orden, a `/guias/formato-de-specs/`, `/guias/flujo-opsx/`, `/guias/recetas/`, `/guias/brownfield/` y `/guias/configuracion/`
+- **THEN** los enlaces del grupo Guías apuntan, en orden, a `/guias/formato-de-specs/`, `/guias/flujo-opsx/`, `/guias/recetas/`, `/guias/brownfield/`, `/guias/configuracion/` y `/guias/migracion-2x/`
 
 ### Requirement: Enlace "Siguiente paso" en Guías
 Cada página de Guías SHALL terminar con un enlace "Siguiente paso" hacia la página siguiente: formato-de-specs → flujo-opsx → recetas → brownfield → configuracion → `/agentes/claude-code/`. El destino SHALL existir en el sitio construido.
@@ -269,7 +269,7 @@ Cada término de `/referencia/glosario/` SHALL ser un encabezado cuyo `id` es el
 - **THEN** ningún `id` de encabezado de término se repite
 
 ### Requirement: Referencia de comandos coherente con la CLI fijada
-El repositorio SHALL versionar una fixture con la salida de ayuda de la CLI de OpenSpec y la lista de comandos de chat `/opsx:*` que genera `openspec init`, para la versión indicada en `openspecVersion` de las páginas de comandos. La comprobación SHALL fallar si `/referencia/cli/` documenta un comando o flag de `openspec` que no está en la fixture, si `/referencia/comandos-chat/` documenta un `/opsx:*` que no está en la fixture, o si la versión de la fixture no coincide con `openspecVersion` de esas páginas.
+El repositorio SHALL versionar una fixture de la CLI y comprobar contra ella `/referencia/cli/` y `/referencia/comandos-chat/`, incluida la versión declarada; cada discrepancia SHALL fallar la comprobación según sus escenarios.
 
 #### Scenario: Comando inexistente en la referencia CLI
 - **WHEN** `/referencia/cli/` documenta `openspec deploy` y la fixture no contiene ese comando
@@ -280,11 +280,15 @@ El repositorio SHALL versionar una fixture con la salida de ayuda de la CLI de O
 - **THEN** la comprobación falla e identifica el comando y el flag
 
 #### Scenario: Comando de chat inexistente
-- **WHEN** `/referencia/comandos-chat/` documenta `/opsx:proposal` y la fixture no lo contiene
-- **THEN** la comprobación falla e identifica `/opsx:proposal`
+- **WHEN** `/referencia/comandos-chat/` documenta `/openspec-deploy` y la fixture no contiene esa skill
+- **THEN** la comprobación falla e identifica `/openspec-deploy`
+
+#### Scenario: Comando de chat retirado
+- **WHEN** `/referencia/comandos-chat/` presenta `/opsx:propose` como comando vigente
+- **THEN** la comprobación falla e identifica `/opsx:propose`
 
 #### Scenario: Versión de la fixture distinta de la página
-- **WHEN** la fixture corresponde a la versión 1.14.0 y `/referencia/cli/` declara `openspecVersion: "1.15.0"`
+- **WHEN** la fixture corresponde a la versión 2.2.0 y `/referencia/cli/` declara `openspecVersion: "1.14.0"`
 - **THEN** la comprobación falla e indica ambas versiones
 
 #### Scenario: Comandos principales documentados
@@ -410,7 +414,7 @@ El sitio construido SHALL servir `/manual-openspec.pdf` con `Content-Type: appli
 - **THEN** el grupo «Recursos» del sidebar contiene un enlace a `/manual-openspec.pdf` y el sidebar sigue mostrando solo los siete grupos de primer nivel
 
 ### Requirement: Maquetación del manual como libro
-`/manual/` SHALL presentarse como un manual con portada (título «OpenSpec desde cero», subtítulo, autor y versión de OpenSpec de referencia), una página con la infografía «OpenSpec: desarrollo guiado por especificaciones con IA», un capítulo «00 · Cómo usar este manual» con una ruta de lectura por días, un índice agrupado en partes y una cabecera numerada por sección. Las secciones de los grupos Empieza, Guías, Con tu agente y En equipo SHALL numerarse como capítulos («Capítulo 01», «Capítulo 02»…) y las de Referencia, Recursos y Cómo se hizo como anexos con letra («Anexo A», «Anexo B»…), conservando el orden del sidebar.
+`/manual/` SHALL presentarse como un libro con portada, infografía, capítulo «Cómo usar este manual», índice agrupado en partes y cabeceras numeradas: capítulos para Empieza, Guías, Con tu agente y En equipo, y anexos con letra para Referencia, Recursos y Cómo se hizo, en el orden del sidebar.
 
 #### Scenario: Portada del manual
 - **WHEN** se carga `/manual/`
@@ -514,7 +518,7 @@ La colección `resources` SHALL incluir las entradas `mattpocock-skills` (reposi
 - **THEN** la entrada `roberto-canales-libro-sdd` indica el idioma español
 
 ### Requirement: Contenido incorporado de la base de conocimiento
-`/equipo/adopcion/` SHALL incluir, en su Definition of Done, un elemento que exija ver en rojo los tests de los escenarios antes de implementar. En «Riesgos y mitigaciones» SHALL incluir filas para tres riesgos: «Válido» confundido con «correcto», el agente que ajusta los tests para que pasen y las skills de terceros que se actualizan solas. `/referencia/faq/` SHALL incluir las preguntas «Si `openspec validate` pasa, ¿la spec es correcta?» y «¿El hook `Stop` sustituye a la pipeline?», y cada respuesta SHALL enlazar a `/equipo/gobierno/`.
+`/equipo/adopcion/` y `/referencia/faq/` SHALL incluir el contenido incorporado de la base de conocimiento que fijan sus escenarios: elementos de Definition of Done y riesgos en adopción, y preguntas de gobierno en la FAQ con enlace a `/equipo/gobierno/`.
 
 #### Scenario: Tests en rojo en la DoD
 - **WHEN** se carga `/equipo/adopcion/`
@@ -551,3 +555,14 @@ La sección SHALL NOT llevar etiqueta de capítulo ni de anexo, y SHALL NOT apar
 #### Scenario: Colofón sin numerar
 - **WHEN** se carga `/manual/`
 - **THEN** la sección «Colofón» no lleva etiqueta «Capítulo» ni «Anexo», y ninguna entrada numerada del índice apunta a ella
+
+### Requirement: Guía de migración de 1.x a 2.x
+El sitio SHALL publicar en el grupo Guías una página de migración de OpenSpec 1.x a 2.x con frontmatter de guía completo, una tabla de equivalencias entre cada comando `/opsx:*` de 1.x y su skill en 2.x, y los comandos `openspec update --dry-run` y `openspec update` con variantes PowerShell y bash.
+
+#### Scenario: Guía de migración publicada
+- **WHEN** se carga la página de migración en el sitio construido
+- **THEN** responde con contenido propio, aparece en el grupo Guías del sidebar y su cabecera de metadatos muestra una versión de OpenSpec 2.x
+
+#### Scenario: Tabla de equivalencias completa
+- **WHEN** se compara la tabla de equivalencias con la lista de comandos `/opsx:*` de la fixture de 1.x conservada para la migración
+- **THEN** cada comando `/opsx:*` tiene una fila con su skill equivalente o la indicación «sin equivalente»

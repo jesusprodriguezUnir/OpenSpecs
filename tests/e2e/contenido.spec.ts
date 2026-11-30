@@ -20,7 +20,7 @@ test.describe('contenido', () => {
 		await expect(header).toHaveCount(1);
 		await expect(header.locator('[data-meta="level"] dd')).toHaveText('Inicio');
 		await expect(header.locator('[data-meta="duration"] dd')).toHaveText('30 min');
-		await expect(header.locator('[data-meta="openspec-version"] dd')).toHaveText('1.14.0');
+		await expect(header.locator('[data-meta="openspec-version"] dd')).toHaveText('2.2.0');
 		await expect(header.locator('[data-meta="last-reviewed"] dd')).toHaveText(
 			lastReviewedLabel('empieza/primer-cambio.mdx'),
 		);
@@ -30,7 +30,7 @@ test.describe('contenido', () => {
 		await page.goto('/guias/recetas/');
 		const header = page.locator(HEADER);
 		await expect(header.locator('[data-meta="level"] dd')).toHaveText('Intermedio');
-		await expect(header.locator('[data-meta="openspec-version"] dd')).toHaveText('1.14.0');
+		await expect(header.locator('[data-meta="openspec-version"] dd')).toHaveText('2.2.0');
 		await expect(header.locator('[data-meta="last-reviewed"] dd')).toHaveText(lastReviewedLabel('guias/recetas.mdx'));
 		await expect(header.locator('[data-meta="duration"]')).toHaveCount(0);
 		await expect(header).not.toContainText('min');
@@ -130,7 +130,7 @@ test.describe('contenido: comandos de la página', () => {
 
 	test('Scenario: Comandos declarados documentados', async ({ page }) => {
 		const names = [...new Set(declaredCommands().flatMap((d) => d.commands))].join(' ');
-		expect(names).toMatch(/\/opsx:/);
+		expect(names).toMatch(/\/openspec-/);
 		expect(undocumentedCommands(names, await chatReference(page))).toEqual([]);
 	});
 
@@ -138,7 +138,7 @@ test.describe('contenido: comandos de la página', () => {
 		const pages = [];
 		for (const d of declaredCommands()) pages.push({ ...d, body: await bodyText(page, d.page) });
 		expect(commandsMissingFromBody(pages)).toEqual([]);
-		const synthetic = [{ page: '/guias/ejemplo/', commands: ['/opsx:propose', '/opsx:verify'], body: 'Usa /opsx:propose.' }];
-		expect(commandsMissingFromBody(synthetic)).toEqual(['/guias/ejemplo/: /opsx:verify']);
+		const synthetic = [{ page: '/guias/ejemplo/', commands: ['/openspec-propose', '/openspec-verify'], body: 'Usa /openspec-propose.' }];
+		expect(commandsMissingFromBody(synthetic)).toEqual(['/guias/ejemplo/: /openspec-verify']);
 	});
 });
