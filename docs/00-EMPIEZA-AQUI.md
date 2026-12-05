@@ -3,6 +3,8 @@
 > Proyecto: web en Astro que enseña a usar OpenSpec desde cero, **construida a su vez con OpenSpec** (dogfooding).
 > Ubicación: `D:\Personal\OpenSpecs` · Preparado el 03/10/2026
 
+> **Documento histórico del arranque (03/10/2026).** El bootstrap ya se ejecutó y `docs/bootstrap/` no se mantiene: sus copias de `README.md` y `CLAUDE.md` están desfasadas respecto a las de la raíz, que son las vigentes. Hoy el repositorio usa **OpenSpec 2.2.0** (skills `/openspec-*` en lugar de `/opsx:*`, ver `proyecto/07-novedades-openspec-2.md`). Para trabajar en el día a día, empieza por el `README.md` de la raíz.
+
 ## Por qué la raíz solo contiene `docs/`
 
 `create-astro` aborta si el directorio no está vacío, pero ignora una lista blanca de entradas (`docs`, `.git`, `.gitignore`, `LICENSE`…). Por eso **toda la documentación vive en `docs/`** y los ficheros que deben ir en la raíz (`CLAUDE.md`, `openspec/config.yaml`, `.claude/…`, `.github/…`) esperan en `docs/bootstrap/` hasta que el script los copie tras el scaffolding. Las carpetas `claude/` y `github/` se guardan **sin punto** y el script las copia como `.claude/` y `.github/` (además así Claude Code no las carga como configuración activa mientras están en `docs/`).
@@ -13,7 +15,7 @@
 docs/
 ├── 00-EMPIEZA-AQUI.md                 ← este fichero
 ├── openspec-kb/                       ← base de conocimiento (fuente del contenido de la web)
-│   └── 00…10-*.md
+│   └── 00…12-*.md
 ├── proyecto/
 │   ├── 01-vision-y-alcance.md         ← qué construimos, para quién, qué no
 │   ├── 02-adr-0001-stack.md           ← Starlight vs Astro a medida vs alternativas
@@ -21,7 +23,8 @@ docs/
 │   ├── 04-roadmap-de-changes.md       ← backlog ordenado de changes + prompt /openspec-propose de cada uno
 │   ├── 05-convenciones.md             ← ramas, commits, idioma, PR, DoD
 │   ├── 06-calidad-seo-legal.md        ← SEO, accesibilidad, rendimiento, LSSI-CE/RGPD
-│   └── 07-novedades-openspec-1.14.md  ← diferencias entre la KB (1.13) y la versión actual
+│   ├── 07-novedades-openspec-2.md     ← diferencias entre la KB (1.13) y la CLI 2.2.0 (sustituye a la nota de 1.14)
+│   └── 08-adr-0002-overrides.md       ← overrides de Starlight permitidos
 └── bootstrap/
     ├── bootstrap.ps1                  ← scaffolding + openspec init + copia de ficheros
     ├── README.md                      ← README definitivo del repo
@@ -34,7 +37,7 @@ docs/
     └── github/workflows/ci.yml
 ```
 
-## Versiones de referencia (comprobadas el 03/10/2026)
+## Versiones de referencia (comprobadas el 03/10/2026; OpenSpec migrado a 2.2.0 en w19)
 
 | Paquete | Versión | Nota |
 |---|---|---|
@@ -68,4 +71,4 @@ docs/
 
 - **Specs de un sitio de contenidos**: el riesgo es escribir specs triviales ("la página X existe"). Las specs deben capturar comportamiento verificable (navegación, metadatos SEO, esquema de contenido, build que falla si falta un campo). El contenido editorial en sí no se especifica: se revisa en la PR.
 - **Hook `Stop` en Windows**: Claude Code ejecuta los hooks con la shell configurada (Git Bash por defecto). Si `openspec` no está en el `PATH` de esa shell, el hook falla en cada turno. Verifícalo tras el paso 4.
-- **Deriva de versiones**: la KB está escrita para 1.13; consulta `proyecto/07-novedades-openspec-1.14.md` antes de redactar las páginas de comandos.
+- **Deriva de versiones**: la KB está escrita para 1.13; consulta `proyecto/07-novedades-openspec-2.md` antes de redactar las páginas de comandos.
