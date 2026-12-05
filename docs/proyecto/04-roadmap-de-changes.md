@@ -4,26 +4,36 @@ Backlog ordenado del proyecto. **Cada fila es un change de OpenSpec** (= una ram
 
 - Nombre del change y de la rama: `wNN-<slug>` (p. ej. `w01-fundacion-starlight`).
 - Lanzar con `/roadmap-propose NN` (comando del proyecto) o copiando el prompt en `/openspec-propose`.
+- Fuera del roadmap también se archivaron `fix-cursor-terminal` y `chore-cobertura-escenarios`.
 - Revisar **siempre** proposal + delta specs antes de `/openspec-apply-change`.
 - Dominios de spec previstos: `navegacion`, `contenido`, `seo`, `accesibilidad`, `busqueda`, `calidad`, `despliegue`, `showcase`, `legal`.
 
 ## Resumen
 
-| NN | Change | Tipo | Dominios | Depende de |
-|---|---|---|---|---|
-| 00 | *Bootstrap (manual, sin change)* | setup | — | — |
-| 01 | `w01-fundacion-starlight` | feature | navegacion, seo | 00 |
-| 02 | `w02-calidad-ci` | feature | calidad | 01 |
-| 03 | `w03-esquema-de-contenido` | feature | contenido | 01 |
-| 04 | `w04-landing` | feature | navegacion, seo | 01 |
-| 05 | `w05-seccion-empieza` | contenido | contenido | 03 |
-| 06 | `w06-seccion-guias` | contenido | contenido | 03 |
-| 07 | `w07-agentes-y-equipo` | contenido | contenido | 03 |
-| 08 | `w08-referencia-y-recursos` | feature + contenido | contenido, busqueda | 03 |
-| 09 | `w09-como-se-hizo` | feature | showcase | 03 |
-| 10 | `w10-seo-avanzado` | feature | seo | 04 |
-| 11 | `w11-legal-y-analitica` | feature | legal | 01 |
-| 12 | `w12-despliegue-vercel` | feature | despliegue | 02 |
+| NN | Change | Tipo | Dominios | Depende de | Estado |
+|---|---|---|---|---|---|
+| 00 | *Bootstrap (manual, sin change)* | setup | — | — | hecho |
+| 01 | `w01-fundacion-starlight` | feature | navegacion, seo | 00 | archivado |
+| 02 | `w02-calidad-ci` | feature | calidad | 01 | archivado |
+| 03 | `w03-esquema-de-contenido` | feature | contenido | 01 | archivado |
+| 04 | `w04-landing` | feature | navegacion, seo | 01 | archivado |
+| 05 | `w05-seccion-empieza` | contenido | contenido | 03 | archivado |
+| 06 | `w06-seccion-guias` | contenido | contenido | 03 | archivado |
+| 07 | `w07-agentes-y-equipo` | contenido | contenido | 03 | archivado |
+| 08 | `w08-referencia-y-recursos` | feature + contenido | contenido, busqueda | 03 | archivado |
+| 09 | `w09-como-se-hizo` | feature | showcase | 03 | archivado |
+| 10 | `w10-seo-avanzado` | feature | seo | 04 | archivado |
+| 11 | `w11-legal-y-analitica` | feature | legal | 01 | abierto (falta activar Web Analytics en Vercel) |
+| 12 | `w12-despliegue-vercel` | feature | despliegue | 02 | archivado |
+| 13 | `w13-rediseno-landing` | feature | landing | — | archivado |
+| 14 | `w14-manual-pdf` | feature | calidad, contenido | — | archivado |
+| 15 | `w15-infografia-sdd` | contenido | contenido, landing | — | archivado |
+| 16 | `w16-caso-completo-reservas` | contenido | contenido | — | abierto, sin empezar |
+| 17 | `w17-unificar-kb-y-manual` | contenido | contenido | — | archivado |
+| 18 | `w18-rediseno-visual` | feature | calidad, contenido, landing, navegacion | — | abierto (4 tareas pendientes) |
+| 19 | `w19-migracion-openspec-2` | feature | calidad, contenido, seo | — | archivado |
+
+Los changes 13–19 surgieron después de planificar el roadmap; su detalle está en su `proposal.md` (archivado o en `openspec/changes/`). Los dominios salen de sus delta specs.
 
 > **Orden recomendado**: 01 → 02 → 03 → 12 (desplegar pronto, preview por PR) → 04 → 05… El contenido (05–08) puede ir en paralelo con git worktrees (receta 4).
 
@@ -251,7 +261,7 @@ previews por PR. Escenarios sobre las cabeceras observables en la respuesta.
 
 **Objetivo**: migrar el sitio y el repositorio a OpenSpec 2.x (los comandos `/opsx:*` desaparecen en 2.0.0 y se sustituyen por skills en `.agents/skills/`). Depende de decidir qué pasa con los changes abiertos (w11, w16, w18).
 
-**Prompt**: ver `openspec/changes/w19-migracion-openspec-2/proposal.md`.
+**Prompt**: ver `openspec/changes/archive/2026-11-30-w19-migracion-openspec-2/proposal.md`.
 
 ---
 
@@ -259,5 +269,5 @@ previews por PR. Escenarios sobre las cabeceras observables en la respuesta.
 
 - Versión en inglés (i18n Starlight).
 - Playground: validador de specs en el navegador (isla) — evaluar si OpenSpec expone algo usable en browser.
-- Generar automáticamente la referencia de CLI desde `openspec --help` en CI.
+- Generar automáticamente la referencia de CLI desde `openspec --help` en CI (hoy hay fixture versionada con `npm run snapshot:openspec` y test de coherencia; falta generar la página).
 - Comparativa interactiva OpenSpec vs Spec Kit vs Kiro.

@@ -2,7 +2,7 @@
 
 - **Estado**: Propuesto (03/10/2026)
 - **Decisores**: Jesús
-- **Contexto técnico**: Astro 7.3.x, Starlight 0.42.x, Node ≥ 22.12, OpenSpec 1.14.0
+- **Contexto técnico**: Astro 7.3.x, Starlight 0.42.x, Node ≥ 22.12, OpenSpec 1.14.0 en la fecha de la decisión (migrado a 2.2.0 en w19; ver `07-novedades-openspec-2.md`)
 
 ## Contexto
 

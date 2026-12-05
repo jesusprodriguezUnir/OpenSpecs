@@ -2,11 +2,14 @@
 
 Guía web en español para aprender a usar [OpenSpec](https://openspec.dev) desde cero, construida con **Astro + Starlight** y desarrollada, a su vez, **con OpenSpec**.
 
+Publicada en <https://openspec-ochre.vercel.app> · Manual en PDF: [`/manual-openspec.pdf`](https://openspec-ochre.vercel.app/manual-openspec.pdf).
+
 ## Requisitos
 
 - Node.js ≥ 22.12 (Astro 7)
-- OpenSpec CLI 1.14.0: `npm i -g @fission-ai/openspec@1.14.0`
+- OpenSpec CLI 2.2.0 (la misma que fija la CI): `npm i -g @fission-ai/openspec@2.2.0`
 - Claude Code
+- Opcional: [lychee](https://github.com/lycheeverse/lychee) para `npm run links`
 
 ## Comandos
 
@@ -21,7 +24,10 @@ Guía web en español para aprender a usar [OpenSpec](https://openspec.dev) desd
 | `npm run test:e2e` | Tests E2E y de accesibilidad (Playwright contra `astro preview`) |
 | `npm run test` | Unitarios y después E2E |
 | `npm run links` | Enlaces internos de `dist/` (requiere `npm run build` y lychee) |
-| `openspec validate --all --strict` | Valida specs y changes |
+| `npm run snapshot:openspec` | Regenera la fixture de `openspec --help` en `tests/fixtures/` |
+| `npm run manual:pdf` | Regenera `public/manual-openspec.pdf` y su hash |
+| `npm run manual:check` | Falla si el PDF no corresponde al contenido actual |
+| `openspec validate --all --strict --no-interactive` | Valida specs y changes |
 | `npm run scenarios:check` | Cada Scenario de `openspec/specs/` tiene un test (línea base en `tests/escenarios-sin-test.json`) |
 
 ## Comprobar enlaces
@@ -40,20 +46,37 @@ Sin lychee, `npm run links` falla con un mensaje claro y los tests de enlaces de
 
 ## Cómo se trabaja
 
-1. Elige el siguiente change en [`docs/proyecto/04-roadmap-de-changes.md`](docs/proyecto/04-roadmap-de-changes.md).
-2. En Claude Code: `/roadmap-propose NN` → revisa proposal y specs.
-3. `/openspec-apply-change` → subagente `spec-verifier` → `/openspec-archive-change`.
-4. PR contra `main` (plantilla incluida) → CI verde → merge.
+1. Elige el siguiente change en [`docs/proyecto/04-roadmap-de-changes.md`](docs/proyecto/04-roadmap-de-changes.md) (fuera del roadmap: `/openspec-propose fix-<slug>` o `chore-<slug>`).
+2. En Claude Code: `/roadmap-propose NN` → revisa proposal y delta specs **antes** de aplicar.
+3. `/openspec-apply-change` → subagente `spec-verifier` → `/openspec-archive-change` (el archive va en la misma PR, en un commit propio).
+4. PR contra `main` (plantilla incluida) → CI verde → merge *squash*.
 
-Detalles en [`docs/00-EMPIEZA-AQUI.md`](docs/00-EMPIEZA-AQUI.md) y [`docs/proyecto/05-convenciones.md`](docs/proyecto/05-convenciones.md).
+Cambios solo editoriales (redacción, erratas, documentación del repo): sin change, PR con etiqueta `no-spec`.
+
+Detalles en [`docs/proyecto/05-convenciones.md`](docs/proyecto/05-convenciones.md). Diferencias entre la KB (1.13) y la CLI actual: [`docs/proyecto/07-novedades-openspec-2.md`](docs/proyecto/07-novedades-openspec-2.md).
+
+## CI
+
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) ejecuta jobs independientes y bloqueantes: validación de specs (`openspec validate --strict`), cobertura de escenarios, `astro check` + build + `manual:check`, tests unitarios, E2E/a11y y enlaces internos sobre `dist/`. Vercel despliega un preview por PR.
 
 ## Estructura
 
 ```
 .
-├── docs/                 # documentación del proyecto y base de conocimiento (no se publica)
-├── openspec/             # specs (fuente de verdad) y changes
+├── docs/
+│   ├── proyecto/         # visión, ADRs, arquitectura de información, roadmap, convenciones, calidad
+│   ├── openspec-kb/      # base de conocimiento (fuente editorial, escrita para OpenSpec 1.13)
+│   └── bootstrap/        # ficheros del arranque inicial (histórico, no se mantiene)
+├── openspec/             # specs (fuente de verdad), changes abiertos y archive/
 ├── src/content/docs/     # contenido publicado (Starlight)
-├── .claude/              # comandos, skills, subagente y settings de Claude Code
+├── scripts/              # manual PDF, snapshot de la CLI, cobertura de escenarios, enlaces
+├── tests/                # unit/ (Vitest), e2e/ (Playwright + axe), fixtures de la CLI
+├── .claude/              # skills de OpenSpec, comando /roadmap-propose, subagente spec-verifier
 └── .github/              # CI y plantilla de PR
 ```
+
+`CLAUDE.md` y `AGENTS.md` tienen el mismo contenido (uno por agente): si cambias uno, cambia el otro.
+
+## Estado
+
+Changes abiertos en `openspec/changes/`: `w11-legal-y-analitica` (falta activar Web Analytics en Vercel), `w18-rediseno-visual` y `w16-caso-completo-reservas` (sin empezar). El resto está archivado en `openspec/changes/archive/`.
