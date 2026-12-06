@@ -1,8 +1,8 @@
 ---
 title: "config.yaml y schemas personalizados"
-description: "Cómo ajustar OpenSpec a tu proyecto con openspec/config.yaml (schema, context, rules y operations) y cómo crear schemas de flujo personalizados."
-openspecVersion: "2.2.0"
-lastReviewed: 2026-11-30
+description: "Cómo ajustar OpenSpec 2.3.0 con config.yaml (schema, context, rules, operations, lifecycle y store), worksets y schemas personalizados."
+openspecVersion: "2.3.0"
+lastReviewed: 2026-12-06
 level: avanzado
 sidebar:
   order: 5
@@ -43,9 +43,64 @@ operations:
 - **`context`**: se aplica a **todos** los artefactos. Incluye solo restricciones que el agente no puede deducir leyendo el código; repetir lo obvio solo gasta contexto.
 - **`rules.<artefacto>`**: reglas específicas de un artefacto (`proposal`, `specs`, `design`, `tasks`).
 - **`operations`**: orientación para la ejecución de apply y archive.
+- **`lifecycle`** *(nuevo en 2.3.0)*: acciones reutilizables asociadas a puntos de control del flujo.
+- **`store`** *(beta)*: identificador de un repositorio independiente de planificación al que apunta el proyecto.
 
 <Aside>
-`operations.apply.guidance` y `operations.archive.guidance` Separan las instrucciones de ejecución de las reglas de cada artefacto.
+`operations.apply.guidance` y `operations.archive.guidance` separan las instrucciones de ejecución de las reglas de cada artefacto.
+</Aside>
+
+## Lifecycle Actions (OpenSpec 2.3.0)
+
+Desde OpenSpec 2.3.0, puedes extender el flujo del agente con **Lifecycle Actions**: acciones discretas y reutilizables que se disparan en puntos de control concretos del ciclo de vida de un change (antes o después de crear, implementar o archivar). Son opcionales y se configuran bajo la clave `lifecycle` en `openspec/config.yaml`.
+
+Cada acción define su modo de ejecución:
+
+- **`auto`**: el agente la ejecuta automáticamente al alcanzar el punto de control.
+- **`suggest`**: el agente propone ejecutarla y espera confirmación antes de actuar.
+
+```yaml title="openspec/config.yaml"
+lifecycle:
+  before-apply:
+    - name: mover-ticket-en-curso
+      mode: suggest
+      instruction: |
+        Si el change referencia un ticket en Jira o GitHub Issues, propone moverlo a "En curso".
+  after-archive:
+    - name: borrador-notas-version
+      mode: suggest
+      instruction: |
+        Propone redactar una entrada breve para las notas de versión a partir de proposal.md.
+```
+
+Para inspeccionar qué acciones están configuradas sin ejecutar nada:
+
+<Tabs syncKey="shell">
+  <TabItem label="PowerShell">
+```powershell title="PowerShell"
+openspec lifecycle actions
+openspec lifecycle actions --at after-archive --json
+```
+  </TabItem>
+  <TabItem label="bash">
+```bash title="bash"
+openspec lifecycle actions
+openspec lifecycle actions --at after-archive --json
+```
+  </TabItem>
+</Tabs>
+
+## Trabajo multi-repo con Stores y Worksets (beta)
+
+Cuando un cambio afecta a varios repositorios (por ejemplo, una API de reservas y su cliente web), puedes separar la planificación en un repositorio dedicado llamado **store** y abrirlo junto al código mediante un **workset**.
+
+- En el repositorio de código, `openspec/config.yaml` declara `store: <id>` para apuntar al store registrado en tu máquina.
+- **`openspec store`** gestiona los stores (`setup`, `register`, `unregister`, `list`, `doctor`).
+- **`openspec workset`** guarda listas locales de carpetas (`create`, `list`, `open`, `remove`) y genera un `.code-workspace` temporal para que tu editor y el agente vean código y specs a la vez.
+- **`openspec doctor`** y **`openspec context`** comprueban la salud de las relaciones y muestran el contexto resuelto del proyecto y su store.
+
+<Aside type="caution" title="Superficie en beta">
+Tanto `openspec store` como `openspec workset` siguen en fase beta en OpenSpec 2.3.0. Revisa `openspec store --help` y `openspec workset --help` al actualizar de versión.
 </Aside>
 
 ## CLAUDE.md o config.yaml

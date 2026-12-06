@@ -1,8 +1,8 @@
 ---
 title: "Instalación"
-description: "Instala OpenSpec 2.2.0, inicializa un repositorio con una herramienta de IA, entiende la estructura generada y conoce los comandos de terminal esenciales."
-openspecVersion: "2.2.0"
-lastReviewed: 2026-11-30
+description: "Instala OpenSpec 2.3.0 con binario autónomo o npm, inicializa un repositorio con --scope y conoce la estructura y comandos esenciales."
+openspecVersion: "2.3.0"
+lastReviewed: 2026-12-06
 level: inicio
 sidebar:
   order: 3
@@ -12,28 +12,49 @@ import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 
 ## Requisitos
 
-- **Node.js 20.19.0 o superior** (recomendado una LTS reciente).
 - **Git**.
-- Un **asistente de IA compatible** (por ejemplo Claude Code). OpenSpec prepara los comandos para él, pero no lo incluye.
+- Un **asistente de IA compatible** (por ejemplo Claude Code). OpenSpec prepara las skills para él, pero no lo incluye.
+- **Node.js 20.19.0 o superior** solo si eliges instalar la CLI vía npm (el instalador autónomo no requiere Node.js).
 
 ## Instalar la CLI
+
+### Opción 1: binario autónomo (sin Node.js)
 
 <Tabs syncKey="shell">
   <TabItem label="PowerShell">
 ```powershell
-npm install -g @fission-ai/openspec@latest
+irm https://openspec.dev/cli/install.ps1 | iex
 openspec --version
 ```
   </TabItem>
   <TabItem label="bash">
 ```bash
-npm install -g @fission-ai/openspec@latest
+curl -fsSL https://openspec.dev/cli/install.sh | sh
 openspec --version
 ```
   </TabItem>
 </Tabs>
 
-También puedes instalarlo con pnpm, yarn, bun o nix. Esta web está escrita contra la versión **2.2.0**.
+Si ya tienes OpenSpec instalado vía npm y quieres pasar al binario autónomo, también puedes ejecutar `openspec install` (o `openspec install 2.3.0` para fijar versión).
+
+### Opción 2: mediante npm
+
+<Tabs syncKey="shell">
+  <TabItem label="PowerShell">
+```powershell
+npm install -g @fission-ai/openspec@2.3.0
+openspec --version
+```
+  </TabItem>
+  <TabItem label="bash">
+```bash
+npm install -g @fission-ai/openspec@2.3.0
+openspec --version
+```
+  </TabItem>
+</Tabs>
+
+También puedes instalarlo con pnpm, yarn, bun o nix. Esta web está escrita contra la versión **2.3.0**.
 
 La telemetría solo recoge el nombre del comando y la versión. En entornos corporativos conviene desactivarla; en CI ya se desactiva sola.
 
@@ -88,18 +109,20 @@ openspec init --tools claude --scope project
   </TabItem>
 </Tabs>
 
-<Aside type="caution" title="Cambios respecto a la 1.x">
-`--tools` admite más de 40 herramientas, además de los valores especiales `all` y `none`, y acepta una lista separada por comas. Ejecuta `openspec init --help` para ver los identificadores válidos de tu versión.
+<Aside type="caution" title="Herramientas y alcance (--scope)">
+`--tools` admite más de 80 herramientas, además de `all` y `none`, y acepta una lista separada por comas (`openspec init --help` lista todos los identificadores). En OpenSpec 2.x, sin `--scope`, las skills se instalan en alcance `global` (en tu carpeta de usuario para todos los proyectos); pasa `--scope project` para mantenerlas versionadas dentro del repositorio.
 </Aside>
 
 Opciones útiles de `init`:
 
 | Opción | Efecto |
 |---|---|
-| `--tools <lista>` | Herramientas de IA para las que generar comandos y skills (`all`, `none` o lista) |
+| `--tools <lista>` | Herramientas de IA para las que generar skills (`all`, `none` o lista separada por comas) |
+| `--scope <alcance>` | Dónde se instalan las skills: `global` (toda la máquina, valor por defecto) o `project` (este repositorio) |
 | `--language <idioma>` | Idioma de los artefactos nuevos. No sobrescribe un `config.yaml` existente: si ya existe, indica el idioma en `context` |
 | `--profile <perfil>` | Perfil de workflows: `core` o `custom` |
-| `--force` | Limpia ficheros legacy de versiones anteriores |
+| `--copilot-cloud` / `--no-copilot-cloud` | Configura u omite los ficheros del agente en la nube de GitHub Copilot sin preguntar |
+| `--force` | Limpia ficheros heredados de versiones anteriores sin preguntar |
 
 ## Estructura generada
 
@@ -159,8 +182,8 @@ openspec config profile
   </TabItem>
 </Tabs>
 
-<Aside type="caution" title="Nuevo en 2.x">
-`/openspec-update-change` sustituye a `/opsx:update` de 1.x. Solo modifica artefactos de planificación y nunca toca código.
+<Aside type="note" title="Planificación coherente">
+`/openspec-update-change` revisa los artefactos de planificación de un change y los mantiene coherentes entre sí sin modificar código. Si migras desde 1.x, consulta la [guía de migración](/guias/migracion-2x/).
 </Aside>
 
 ## `config.yaml`
@@ -184,8 +207,8 @@ rules:
 - `context` se aplica a **todos** los artefactos. Incluye solo restricciones que el agente no pueda deducir leyendo el código.
 - `rules.<artefacto>` se aplica solo al artefacto indicado.
 
-<Aside type="caution" title="Bloque nuevo: operations">
-`config.yaml` admite además `operations.apply.guidance` y `operations.archive.guidance`: orientación para la ejecución de `apply` y `archive`, separada de las reglas de los artefactos. No aparecía en la documentación de la 1.13.
+<Aside type="note" title="Bloques avanzados: operations y lifecycle">
+`config.yaml` admite además `operations` (`apply.guidance` y `archive.guidance`) y, desde OpenSpec 2.3.0, `lifecycle` para acciones en puntos de control del flujo. Los detalles están en [config.yaml y schemas personalizados](/guias/configuracion/).
 </Aside>
 
 ## Comandos de terminal esenciales

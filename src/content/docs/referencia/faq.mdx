@@ -1,8 +1,8 @@
 ---
 title: "FAQ"
-description: "Preguntas frecuentes sobre OpenSpec 2.2.0: specs y changes, cuándo archivar, bugs, validación y verja, skills, Jira y Azure DevOps, idioma y telemetría."
-openspecVersion: "2.2.0"
-lastReviewed: 2026-11-30
+description: "Preguntas frecuentes sobre OpenSpec 2.3.0: specs y changes, cuándo archivar, lifecycle actions, multi-repo, validación, skills, Jira, idioma y telemetría."
+openspecVersion: "2.3.0"
+lastReviewed: 2026-12-06
 sidebar:
   order: 5
 ---
@@ -37,7 +37,11 @@ Se proponen como comportamiento correcto con un requisito MODIFIED. El bug queda
 
 ### ¿Qué hago si la revisión pide cambios en la propuesta?
 
-Itera sobre el mismo change. En 2.2.0, `/openspec-update-change` revisa los artefactos de planificación y los mantiene coherentes entre sí sin tocar código.
+Itera sobre el mismo change. Con `/openspec-update-change` revisas los artefactos de planificación y los mantienes coherentes entre sí sin tocar código.
+
+### ¿Para qué sirven las Lifecycle Actions de 2.3.0?
+
+Permiten declarar en `openspec/config.yaml` (clave `lifecycle`) acciones reutilizables en puntos de control del flujo, en modo `auto` o `suggest` (por ejemplo, comprobar tickets enlazados o proponer notas de versión al archivar). Se inspeccionan sin ejecutar nada con `openspec lifecycle actions`. Más en [config.yaml y schemas personalizados](/guias/configuracion/).
 
 ### ¿Cómo evito que las specs se queden desactualizadas?
 
@@ -63,7 +67,7 @@ No. Cada Scenario debe tener un test automatizado. Las specs dicen qué debe pas
 
 ### ¿Qué modelos de IA puedo usar?
 
-OpenSpec es agnóstico: depende de la herramienta. `openspec init --tools` admite más de 40 asistentes. Con Claude Code se suele usar un modelo más capaz para explorar, proponer y verificar, y otro más rápido para implementar.
+OpenSpec es agnóstico: depende de la herramienta. `openspec init --tools` admite más de 80 asistentes (`openspec init --help` lista todos los identificadores). Con Claude Code se suele usar un modelo más capaz para explorar, proponer y verificar, y otro más rápido para implementar.
 
 ### ¿Funciona con Jira y con Azure DevOps?
 
@@ -79,7 +83,7 @@ No. Elige una sola fuente; recomendamos `tasks.md`.
 
 ### ¿Qué pasa si front y back están en repositorios distintos?
 
-Puedes guardar las specs en el repositorio que define el contrato (normalmente el backend) o usar stores: repositorios OpenSpec independientes que se gestionan con `openspec store`.
+Puedes guardar las specs en el repositorio que define el contrato (normalmente el backend) o usar **stores** y **worksets** (en beta): repositorios OpenSpec independientes gestionados con `openspec store` y abiertos junto al código con `openspec workset`. Con `openspec doctor` y `openspec context` compruebas la salud de las relaciones y el contexto combinado. Ver [Recetas](/guias/recetas/) y [config.yaml](/guias/configuracion/).
 
 ### ¿Las skills de terceros sustituyen a OpenSpec?
 

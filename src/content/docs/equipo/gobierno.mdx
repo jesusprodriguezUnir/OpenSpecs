@@ -1,8 +1,8 @@
 ---
 title: "Gobierno del cambio"
 description: "Cuándo una spec manda de verdad: espectro de autoridad, verja frente a detección temprana, reparto de papeles, cierre calculado y lo que OpenSpec deja fuera."
-openspecVersion: "2.2.0"
-lastReviewed: 2026-11-30
+openspecVersion: "2.3.0"
+lastReviewed: 2026-12-06
 level: avanzado
 sidebar:
   order: 4
@@ -78,7 +78,7 @@ OpenSpec aporta la separación entre spec vigente y propuesta, deltas por capaci
 | Carencia | Cómo cubrirla |
 |---|---|
 | La sincronización puede adelantar la «verdad vigente» antes del cierre autorizado | Fusionar en `openspec/specs/` solo al archivar dentro de la PR, y proteger esa carpeta con CODEOWNERS y rama protegida |
-| `config.yaml` orienta al agente, pero no concede permisos ni protege rutas | Permisos reales: `deny` de escritura sobre `openspec/specs/**` en la configuración del agente y política de rama en el repositorio |
+| `config.yaml` orienta al agente (incluidas las *lifecycle actions* de 2.3.0), pero no concede permisos ni protege rutas | Permisos reales: `deny` de escritura sobre `openspec/specs/**` en la configuración del agente y política de rama en el repositorio |
 | «Válido» no significa «correcto»: el validador comprueba la forma, no el significado | Revisión humana de la delta spec con checklist y trazabilidad de cada escenario a su test |
 | Ninguna herramienta garantiza el comportamiento | Los tests son del proyecto: cada escenario tiene un test automatizado en la verja |
 

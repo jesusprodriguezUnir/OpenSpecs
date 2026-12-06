@@ -1,8 +1,8 @@
 ---
 title: "Glosario"
 description: "Glosario de OpenSpec y del desarrollo guiado por specs: spec, change, delta spec, archive, spec-anchored, verja, MCP y más, cada uno con ancla estable."
-openspecVersion: "2.2.0"
-lastReviewed: 2026-11-30
+openspecVersion: "2.3.0"
+lastReviewed: 2026-12-06
 sidebar:
   order: 4
 ---
@@ -62,6 +62,14 @@ Conjunto de workflows que `openspec init` genera como skills de chat: el perfil 
 ### Store
 
 Repositorio OpenSpec independiente registrado en la máquina, útil para compartir specs entre varios repositorios.
+
+### Workset
+
+Lista local y con nombre de carpetas (por ejemplo, un repositorio de código y un store) que `openspec workset open` abre juntas mediante un `.code-workspace` temporal para que el editor y el agente vean código y specs a la vez.
+
+### Lifecycle action
+
+Acción reutilizable definida bajo `lifecycle` en `openspec/config.yaml` (en modo `auto` o `suggest`) que se dispara en un punto de control del flujo de OpenSpec y puede inspeccionarse con `openspec lifecycle actions`.
 
 ## Gobierno del cambio
 

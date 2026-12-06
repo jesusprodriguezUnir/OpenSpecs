@@ -1,8 +1,8 @@
 ---
 title: "Recetas: feature, bugfix, refactor, paralelo"
-description: "Siete recetas para combinar las skills de OpenSpec según el trabajo: funcionalidad, bugfix, exploración, paralelo, refactor y más."
-openspecVersion: "2.2.0"
-lastReviewed: 2026-11-30
+description: "Ocho recetas para combinar las skills y comandos de OpenSpec según el trabajo: funcionalidad, bugfix, exploración, paralelo, refactor, multi-repo y más."
+openspecVersion: "2.3.0"
+lastReviewed: 2026-12-06
 level: intermedio
 commands: ["/openspec-explore", "/openspec-propose", "/openspec-apply-change", "/openspec-archive-change"]
 sidebar:
@@ -80,6 +80,33 @@ Con el perfil ampliado: `/openspec-new-change` → `/openspec-continue-change` (
 ## Receta 7: aprender sobre el código real
 
 `/openspec-onboard` (perfil ampliado) guía un change completo sobre tu propio repositorio. Es la forma más rápida de que alguien nuevo vea el ciclo entero con código que conoce.
+
+## Receta 8: trabajo multi-repo con stores y worksets (beta)
+
+Cuando un cambio de reservas coordina la API y la web en repositorios distintos, centraliza los artefactos en un **store** y ábrelo junto al código con un **workset**:
+
+<Tabs syncKey="shell">
+  <TabItem label="PowerShell">
+```powershell title="PowerShell"
+openspec store list
+openspec workset create reservas-fullstack --member .\api-reservas --member .\web-reservas
+openspec workset open reservas-fullstack
+openspec doctor
+openspec context
+```
+  </TabItem>
+  <TabItem label="bash">
+```bash title="bash"
+openspec store list
+openspec workset create reservas-fullstack --member ./api-reservas --member ./web-reservas
+openspec workset open reservas-fullstack
+openspec doctor
+openspec context
+```
+  </TabItem>
+</Tabs>
+
+`openspec doctor` verifica que el store declarado en `openspec/config.yaml` está registrado y sano; `openspec context` imprime el contexto combinado que verá el agente.
 
 ## Siguiente paso
 

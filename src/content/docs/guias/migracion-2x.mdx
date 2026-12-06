@@ -1,8 +1,8 @@
 ---
 title: "Migrar de OpenSpec 1.x a 2.x"
 description: "Pasa un proyecto de OpenSpec 1.x a 2.x: tabla de equivalencias de comandos, openspec update con dry-run y qué se borra y qué se conserva."
-openspecVersion: "2.2.0"
-lastReviewed: 2026-11-30
+openspecVersion: "2.3.0"
+lastReviewed: 2026-12-06
 level: intermedio
 sidebar:
   order: 6
@@ -45,7 +45,7 @@ Actualiza la CLI fijando la versión, y después refresca los ficheros generados
   <TabItem label="PowerShell">
 
 ```powershell
-npm install -g @fission-ai/openspec@2.2.0
+npm install -g @fission-ai/openspec@2.3.0
 openspec --version
 openspec update --dry-run
 openspec update
@@ -55,7 +55,7 @@ openspec update
   <TabItem label="bash">
 
 ```bash
-npm install -g @fission-ai/openspec@2.2.0
+npm install -g @fission-ai/openspec@2.3.0
 openspec --version
 openspec update --dry-run
 openspec update
@@ -65,7 +65,7 @@ openspec update
 </Tabs>
 
 <Aside type="caution">
-En nuestra prueba con 2.2.0, `openspec update` también escribió en las carpetas de skills globales (`~/.claude/skills` y `~/.agents/skills`), aunque se ejecutara dentro del proyecto. Revisa la salida de `--dry-run` antes de ejecutar la versión real y comprueba las carpetas globales después.
+En nuestras pruebas con 2.x, `openspec update` también escribió en las carpetas de skills globales (`~/.claude/skills` y `~/.agents/skills`), aunque se ejecutara dentro del proyecto. Revisa la salida de `--dry-run` antes de ejecutar la versión real y comprueba las carpetas globales después.
 </Aside>
 
 ## Qué cambia y qué no

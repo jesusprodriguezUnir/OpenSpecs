@@ -77,4 +77,22 @@ test.describe('empieza', () => {
 		expect(minutes).toBeGreaterThanOrEqual(1);
 		expect(minutes).toBeLessThanOrEqual(30);
 	});
+
+	test('Scenario: Instalación binaria con variantes PowerShell y bash', async ({ page }) => {
+		await page.goto('/empieza/instalacion/');
+		const group = page.locator('starlight-tabs').first();
+		await expect(group.getByRole('tab', { name: 'PowerShell' })).toHaveCount(1);
+		await expect(group.getByRole('tab', { name: 'bash' })).toHaveCount(1);
+		await expect(group).toContainText('install.ps1');
+		await group.getByRole('tab', { name: 'bash' }).click();
+		await expect(group).toContainText('install.sh');
+	});
+
+	test('Scenario: Alcance global y de proyecto documentados en instalación', async ({ page }) => {
+		await page.goto('/empieza/instalacion/');
+		const main = page.locator('main');
+		await expect(main).toContainText('--scope');
+		await expect(main).toContainText('global');
+		await expect(main).toContainText('project');
+	});
 });

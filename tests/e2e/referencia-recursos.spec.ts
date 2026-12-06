@@ -11,7 +11,7 @@ const REFERENCIA = [
 ];
 const NEXT_STEP = [...REFERENCIA.slice(1), '/recursos/'];
 
-const fixture = JSON.parse(readFileSync('tests/fixtures/openspec-cli-2.2.0.json', 'utf8')) as {
+const fixture = JSON.parse(readFileSync('tests/fixtures/openspec-cli-2.3.0.json', 'utf8')) as {
 	commands: Record<string, unknown>;
 };
 
@@ -180,6 +180,13 @@ test.describe('recursos complementarios', () => {
 	test('Scenario: Anclas de gobierno', async ({ page }) => {
 		await page.goto('/referencia/glosario/');
 		for (const id of ['spec-first', 'spec-anchored', 'spec-as-source', 'verja', 'trinquete', 'cierre-calculado']) {
+			await expect(page.locator(`main h3[id="${id}"]`), id).toHaveCount(1);
+		}
+	});
+
+	test('Scenario: Anclas de workset y lifecycle action en el glosario', async ({ page }) => {
+		await page.goto('/referencia/glosario/');
+		for (const id of ['workset', 'lifecycle-action']) {
 			await expect(page.locator(`main h3[id="${id}"]`), id).toHaveCount(1);
 		}
 	});

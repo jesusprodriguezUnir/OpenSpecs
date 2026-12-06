@@ -1,15 +1,15 @@
 ---
 title: "CLI openspec"
-description: "Referencia de la CLI openspec 2.2.0 extraída de su ayuda: instalación, comandos, subcomandos y flags más usados, con variantes para PowerShell y bash."
-openspecVersion: "2.2.0"
-lastReviewed: 2026-11-30
+description: "Referencia de la CLI openspec 2.3.0 extraída de su ayuda: instalación, comandos, subcomandos y flags más usados, con variantes para PowerShell y bash."
+openspecVersion: "2.3.0"
+lastReviewed: 2026-12-06
 sidebar:
   order: 2
 ---
 
 import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 
-La CLI `openspec` se ejecuta en la terminal. Inicializa el repositorio, valida y archiva changes, y genera las instrucciones que usan los comandos de chat. Esta referencia parte de la ayuda de la versión fijada (`openspec --help` y `openspec <comando> --help`), no de la KB escrita para 1.13.
+La CLI `openspec` se ejecuta en la terminal. Inicializa el repositorio, valida y archiva changes, inspecciona acciones del ciclo de vida y genera las instrucciones que usan las skills de chat. Esta referencia parte directamente de la ayuda de la versión fijada (`openspec --help` y `openspec <comando> --help`).
 
 <Aside type="tip">
 Cualquier comando acepta `--help`. Si esta página y tu terminal no coinciden, comprueba tu versión con `openspec --version`: manda la ayuda de la versión instalada.
@@ -17,12 +17,12 @@ Cualquier comando acepta `--help`. Si esta página y tu terminal no coinciden, c
 
 ## Instalación y versión
 
-Requiere Node.js 20.19 o superior. Fija la versión en lugar de usar `@latest`.
+Puedes instalarla como binario autónomo (sin Node.js) con los scripts de [Instalación](/empieza/instalacion/) o mediante npm (requiere Node.js 20.19 o superior). Fija siempre la versión en lugar de usar `@latest`.
 
 <Tabs syncKey="shell">
   <TabItem label="PowerShell">
 ```powershell title="PowerShell"
-npm install -g @fission-ai/openspec@2.2.0
+npm install -g @fission-ai/openspec@2.3.0
 openspec --version
 # Versión instalada y si hay actualización disponible
 openspec version --check
@@ -33,7 +33,7 @@ $env:OPENSPEC_TELEMETRY = "0"
   </TabItem>
   <TabItem label="bash">
 ```bash title="bash"
-npm install -g @fission-ai/openspec@2.2.0
+npm install -g @fission-ai/openspec@2.3.0
 openspec --version
 # Versión instalada y si hay actualización disponible
 openspec version --check
@@ -82,6 +82,7 @@ Opciones globales: `--no-color` desactiva el color de la salida y `-h` / `--help
 | `openspec schema` | `which`, `validate`, `fork` e `init` para schemas propios. |
 | `openspec templates` | Rutas resueltas de las plantillas de cada artefacto de un schema. |
 | `openspec instructions [artefacto]` | Instrucciones enriquecidas para un artefacto, apply o archive; es lo que consultan las skills. |
+| `openspec lifecycle actions` | Lista en solo lectura las acciones de ciclo de vida configuradas en `openspec/config.yaml` (`--at`, `--json`, `--store`). |
 
 ### Raíz, stores y vistas de trabajo
 

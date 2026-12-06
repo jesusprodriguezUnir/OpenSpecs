@@ -1,8 +1,8 @@
 ---
 title: "Integración con Jira"
 description: "Cómo conectar OpenSpec con Jira sin duplicar información: mapeo de conceptos, convención de nombres, servidor MCP de solo lectura y estados por automatización."
-openspecVersion: "2.2.0"
-lastReviewed: 2026-11-30
+openspecVersion: "2.3.0"
+lastReviewed: 2026-12-06
 level: avanzado
 sidebar:
   order: 1
@@ -76,7 +76,7 @@ No delegues las transiciones de estado en el modelo: es poco fiable y deja mala 
 - Rama creada → **In Progress**.
 - Pull request fusionada → **Done**.
 
-Como mucho, permite al agente **comentar** en el ticket el enlace a la propuesta, con permisos mínimos.
+Como mucho, permite al agente **comentar** en el ticket el enlace a la propuesta, con permisos mínimos. Desde OpenSpec 2.3.0, también puedes configurar una *lifecycle action* en modo `suggest` en [config.yaml](/guias/configuracion/) para que el agente recuerde o proponga enlazar el cambio al iniciar `apply` o al archivar, sin delegar la transición automática.
 
 <Aside type="caution" title="Datos personales y RGPD">
 Los tickets pueden contener datos personales (capturas, correos, identificadores de clientes) que el servidor MCP enviaría al modelo. Revisa el tratamiento con tu delegado de protección de datos antes de conectarlo, empieza con permisos de solo lectura y no guardes secretos en el `.mcp.json` versionado.

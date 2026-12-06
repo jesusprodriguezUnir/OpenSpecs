@@ -1,8 +1,8 @@
 ---
 title: "Integración con Azure DevOps"
 description: "Cómo integrar OpenSpec con Azure Boards y Azure Repos: convención AB#, servidor MCP local, validación en la branch policy y estados por automatización."
-openspecVersion: "2.2.0"
-lastReviewed: 2026-11-30
+openspecVersion: "2.3.0"
+lastReviewed: 2026-12-06
 level: avanzado
 sidebar:
   order: 2
@@ -61,7 +61,7 @@ Necesitas haber hecho `az login` y definir la variable de entorno `ADO_ORG`. Inc
 
 ## Estados: automatización nativa
 
-Con `AB#123` en la PR, activa la opción de completar los work items enlazados al completar la PR. El agente no debe transicionar estados; como mucho, puede comentar el enlace a la propuesta.
+Con `AB#123` en la PR, activa la opción de completar los work items enlazados al completar la PR. El agente no debe transicionar estados; como mucho, puede comentar el enlace a la propuesta o apoyarse en una *lifecycle action* en modo `suggest` (ver [config.yaml](/guias/configuracion/)) para recordar la comprobación del work item.
 
 ## Validación en la branch policy
 
