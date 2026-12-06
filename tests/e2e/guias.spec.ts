@@ -72,6 +72,35 @@ test.describe('guias', () => {
 		await expectShellTabs(page, '/guias/recetas/');
 	});
 
+	test('Scenario: Comandos de ciclo de vida del worktree', async ({ page }) => {
+		await page.goto('/guias/recetas/');
+		const tabs = page.locator(
+			'xpath=//main//h2[@id="receta-4-cambios-en-paralelo"]/following::starlight-tabs[following::h2[@id="receta-5-refactor-sin-cambio-de-comportamiento"]][1]',
+		);
+		await expect(tabs).toHaveCount(1);
+
+		for (const shell of ['PowerShell', 'bash'] as const) {
+			const tab = tabs.getByRole('tab', { name: shell });
+			await expect(tab).toHaveCount(1);
+			await tab.click();
+			const panel = tabs.getByRole('tabpanel', { name: shell });
+			await expect(panel).toBeVisible();
+			await expect(panel).toContainText('git worktree add');
+			await expect(panel).toContainText('git worktree remove');
+		}
+	});
+
+	test('Scenario: Aviso de conflicto al archivar', async ({ page }) => {
+		await page.goto('/guias/recetas/');
+		const caution = page.locator(
+			'xpath=//main//h2[@id="receta-4-cambios-en-paralelo"]/following::aside[following::h2[@id="receta-5-refactor-sin-cambio-de-comportamiento"]][1]',
+		);
+		await expect(caution).toHaveCount(1);
+		await expect(caution).toContainText('openspec/specs/');
+		await expect(caution).toContainText(/conflicto/i);
+		await expect(caution).toContainText(/archivar/i);
+	});
+
 	test('Scenario: Pestañas de shell en configuración', async ({ page }) => {
 		await expectShellTabs(page, '/guias/configuracion/');
 	});
