@@ -288,7 +288,7 @@ El repositorio SHALL versionar una fixture de la CLI y comprobar contra ella `/r
 - **THEN** la comprobación falla e identifica `/opsx:propose`
 
 #### Scenario: Versión de la fixture distinta de la página
-- **WHEN** la fixture corresponde a la versión 2.2.0 y `/referencia/cli/` declara `openspecVersion: "1.14.0"`
+- **WHEN** la fixture corresponde a la versión 2.3.0 y `/referencia/cli/` declara `openspecVersion: "1.14.0"`
 - **THEN** la comprobación falla e indica ambas versiones
 
 #### Scenario: Comandos principales documentados
@@ -481,7 +481,7 @@ La página `/agentes/skills/` SHALL incluir:
 - un aviso destacado (componente Aside) cuyo texto mencione "cadena de suministro";
 - la fecha en que se contrastó el catálogo de skills.
 
-La página SHALL NOT recomendar el uso de comandos que solapen con `/opsx:propose` o con `tasks.md` sin marcarlos como «No usar».
+La página SHALL NOT recomendar el uso de comandos que solapen con `/openspec-propose` o con `tasks.md` sin marcarlos como «No usar».
 
 #### Scenario: Tabla de mapeo con veredicto
 - **WHEN** se carga `/agentes/skills/`
@@ -566,3 +566,32 @@ El sitio SHALL publicar en el grupo Guías una página de migración de OpenSpec
 #### Scenario: Tabla de equivalencias completa
 - **WHEN** se compara la tabla de equivalencias con la lista de comandos `/opsx:*` de la fixture de 1.x conservada para la migración
 - **THEN** cada comando `/opsx:*` tiene una fila con su skill equivalente o la indicación «sin equivalente»
+
+### Requirement: Instalación sin Node y alcance de skills documentados
+La página `/empieza/instalacion/` SHALL documentar la instalación directa sin Node.js mediante los scripts oficiales (`install.ps1` en PowerShell e `install.sh` en bash) en pestañas sincronizadas, y SHALL explicar el parámetro `--scope` con sus variantes `global` y `project`.
+
+#### Scenario: Instalación binaria con variantes PowerShell y bash
+- **WHEN** se carga `/empieza/instalacion/`
+- **THEN** la página muestra los comandos de instalación con `install.ps1` en la pestaña "PowerShell" e `install.sh` en la pestaña "bash"
+
+#### Scenario: Alcance global y de proyecto documentados en instalación
+- **WHEN** se carga `/empieza/instalacion/`
+- **THEN** la página documenta `--scope` indicando explícitamente los valores `global` y `project`
+
+### Requirement: Lifecycle Actions documentadas en configuración
+La página `/guias/configuracion/` SHALL incluir una sección dedicada a Lifecycle Actions que muestre la clave `lifecycle` en `openspec/config.yaml`, los modos `auto` y `suggest`, y el comando `openspec lifecycle`.
+
+#### Scenario: Sección de Lifecycle Actions en configuración
+- **WHEN** se carga `/guias/configuracion/`
+- **THEN** existe un encabezado sobre Lifecycle Actions seguido de un ejemplo YAML con la clave `lifecycle` y la explicación de los modos `auto` y `suggest`
+
+#### Scenario: Comando openspec lifecycle documentado en configuración
+- **WHEN** se carga `/guias/configuracion/`
+- **THEN** la sección de Lifecycle Actions incluye el comando `openspec lifecycle`
+
+### Requirement: Términos de OpenSpec 2.x en el glosario
+`/referencia/glosario/` SHALL incluir los términos «Workset» y «Lifecycle action», cada uno con ancla estable según la regla de «Anclas estables en el glosario».
+
+#### Scenario: Anclas de workset y lifecycle action en el glosario
+- **WHEN** se carga `/referencia/glosario/`
+- **THEN** existen encabezados con los `id` `workset` y `lifecycle-action`
