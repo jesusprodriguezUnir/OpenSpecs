@@ -37,24 +37,49 @@ Para cambios con incertidumbre:
 
 ## Receta 4: cambios en paralelo
 
-Cada change vive en su propia carpeta, así que no hay conflictos entre ellos. Para retomar uno concreto: `/openspec-apply-change exportacion-pdf`. Para trabajar en paralelo de verdad, combina OpenSpec con **git worktrees** (un directorio y una rama por change):
+Cada change vive en su propia carpeta, así que no se pisan mientras están activos, pero sí pueden entrar en conflicto al archivar si tocan la misma capability. Para trabajar en paralelo de verdad, combina OpenSpec con [git worktrees](https://git-scm.com/docs/git-worktree) (un directorio y una rama por change):
+
+1. Crea un worktree y una rama nuevos desde `main` para el segundo change.
+2. Instala las dependencias de tu proyecto en el nuevo worktree (p. ej. `npm ci`).
+3. Abre una sesión de agente independiente en cada worktree y retoma el change concreto con `/openspec-apply-change exportacion-pdf`.
+4. Si levantas dos servidores de desarrollo a la vez, usa un puerto distinto en cada uno.
+5. Archiva en serie: archiva e integra el primero en `main`, rebasa el segundo con `git rebase main` y archívalo después.
+6. Limpia el directorio al terminar con `git worktree remove`.
 
 <Tabs syncKey="shell">
   <TabItem label="PowerShell">
 ```powershell title="PowerShell"
-git worktree add ..\reservas-exportacion -b exportacion-pdf
+git worktree add ..\reservas-exportacion -b exportacion-pdf main
+cd ..\reservas-exportacion
+npm ci
 openspec list
+# Tras archivar e integrar el primer change en main:
+git rebase main
+# Al terminar y archivar este change:
+cd ..\reservas
+git worktree remove ..\reservas-exportacion
 ```
   </TabItem>
   <TabItem label="bash">
 ```bash title="bash"
-git worktree add ../reservas-exportacion -b exportacion-pdf
+git worktree add ../reservas-exportacion -b exportacion-pdf main
+cd ../reservas-exportacion
+npm ci
 openspec list
+# Tras archivar e integrar el primer change en main:
+git rebase main
+# Al terminar y archivar este change:
+cd ../reservas
+git worktree remove ../reservas-exportacion
 ```
   </TabItem>
 </Tabs>
 
 `openspec list` muestra los changes activos y su progreso.
+
+:::caution[Conflictos al archivar]
+Aunque cada change viva en su propia carpeta, si dos changes modifican la misma capability pueden entrar en conflicto en `openspec/specs/` al archivarse. Archiva de uno en uno y rebasa el siguiente sobre `main` antes de ejecutar `/openspec-archive-change`.
+:::
 
 ## Receta 5: refactor sin cambio de comportamiento
 
