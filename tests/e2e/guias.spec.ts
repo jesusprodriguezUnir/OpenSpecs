@@ -87,4 +87,19 @@ test.describe('guias', () => {
 		expect(headers).toEqual(['Momento', 'Revisor', 'Foco']);
 		expect(await table.locator('tbody tr').count()).toBeGreaterThan(0);
 	});
+
+	test('Scenario: Sección de Lifecycle Actions en configuración', async ({ page }) => {
+		await page.goto('/guias/configuracion/');
+		const heading = page.locator('main h2', { hasText: /Lifecycle Actions/i });
+		await expect(heading).toHaveCount(1);
+		const main = page.locator('main');
+		await expect(main).toContainText('lifecycle:');
+		await expect(main).toContainText('auto');
+		await expect(main).toContainText('suggest');
+	});
+
+	test('Scenario: Comando openspec lifecycle documentado en configuración', async ({ page }) => {
+		await page.goto('/guias/configuracion/');
+		await expect(page.locator('main')).toContainText('openspec lifecycle');
+	});
 });

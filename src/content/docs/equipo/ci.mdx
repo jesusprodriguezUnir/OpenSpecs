@@ -1,8 +1,8 @@
 ---
 title: "Pipeline y validación en CI"
 description: "Cómo validar las specs en integración continua con Azure Pipelines o GitHub Actions, con la versión de OpenSpec fijada y una regla opcional que exija change."
-openspecVersion: "2.2.0"
-lastReviewed: 2026-11-30
+openspecVersion: "2.3.0"
+lastReviewed: 2026-12-06
 level: avanzado
 sidebar:
   order: 3
@@ -32,7 +32,7 @@ pool: { vmImage: ubuntu-latest }
 steps:
   - task: NodeTool@0
     inputs: { versionSpec: '22.x' }
-  - script: npm i -g @fission-ai/openspec@2.2.0
+  - script: npm i -g @fission-ai/openspec@2.3.0
     displayName: Install OpenSpec
   - script: openspec validate --all --strict --no-interactive
     displayName: Validate specs
@@ -58,7 +58,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm i -g @fission-ai/openspec@2.2.0
+      - run: npm i -g @fission-ai/openspec@2.3.0
       - run: openspec validate --all --strict --no-interactive
 ```
   </TabItem>

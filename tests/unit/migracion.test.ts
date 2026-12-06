@@ -31,8 +31,8 @@ describe('guía de migración 1.x a 2.x', () => {
 		const data = {
 			title: 'Migrar de OpenSpec 1.x a 2.x',
 			description: 'Pasa un proyecto de OpenSpec 1.x a 2.x: tabla de equivalencias de comandos, openspec update con dry-run y qué se borra y qué se conserva.',
-			openspecVersion: '2.2.0',
-			lastReviewed: new Date('2026-11-30'),
+			openspecVersion: '2.3.0',
+			lastReviewed: new Date('2026-12-06'),
 			level: 'intermedio',
 			sidebar: { order: 6 },
 		};

@@ -20,7 +20,7 @@ test.describe('contenido', () => {
 		await expect(header).toHaveCount(1);
 		await expect(header.locator('[data-meta="level"] dd')).toHaveText('Inicio');
 		await expect(header.locator('[data-meta="duration"] dd')).toHaveText('30 min');
-		await expect(header.locator('[data-meta="openspec-version"] dd')).toHaveText('2.2.0');
+		await expect(header.locator('[data-meta="openspec-version"] dd')).toHaveText('2.3.0');
 		await expect(header.locator('[data-meta="last-reviewed"] dd')).toHaveText(
 			lastReviewedLabel('empieza/primer-cambio.mdx'),
 		);
@@ -30,7 +30,7 @@ test.describe('contenido', () => {
 		await page.goto('/guias/recetas/');
 		const header = page.locator(HEADER);
 		await expect(header.locator('[data-meta="level"] dd')).toHaveText('Intermedio');
-		await expect(header.locator('[data-meta="openspec-version"] dd')).toHaveText('2.2.0');
+		await expect(header.locator('[data-meta="openspec-version"] dd')).toHaveText('2.3.0');
 		await expect(header.locator('[data-meta="last-reviewed"] dd')).toHaveText(lastReviewedLabel('guias/recetas.mdx'));
 		await expect(header.locator('[data-meta="duration"]')).toHaveCount(0);
 		await expect(header).not.toContainText('min');

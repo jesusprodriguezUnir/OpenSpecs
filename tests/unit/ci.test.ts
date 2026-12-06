@@ -21,7 +21,7 @@ describe('calidad: workflow de CI', () => {
 
 	test('Scenario: Versión de OpenSpec fijada', () => {
 		expect(ci).toMatch(/OPENSPEC_VERSION: \d+\.\d+\.\d+\s/);
-		expect(ci).toContain('OPENSPEC_VERSION: 2.2.0');
+		expect(ci).toContain('OPENSPEC_VERSION: 2.3.0');
 		expect(ci).not.toMatch(/openspec@latest/);
 	});
 

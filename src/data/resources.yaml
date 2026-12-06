@@ -8,8 +8,13 @@
   type: oficial
   lang: en
 - id: openspec-dev
-  title: openspec.dev
-  url: https://openspec.dev
+  title: openspec.dev (documentación oficial)
+  url: https://openspec.dev/docs
+  type: oficial
+  lang: en
+- id: openspec-releases
+  title: Releases y changelog de OpenSpec (2.x y Lifecycle Actions)
+  url: https://github.com/Fission-AI/OpenSpec/releases
   type: oficial
   lang: en
 - id: documentacion-oficial
@@ -177,8 +182,3 @@
   url: https://www.youtube.com/watch?v=OdYZFDBHLk4
   type: video
   lang: en
-- id: libro-canales-sdd
-  title: "Desarrollo de Software Basado en Especificaciones (Roberto Canales, 2026): libro en español sobre OpenSpec, Spec Kit, Kiro y Tessl"
-  url: https://leanpub.com/desarrollo-agentico-de-software-basado-en-especificaciones
-  type: comunidad
-  lang: es
