@@ -8,6 +8,9 @@ import { MANUAL_PDF_PATH, MANUAL_PDF_SIZE } from './src/config/manual.mjs';
 // https://astro.build/config
 export default defineConfig({
 	site: resolveSiteUrl(process.env),
+	// Starlight 0.43.0 stopped forcing the "where" strategy and now follows Astro's default ("attribute"),
+	// which raises the specificity of every scoped style. Keep "where" so the site renders as before.
+	scopedStyleStrategy: 'where',
 	integrations: [
 		// Declared explicitly (Starlight then skips its own copy) to keep the printable /manual/ out (w14).
 		sitemap({ filter: (page) => !new URL(page).pathname.startsWith('/manual/') }),

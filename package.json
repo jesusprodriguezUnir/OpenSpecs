@@ -19,21 +19,24 @@
     "scenarios:check": "node scripts/scenario-coverage.mjs"
   },
   "dependencies": {
-    "@astrojs/sitemap": "3.7.4",
-    "@astrojs/starlight": "0.42.5",
-    "@fontsource/ibm-plex-mono": "5.3.0",
-    "@fontsource/ibm-plex-sans": "5.3.0",
-    "astro": "7.3.5",
+    "@astrojs/sitemap": "3.7.7",
+    "@astrojs/starlight": "0.43.2",
+    "@fontsource/ibm-plex-mono": "5.3.2",
+    "@fontsource/ibm-plex-sans": "5.3.1",
+    "astro": "7.4.14",
     "sharp": "^0.35.3"
   },
   "allowScripts": {
     "esbuild": true
   },
   "devDependencies": {
-    "@astrojs/check": "0.9.10",
+    "@astrojs/check": "0.9.12",
     "@axe-core/playwright": "4.13.0",
-    "@playwright/test": "1.63.0",
+    "@playwright/test": "1.65.2",
     "typescript": "6.0.3",
-    "vitest": "5.0.3"
+    "vitest": "5.1.2"
+  },
+  "overrides": {
+    "@astrojs/astro2tsx": "0.1.5"
   }
 }
