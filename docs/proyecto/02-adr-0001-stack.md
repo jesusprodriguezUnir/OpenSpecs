@@ -38,7 +38,7 @@ Necesitamos un sitio de documentación/guía en español, rápido, con buena nav
 - La validación del frontmatter rompe el build → las reglas editoriales son **testables** y pueden especificarse como Requirements.
 
 **Negativas / a vigilar**
-- Starlight 0.x: **fijar versión exacta** (`"@astrojs/starlight": "0.42.5"`) y actualizar en change dedicado (receta de refactor, `--skip-specs` si no cambia comportamiento).
+- Starlight 0.x: **fijar versión exacta** (`"@astrojs/starlight": "0.43.2"`) y actualizar en change dedicado (receta de refactor, `--skip-specs` si no cambia comportamiento).
 - Los overrides de componentes acoplan a la API interna de Starlight: limitarlos a `Head`, `Hero` y `Footer`.
 - View Transitions: Starlight no las usa de serie; activarlas con `<ClientRouter />` rompe parte del JS de Starlight (búsqueda, tabs). **No incluir en v1**.
 - Si en el futuro se necesita SSR (p. ej. formulario), añadir `@astrojs/vercel` y marcar solo esas rutas con `export const prerender = false`.
