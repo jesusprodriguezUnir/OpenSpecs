@@ -54,29 +54,49 @@ const recorridos = [
 	.recorridos {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
-		gap: 1rem;
+		gap: 1.1rem;
 	}
 	.recorrido {
 		display: flex;
 		flex-direction: column;
 		gap: 0.75rem;
-		padding: 1.25rem 1.5rem;
+		padding: 1.35rem 1.5rem;
 		border: 1px solid var(--os-border);
-		border-radius: var(--os-radius);
+		border-radius: var(--os-radius-lg);
 		background: var(--os-surface);
+		box-shadow: var(--os-shadow-sm);
 		text-decoration: none;
 		color: var(--sl-color-white);
+		transition:
+			border-color var(--os-transition),
+			transform var(--os-transition),
+			box-shadow var(--os-transition),
+			background-color var(--os-transition);
 	}
 	.recorrido:hover,
 	.recorrido:focus-visible {
 		border-color: var(--sl-color-accent);
+		transform: translateY(-2px);
+		box-shadow: var(--os-shadow-md);
 	}
 	.recorrido.recommended {
+		border-color: color-mix(in srgb, var(--sl-color-accent) 70%, var(--os-border));
+		background: linear-gradient(
+			180deg,
+			color-mix(in srgb, var(--sl-color-accent-low) 50%, var(--os-surface)),
+			var(--os-surface) 65%
+		);
+		box-shadow: var(--os-shadow-sm), 0 0 0 1px color-mix(in srgb, var(--sl-color-accent) 18%, transparent);
+	}
+	.recorrido.recommended:hover,
+	.recorrido.recommended:focus-visible {
 		border-color: var(--sl-color-accent);
+		box-shadow: var(--os-shadow-md), 0 0 0 1px color-mix(in srgb, var(--sl-color-accent) 32%, transparent);
 	}
 	.meta {
 		display: flex;
 		flex-wrap: wrap;
+		align-items: center;
 		justify-content: space-between;
 		gap: 0.5rem 1rem;
 		font-family: var(--sl-font-mono);
@@ -84,16 +104,35 @@ const recorridos = [
 		color: var(--sl-color-gray-3);
 	}
 	.badge {
-		padding: 0.05rem 0.5rem;
+		padding: 0.12rem 0.55rem;
+		border: 1px solid color-mix(in srgb, var(--sl-color-accent) 32%, transparent);
 		border-radius: 999px;
 		background: var(--sl-color-accent-low);
 		font-weight: 600;
+		letter-spacing: 0.03em;
 		text-transform: uppercase;
 		color: var(--sl-color-text-accent);
 	}
 	.name {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem;
 		font-size: var(--sl-text-xl);
-		font-weight: 600;
+		font-weight: 700;
+		letter-spacing: -0.02em;
+	}
+	.name::after {
+		content: '→' / '';
+		font-family: var(--sl-font-mono);
+		font-size: var(--sl-text-base);
+		color: var(--sl-color-gray-3);
+		transition: transform var(--os-transition), color var(--os-transition);
+	}
+	.recorrido:hover .name::after,
+	.recorrido:focus-visible .name::after {
+		transform: translateX(3px);
+		color: var(--sl-color-accent);
 	}
 	.desc {
 		font-size: var(--sl-text-sm);

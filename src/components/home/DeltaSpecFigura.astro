@@ -31,7 +31,7 @@ const tabs = ['proposal.md', 'specs/reservas', 'design.md', 'tasks.md'];
 		<span class="pestanas" aria-hidden="true">
 			{tabs.map((tab, i) => <span class:list={['pestana', { activa: i === 1 }]}>{tab}</span>)}
 		</span>
-		<pre class="codigo"><code>{lines.map((l) => <span class:list={['linea', l.kind]}><span class="marca" aria-hidden="true">{l.mark ?? ' '}</span>{l.text || ' '}</span>)}</code></pre>
+		<pre class="codigo"><code>{lines.map((l) => <span class:list={['linea', l.kind, { agregada: l.mark === '+' }]}><span class="marca" aria-hidden="true">{l.mark ?? ' '}</span>{l.text || ' '}</span>)}</code></pre>
 	</div>
 	<figcaption>
 		Ejemplo de delta spec de un change: <span data-scenario-count>{scenarios}</span> escenarios
@@ -45,50 +45,61 @@ const tabs = ['proposal.md', 'specs/reservas', 'design.md', 'tasks.md'];
 		min-width: 0;
 	}
 	.ventana {
-		border: 1px solid var(--os-border);
-		border-radius: var(--os-radius);
+		border: 1px solid color-mix(in srgb, var(--sl-color-accent) 24%, var(--os-border));
+		border-radius: var(--os-radius-lg);
 		background: var(--os-surface);
+		box-shadow: var(--os-shadow-md);
 		overflow: hidden;
 	}
 	.pestanas {
 		display: flex;
 		flex-wrap: wrap;
+		align-items: center;
 		gap: 0.25rem;
-		padding: 0.5rem 0.75rem 0;
+		padding: 0.55rem 0.75rem 0;
 		border-bottom: 1px solid var(--os-border);
+		background: color-mix(in srgb, var(--sl-color-black) 55%, var(--os-surface));
 		font-family: var(--sl-font-mono);
 		font-size: var(--sl-text-xs);
 		color: var(--sl-color-gray-3);
 	}
 	.pestana {
-		padding: 0.35rem 0.6rem;
+		padding: 0.4rem 0.65rem;
+		border-bottom: 2px solid transparent;
 		border-radius: 0.35rem 0.35rem 0 0;
 	}
 	.pestana.activa {
-		background: var(--sl-color-accent-low);
+		background: var(--os-surface);
+		border-bottom-color: var(--sl-color-accent);
 		color: var(--sl-color-white);
+		font-weight: 500;
 	}
 	.codigo {
 		margin: 0;
-		padding: 1rem 0.75rem;
+		padding: 1.05rem 0;
 		overflow-x: auto;
 		background: transparent;
 		border: 0;
 		font-family: var(--sl-font-mono);
 		font-size: var(--sl-text-xs);
-		line-height: 1.7;
+		line-height: 1.75;
 		color: var(--sl-color-gray-2);
 	}
 	.linea {
 		display: block;
 		white-space: pre-wrap;
-		padding-inline-start: 1.5ch;
-		text-indent: -1.5ch;
+		padding-inline: 0.9rem;
+		padding-inline-start: calc(0.9rem + 1.6ch);
+		text-indent: -1.6ch;
+	}
+	.linea.agregada {
+		background: color-mix(in srgb, var(--os-tag-added-bg) 42%, transparent);
 	}
 	.marca {
 		display: inline-block;
-		width: 1.5ch;
+		width: 1.6ch;
 		text-indent: 0;
+		font-weight: 600;
 		color: var(--os-tag-added-text);
 	}
 	.h2 {
@@ -100,8 +111,11 @@ const tabs = ['proposal.md', 'specs/reservas', 'design.md', 'tasks.md'];
 		color: var(--sl-color-white);
 		font-weight: 600;
 	}
+	.clause {
+		color: var(--sl-color-gray-1);
+	}
 	figcaption {
-		margin-top: 0.6rem;
+		margin-top: 0.7rem;
 		font-size: var(--sl-text-sm);
 		color: var(--sl-color-gray-3);
 	}
