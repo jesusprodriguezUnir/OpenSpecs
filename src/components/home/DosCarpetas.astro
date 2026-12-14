@@ -52,11 +52,12 @@ const tags = [
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		align-items: center;
-		gap: 1rem;
-		padding: 1.25rem;
+		gap: 1.25rem;
+		padding: 1.5rem;
 		border: 1px solid var(--os-border);
-		border-radius: var(--os-radius);
+		border-radius: var(--os-radius-lg);
 		background: var(--os-surface);
+		box-shadow: var(--os-shadow-sm);
 	}
 	ul {
 		display: grid;
@@ -68,28 +69,42 @@ const tags = [
 	li {
 		display: flex;
 		flex-direction: column;
-		gap: 0.2rem;
+		gap: 0.3rem;
 		margin: 0;
 		font-size: var(--sl-text-sm);
 		color: var(--sl-color-gray-2);
 	}
+	.lista li {
+		padding: 0.75rem 0.9rem;
+		border: 1px solid var(--os-border);
+		border-radius: var(--os-radius);
+		background: color-mix(in srgb, var(--sl-color-black) 45%, var(--os-surface));
+	}
 	.lista code {
 		align-self: flex-start;
+		padding: 0.1rem 0.45rem;
+		border: 1px solid var(--os-border);
+		border-radius: 0.3rem;
+		background: var(--sl-color-bg-inline-code);
+		font-weight: 500;
+		color: var(--sl-color-white);
 		overflow-wrap: anywhere;
 	}
 	.etiquetas li {
 		flex-direction: row;
 		flex-wrap: wrap;
 		align-items: center;
-		gap: 0.6rem;
+		gap: 0.7rem;
 	}
 	.tag {
 		min-width: 6.5rem;
-		padding: 0.15rem 0.5rem;
-		border-radius: 0.3rem;
+		padding: 0.2rem 0.55rem;
+		border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+		border-radius: 0.35rem;
 		font-family: var(--sl-font-mono);
 		font-size: var(--sl-text-xs);
 		font-weight: 600;
+		letter-spacing: 0.02em;
 		text-align: center;
 	}
 	.added {
@@ -110,17 +125,25 @@ const tags = [
 	}
 	.flecha {
 		justify-self: center;
-		color: var(--sl-color-gray-3);
+		padding: 0.35rem 0.65rem;
+		border: 1px solid color-mix(in srgb, var(--sl-color-accent) 28%, var(--os-border));
+		border-radius: 999px;
+		background: var(--sl-color-accent-low);
+		color: var(--sl-color-text-accent);
 		transform: rotate(90deg);
 	}
 	.mas {
-		margin: 1rem 0 0;
+		margin: 1.15rem 0 0;
 		font-size: var(--sl-text-sm);
+	}
+	.mas a {
+		text-underline-offset: 0.2em;
 	}
 	@media (min-width: 50rem) {
 		.carpetas {
-			grid-template-columns: minmax(0, 1.3fr) auto minmax(0, 1fr);
-			gap: 1.5rem;
+			grid-template-columns: minmax(0, 1.35fr) auto minmax(0, 1fr);
+			gap: 1.75rem;
+			padding: 1.75rem;
 		}
 		.flecha {
 			transform: none;

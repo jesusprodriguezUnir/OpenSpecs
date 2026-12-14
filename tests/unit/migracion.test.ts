@@ -15,7 +15,7 @@ describe('guía de migración 1.x a 2.x', () => {
 		const frontmatter = source.split('---')[1] ?? '';
 		expect(frontmatter).toMatch(/openspecVersion: "2\.\d+\.\d+"/);
 		expect(source).toMatch(/openspec update --dry-run/);
-		expect(source).toMatch(/openspec update\n/);
+		expect(source).toMatch(/openspec update\r?\n/);
 		expect(source).toMatch(/PowerShell/);
 		expect(source).toMatch(/bash/);
 	});
