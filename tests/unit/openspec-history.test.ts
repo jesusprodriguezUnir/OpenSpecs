@@ -8,6 +8,7 @@ import {
 	sortChangesDesc,
 	specFileUrl,
 } from '../../src/lib/openspec-history';
+import { renderInlineMarkdown } from '../../src/lib/inline-markdown';
 import { REPO_URL } from '../../src/lib/site';
 
 const proposal = (why: string) => `Roadmap: 01\n\n## Why\n\n${why}\n\n## What Changes\n\n- x\n`;
@@ -97,5 +98,23 @@ describe('dominios de spec', () => {
 		expect(view.domains).toEqual([]);
 		expect(view.showDomainsEmpty).toBe(true);
 		expect(view.showChangesEmpty).toBe(false);
+	});
+});
+
+describe('formato de los resúmenes', () => {
+	it('Scenario: Código y negrita interpretados', () => {
+		expect(renderInlineMarkdown('Usa `openspec list` y **revisa** la [guía](https://example.org/a).')).toBe(
+			'Usa <code>openspec list</code> y <strong>revisa</strong> la <a href="https://example.org/a" rel="noopener noreferrer">guía</a>.',
+		);
+	});
+
+	it('Scenario: HTML del resumen escapado', () => {
+		expect(renderInlineMarkdown('<img src=x onerror=alert(1)> y `<b>`')).toBe(
+			'&lt;img src=x onerror=alert(1)&gt; y <code>&lt;b&gt;</code>',
+		);
+	});
+
+	it('keeps Markdown literal inside code and drops links that are not https', () => {
+		expect(renderInlineMarkdown('`**a**` y [x](javascript:alert)')).toBe('<code>**a**</code> y x');
 	});
 });

@@ -1,3 +1,2 @@
-/** Public GitHub repository of this site; used to link archived changes and specs. */
-export const REPO_URL = 'https://github.com/jesusprodriguezUnir/OpenSpecs';
-export const REPO_BRANCH = 'main';
+/** Repository data; declared in plain JavaScript because astro.config.mjs needs it too. */
+export { REPO_BRANCH, REPO_URL } from '../config/site.mjs';

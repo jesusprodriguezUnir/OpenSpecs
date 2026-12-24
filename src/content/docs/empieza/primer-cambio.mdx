@@ -1,8 +1,9 @@
 ---
 title: "Tu primer cambio en 30 minutos"
+seoTitle: "Tutorial de OpenSpec: tu primer cambio en 30 minutos"
 description: "Tutorial práctico en un repositorio vacío: openspec init, /openspec-propose, /openspec-apply-change y /openspec-archive-change, con un requisito pequeño."
-openspecVersion: "2.3.0"
-lastReviewed: 2026-12-06
+openspecVersion: "2.4.2"
+lastReviewed: 2026-12-24
 level: inicio
 commands: ["/openspec-propose", "/openspec-apply-change", "/openspec-archive-change"]
 duration: 30
@@ -16,7 +17,7 @@ Vas a recorrer el ciclo completo de OpenSpec sobre un repositorio vacío con **u
 
 ## Antes de empezar
 
-- OpenSpec 2.3.0 instalado (binario autónomo o vía npm con Node.js 20.19.0+; ver la [página de instalación](/empieza/instalacion/)).
+- OpenSpec 2.4.2 instalado (binario autónomo o vía npm con Node.js 22.20+; ver la [página de instalación](/empieza/instalacion/)).
 - Git.
 - **Un agente de IA compatible** con comandos de chat, por ejemplo Claude Code. Los pasos 2 a 4 se ejecutan en su chat, no en la terminal. Esta guía usa Claude Code; con otra herramienta, cambia el valor de `--tools`.
 
@@ -49,11 +50,13 @@ openspec init --tools claude --scope project
 
 ```text
 reservas-demo/
-├── .claude/                 # skills /openspec-*
+├── .agents/skills/          # skills /openspec-*
+├── .claude/skills/          # enlaces a .agents/skills/
 └── openspec/
     ├── config.yaml
     ├── specs/               # vacía
-    └── changes/             # vacía (aparecerá archive/ al archivar)
+    └── changes/
+        └── archive/         # vacía hasta que archives el primer change
 ```
 
 Comprueba que la validación no falla en un repositorio vacío:
@@ -73,7 +76,7 @@ openspec validate --all --strict --no-interactive
 
 **Deberías ver** «No items found to validate.» y código de salida 0.
 
-Abre el agente en esta carpeta. Un contexto mínimo en `openspec/config.yaml` mejora lo que genere; añade, bajo el `context` existente:
+Abre el agente en esta carpeta. Un contexto mínimo en `openspec/config.yaml` mejora lo que genere. El fichero trae ejemplos comentados; añade al final:
 
 ```yaml
 context: |
@@ -210,7 +213,7 @@ Archiva siempre antes del merge, dentro de la misma PR: así el código y las sp
 
 ## Si algo falla
 
-- **El agente no reconoce `/openspec-propose`.** Reinicia el agente en la carpeta del repositorio para que cargue `.claude/`, o regenera los ficheros con `openspec update`.
+- **El agente no reconoce `/openspec-propose`.** Reinicia el agente en la carpeta del repositorio para que cargue `.claude/skills/`, o regenera los ficheros con `openspec update`.
 - **`validate --strict` falla.** Lee el mensaje: casi siempre es un requisito sin `SHALL` o sin escenarios, o un encabezado mal escrito. Corrígelo en el delta y vuelve a validar.
 - **El change es mayor de lo previsto.** Reduce el alcance a un único requisito antes de aplicar: un change pequeño es más fácil de revisar.
 

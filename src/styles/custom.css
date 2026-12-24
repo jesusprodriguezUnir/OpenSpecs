@@ -155,7 +155,10 @@ header.header site-search button:hover {
 .sl-markdown-content h3 {
 	letter-spacing: -0.02em;
 }
-.sl-markdown-content h2 {
+/* Starlight renders anchored headings inline inside a wrapper: the rule goes on the wrapper, or a
+   heading that wraps gets one underline per line. */
+.sl-markdown-content h2:not(:where(.sl-heading-wrapper) > h2),
+.sl-markdown-content .sl-heading-wrapper.level-h2 {
 	padding-bottom: 0.35rem;
 	border-bottom: 1px solid var(--os-border);
 }
@@ -192,6 +195,13 @@ header.header site-search button:hover {
 }
 .starlight-aside {
 	border-radius: var(--os-radius);
+}
+/* Task lists: the checkbox already marks each item. */
+.sl-markdown-content li.task-list-item {
+	list-style: none;
+}
+.sl-markdown-content li.task-list-item input {
+	margin-inline: -1.35rem 0.5rem;
 }
 
 /* Previous/next pagination as cards (D6), CSS only over Starlight's markup. */

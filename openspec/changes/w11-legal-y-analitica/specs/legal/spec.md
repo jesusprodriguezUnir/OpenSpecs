@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Cumplimiento legal observable del sitio: crédito de autoría, información de privacidad accesible desde todas las páginas, analítica sin cookies y ausencia de cookies y de almacenamiento no exento en el navegador.
+Cumplimiento legal observable del sitio: crédito de autoría, información de privacidad accesible desde todas las páginas, ausencia de analítica y ausencia de cookies y de almacenamiento no exento en el navegador.
 
 ## ADDED Requirements
 
@@ -22,7 +22,7 @@ El pie de toda página publicada SHALL incluir una única vez el texto "Diseño 
 - **THEN** la respuesta es 404
 
 ### Requirement: Página de política de privacidad
-El sitio SHALL publicar `/legal/privacidad/` con secciones para el responsable del tratamiento, los datos tratados (logs del hosting y analítica agregada), la finalidad, la base jurídica, los destinatarios, el plazo de conservación, los derechos de las personas interesadas y las cookies.
+El sitio SHALL publicar `/legal/privacidad/` con secciones para el responsable del tratamiento, los datos tratados (logs del hosting), la finalidad, la base jurídica, los destinatarios, el plazo de conservación, los derechos de las personas interesadas y las cookies.
 
 #### Scenario: Privacidad publicada con sus secciones
 - **WHEN** se solicita `/legal/privacidad/`
@@ -51,12 +51,16 @@ Toda página publicada SHALL incluir en su pie (`footer`) un enlace a `/legal/pr
 - **WHEN** se inspecciona el sidebar de `/empieza/que-es/`
 - **THEN** no contiene enlaces a `/legal/`
 
-### Requirement: Analítica sin cookies del mismo origen
-Toda página publicada SHALL cargar el script de Vercel Web Analytics desde `/_vercel/insights/script.js`, con `defer`. El sitio MUST NOT cargar scripts de analítica desde otros orígenes.
+### Requirement: Sin analítica ni scripts externos
+Ninguna página publicada SHALL cargar scripts de analítica, ni propios ni de terceros, ni scripts de otros orígenes. La página de privacidad SHALL indicar que el sitio no usa analítica.
 
-#### Scenario: Script de analítica en una página
-- **WHEN** se inspecciona el HTML de `/empieza/que-es/`
-- **THEN** contiene exactamente un `<script>` con `src="/_vercel/insights/script.js"` y el atributo `defer`
+#### Scenario: Sin script de analítica
+- **WHEN** se inspecciona el HTML de cualquier página del mapa del sitio, de la landing y de la página de privacidad
+- **THEN** no contiene referencias a `/_vercel/insights/` ni a `window.va`
+
+#### Scenario: Privacidad sin analítica
+- **WHEN** se carga la sección "Datos que tratamos" de `/legal/privacidad/`
+- **THEN** indica que no hay analítica y no menciona Vercel Web Analytics
 
 #### Scenario: Sin scripts externos
 - **WHEN** se inspeccionan los `<script src>` de cualquier página del mapa del sitio, de la landing y de la página de privacidad

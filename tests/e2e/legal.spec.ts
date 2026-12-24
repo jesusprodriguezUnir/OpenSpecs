@@ -5,7 +5,7 @@ import { siteMapSlugs } from './site-map';
 const PRIVACY = '/legal/privacidad/';
 const GUIDE = '/empieza/que-es/';
 const CREDIT_URL = 'https://webdespega.com/';
-const ANALYTICS_SRC = '/_vercel/insights/script.js';
+const ANALYTICS = /\/_vercel\/insights\/|window\.vaq?\b/;
 const LOCAL_ALLOWED = ['starlight-theme'];
 const SESSION_ALLOWED = ['sl-sidebar-state'];
 const ALL_PAGES = ['/', ...siteMapSlugs, PRIVACY];
@@ -105,12 +105,16 @@ test.describe('legal', () => {
 		await expect(page.locator('#starlight__sidebar a[href^="/legal/"]')).toHaveCount(0);
 	});
 
-	test('Scenario: Script de analítica en una página', async ({ request }) => {
-		const html = await (await request.get(GUIDE)).text();
-		const tags = html.match(/<script\b[^>]*>/g) ?? [];
-		const analytics = tags.filter((tag) => tag.includes(`src="${ANALYTICS_SRC}"`));
-		expect(analytics).toHaveLength(1);
-		expect(analytics[0]).toMatch(/\sdefer[\s>=]/);
+	test('Scenario: Sin script de analítica', async ({ request }) => {
+		for (const path of ALL_PAGES) {
+			expect(await (await request.get(path)).text(), path).not.toMatch(ANALYTICS);
+		}
+	});
+
+	test('Scenario: Privacidad sin analítica', async ({ page }) => {
+		await page.goto(PRIVACY);
+		await expect(page.getByRole('main')).toContainText('No hay analítica');
+		await expect(page.getByRole('main')).not.toContainText('Web Analytics');
 	});
 
 	test('Scenario: Sin scripts externos', async ({ request, baseURL }) => {

@@ -1,4 +1,5 @@
 import { defineRouteMiddleware } from '@astrojs/starlight/route-data';
+import { MANUAL_AUTHOR } from './config/manual.mjs';
 import { FALLBACK_SITE_URL } from './config/site.mjs';
 import {
 	ARTICLE_SECTIONS,
@@ -8,12 +9,14 @@ import {
 	buildBreadcrumbs,
 	buildTechArticle,
 	buildWebSite,
+	documentTitle,
 	jsonLdEntry,
 	ogImageAlt,
 	ogImageUrl,
 	sectionOfPath,
 	sidebarSection,
 	upsertHead,
+	withTitle,
 	type HeadEntry,
 } from './lib/seo';
 
@@ -45,6 +48,10 @@ export const onRequest = defineRouteMiddleware((context) => {
 	];
 	let head: HeadEntry[] = route.head;
 	for (const meta of metas) head = upsertHead(head, meta);
+	if (data.seoTitle) {
+		head = withTitle(head, documentTitle(data.seoTitle, isLanding));
+		head = upsertHead(head, { tag: 'meta', attrs: { property: 'og:title', content: data.seoTitle } });
+	}
 
 	if (isLanding) {
 		head = upsertHead(head, jsonLdEntry(buildWebSite(site)));
@@ -59,6 +66,8 @@ export const onRequest = defineRouteMiddleware((context) => {
 						description: data.description,
 						url: canonical,
 						lastReviewed: data.lastReviewed,
+						image: ogImageUrl(site, imagePath),
+						author: MANUAL_AUTHOR,
 					}),
 				),
 			);

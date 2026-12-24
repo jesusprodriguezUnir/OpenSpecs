@@ -26,6 +26,8 @@ export const guideMetadataSchema = z.object({
 	lastReviewed: z.coerce.date().optional(),
 	level: z.enum(GUIDE_LEVELS).optional(),
 	duration: z.number().int().positive().optional(),
+	/** `<title>` and `og:title` when the visible title is too short to stand alone in search results. */
+	seoTitle: z.string().min(10).max(60, 'seoTitle admite como máximo 60 caracteres').optional(),
 	/** Chat commands shown in the «Comandos de esta página» box (w18), in display order. */
 	commands: z
 		.array(z.string().regex(COMMAND_PATTERN, 'cada comando debe tener la forma /openspec-<nombre>'))

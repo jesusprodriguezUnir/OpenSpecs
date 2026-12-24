@@ -85,6 +85,8 @@ export type TechArticleInput = {
 	description: string | undefined;
 	url: string;
 	lastReviewed: Date | string;
+	image: string;
+	author: string;
 };
 
 /** `YYYY-MM-DD` in UTC, matching how YAML dates in frontmatter are parsed. */
@@ -92,7 +94,8 @@ function isoDate(value: Date | string): string {
 	return (value instanceof Date ? value : new Date(value)).toISOString().slice(0, 10);
 }
 
-export function buildTechArticle({ headline, description, url, lastReviewed }: TechArticleInput): JsonLd {
+export function buildTechArticle(article: TechArticleInput): JsonLd {
+	const { headline, description, url, lastReviewed, image, author } = article;
 	return {
 		'@context': 'https://schema.org',
 		'@type': 'TechArticle',
@@ -101,6 +104,8 @@ export function buildTechArticle({ headline, description, url, lastReviewed }: T
 		url,
 		inLanguage: SITE_LANG,
 		dateModified: isoDate(lastReviewed),
+		image,
+		author: { '@type': 'Person', name: author },
 	};
 }
 
@@ -179,6 +184,16 @@ export function jsonLdEntry(data: JsonLd): HeadEntry {
 		attrs: { type: 'application/ld+json' },
 		content: JSON.stringify(data).replace(/</g, '\\u003c'),
 	};
+}
+
+/** Document title: the landing's own title already names the site, so it carries no suffix. */
+export function documentTitle(title: string, isLanding: boolean): string {
+	return isLanding ? title : `${title} | ${SITE_NAME}`;
+}
+
+/** Replaces the content of `<title>`. */
+export function withTitle(head: HeadEntry[], content: string): HeadEntry[] {
+	return head.map((entry) => (entry.tag === 'title' ? { ...entry, content } : entry));
 }
 
 function keyOf(entry: HeadEntry): string | undefined {

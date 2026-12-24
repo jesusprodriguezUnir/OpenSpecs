@@ -1,8 +1,9 @@
 ---
 title: "Plantillas"
+seoTitle: "Plantillas de OpenSpec para copiar"
 description: "Plantillas para copiar: CLAUDE.md, openspec/config.yaml, /ticket-propose, el subagente spec-verifier, la validación en CI y las plantillas de PR y ticket."
-openspecVersion: "2.3.0"
-lastReviewed: 2026-12-06
+openspecVersion: "2.4.2"
+lastReviewed: 2026-12-24
 sidebar:
   order: 3
 ---
@@ -23,10 +24,10 @@ En la raíz del repositorio. Claude Code lo carga siempre: reserva para él el s
 # Contexto del proyecto
 
 ## Stack
-- Backend: .NET 8, ASP.NET Core Web API, Clean Architecture (Api / Application / Domain / Infrastructure)
+- Backend: .NET 10 (LTS), ASP.NET Core Web API, Clean Architecture (Api / Application / Domain / Infrastructure)
 - Persistencia: EF Core + SQL Server, migraciones code-first
 - Frontend: Angular (standalone components, signals)
-- Tests: xUnit + FluentAssertions + Testcontainers; Angular con Jest
+- Tests: xUnit + Testcontainers; Angular con Vitest
 
 ## Comandos
 - Build: `dotnet build`
@@ -40,6 +41,7 @@ En la raíz del repositorio. Claude Code lo carga siempre: reserva para él el s
 
 ## Spec-driven development (OpenSpec)
 - Todo cambio de comportamiento pasa por un change de OpenSpec (/openspec-propose).
+- Un refactor sin cambio de comportamiento declara `skip_specs: true` en su `.openspec.yaml`.
 - NUNCA edites openspec/specs/ directamente: solo cambia mediante /openspec-archive-change.
 - Cada Scenario de una spec debe tener un test automatizado.
 - Nombre del change = nombre de la rama = <clave-ticket>-<slug>.
@@ -61,7 +63,7 @@ context: |
 
 rules:
   proposal:
-    - Primera línea: enlace al ticket de origen (Jira PROJ-XXXX o Azure Boards AB#XXXX)
+    - "Primera línea: enlace al ticket de origen (Jira PROJ-XXXX o Azure Boards AB#XXXX)"
     - Incluir impacto en base de datos y plan de rollback
     - Identificar contratos de API o eventos afectados (breaking o no)
   specs:
@@ -83,14 +85,18 @@ operations:
       - Confirma que el subagente spec-verifier no reporta escenarios sin cubrir
 
 lifecycle:
-  after-archive:
-    - name: borrador-notas-version
-      mode: suggest
-      instruction: |
+  actions:
+    borrador-notas-version:
+      title: Borrador de notas de versión
+      instructions: |
         Propone redactar una entrada breve de notas de versión a partir de proposal.md.
+  triggers:
+    - on: change.archive.completed
+      action: borrador-notas-version
+      mode: suggest
 ```
 
-Los bloques `operations` (orientación para apply y archive) y `lifecycle` (acciones en puntos de control, desde 2.3.0) son opcionales. Más detalles en [config.yaml y schemas personalizados](/guias/configuracion/).
+Los bloques `operations` (orientación para apply y archive) y `lifecycle` (acciones en puntos de control, desde 2.3.0) son opcionales. Las comillas de la primera regla son necesarias: contiene `: ` y, sin ellas, OpenSpec la ignora. Más detalles en [config.yaml y schemas personalizados](/guias/configuracion/).
 
 ## Comando /ticket-propose
 
@@ -142,7 +148,7 @@ pool: { vmImage: ubuntu-latest }
 steps:
   - task: NodeTool@0
     inputs: { versionSpec: '22.x' }
-  - script: npm i -g @fission-ai/openspec@2.3.0
+  - script: npm i -g @fission-ai/openspec@2.4.2
     displayName: Install OpenSpec
   - script: openspec validate --all --strict --no-interactive
     displayName: Validate specs

@@ -1,8 +1,9 @@
 ---
 title: "Conceptos: specs, changes y deltas"
+seoTitle: "Conceptos de OpenSpec: specs, changes y deltas"
 description: "Los tres conceptos de OpenSpec: specs como fuente de verdad, changes como unidad de trabajo y deltas ADDED, MODIFIED y REMOVED, con ejemplos de reservas."
-openspecVersion: "2.3.0"
-lastReviewed: 2026-12-06
+openspecVersion: "2.4.2"
+lastReviewed: 2026-12-24
 level: inicio
 sidebar:
   order: 2
@@ -17,8 +18,11 @@ Las specs viven en `openspec/specs/<dominio>/spec.md` y se organizan **por domin
 - Cada **Requirement** declara un comportamiento con lenguaje normativo (`SHALL` / `MUST`).
 - Cada requisito tiene uno o más **Scenario** en formato `GIVEN` / `WHEN` / `THEN`.
 
-```markdown
+```markdown title="openspec/specs/reservas/spec.md"
 # Reservas
+
+## Purpose
+Alta y cancelación de reservas de franjas horarias por parte de los clientes.
 
 ## Requirements
 
@@ -60,7 +64,7 @@ Dentro de un change, las specs no se reescriben enteras: solo se declara qué se
 
 Un requisito nuevo.
 
-```markdown
+```markdown title="openspec/changes/cancelacion/specs/reservas/spec.md"
 ## ADDED Requirements
 
 ### Requirement: Cancelación de reserva
@@ -75,13 +79,24 @@ The system SHALL allow a customer to cancel a reservation up to 24 hours before 
 
 ### MODIFIED
 
-Un requisito existente cuyo comportamiento cambia. Se reescribe **completo**, no solo la diferencia. Es la forma natural de documentar un bug: se describe el comportamiento correcto, no «arreglar X».
+Un requisito existente cuyo comportamiento cambia. Se reescribe **completo**, con todos sus escenarios, no solo la diferencia: si falta uno de los vigentes, `openspec validate` rechaza el change. Es la forma natural de documentar un bug: se describe el comportamiento correcto, no «arreglar X».
 
-```markdown
+```markdown title="openspec/changes/franjas-pasadas/specs/reservas/spec.md" ins={4,17-20}
 ## MODIFIED Requirements
 
 ### Requirement: Alta de reserva
-The system SHALL allow a customer to create a reservation for an available time slot **starting in the future**.
+The system SHALL allow a customer to create a reservation for an available time slot starting in the future.
+
+#### Scenario: Alta correcta
+- GIVEN an available time slot
+- WHEN the customer submits a reservation for that slot
+- THEN the system confirms the reservation
+- AND the slot is no longer available
+
+#### Scenario: Franja no disponible
+- GIVEN a time slot already reserved
+- WHEN the customer submits a reservation for that slot
+- THEN the system rejects it with code `SLOT_NOT_AVAILABLE`
 
 #### Scenario: Franja en el pasado
 - GIVEN a time slot that already started
@@ -101,11 +116,15 @@ Un comportamiento que desaparece. Exige motivo y migración.
 **Migration**: las reservas pendientes por correo se migran manualmente antes del despliegue.
 ```
 
+### RENAMED
+
+Un requisito que cambia de nombre sin cambiar de comportamiento. Se explica con un ejemplo en [Escribir specs](/guias/formato-de-specs/).
+
 ## Del delta a la spec principal
 
 Al ejecutar `/openspec-archive-change`, OpenSpec fusiona los deltas en `openspec/specs/` y archiva el change. Así la fuente de verdad solo cambia a través de un change revisado.
 
-Un refactor que no altera el comportamiento no lleva delta: se archiva con `openspec archive <cambio> --skip-specs`.
+Un refactor que no altera el comportamiento no lleva delta: se declara con `skip_specs: true` en el `.openspec.yaml` del change. Está en la [receta de refactor](/guias/recetas/#receta-5-refactor-sin-cambio-de-comportamiento).
 
 ## Reglas prácticas
 

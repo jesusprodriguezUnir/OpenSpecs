@@ -1,8 +1,9 @@
 ---
 title: "Pipeline y validación en CI"
+seoTitle: "Validar specs de OpenSpec en la CI"
 description: "Cómo validar las specs en integración continua con Azure Pipelines o GitHub Actions, con la versión de OpenSpec fijada y una regla opcional que exija change."
-openspecVersion: "2.3.0"
-lastReviewed: 2026-12-06
+openspecVersion: "2.4.2"
+lastReviewed: 2026-12-24
 level: avanzado
 sidebar:
   order: 3
@@ -20,7 +21,7 @@ El comando es el mismo en cualquier plataforma:
 openspec validate --all --strict --no-interactive
 ```
 
-Comprueba que todas las specs y changes cumplen el formato. `--strict` convierte las advertencias en errores y `--no-interactive` evita preguntas en un entorno sin terminal.
+Comprueba que todas las specs y changes cumplen el formato, y nada más. Para que sea una [verja](/equipo/gobierno/#detección-temprana-frente-a-verja) completa, la validación obligatoria de `main` debe incluir también el build y los tests, en ese orden. `--strict` convierte las advertencias en errores y `--no-interactive` evita preguntas en un entorno sin terminal.
 
 ## Pipeline mínima
 
@@ -32,7 +33,7 @@ pool: { vmImage: ubuntu-latest }
 steps:
   - task: NodeTool@0
     inputs: { versionSpec: '22.x' }
-  - script: npm i -g @fission-ai/openspec@2.3.0
+  - script: npm i -g @fission-ai/openspec@2.4.2
     displayName: Install OpenSpec
   - script: openspec validate --all --strict --no-interactive
     displayName: Validate specs
@@ -58,7 +59,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm i -g @fission-ai/openspec@2.3.0
+      - run: npm i -g @fission-ai/openspec@2.4.2
       - run: openspec validate --all --strict --no-interactive
 ```
   </TabItem>

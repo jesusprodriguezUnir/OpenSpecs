@@ -1,8 +1,9 @@
 ---
 title: "Otros agentes (Copilot, Cursor, Codex…)"
-description: "OpenSpec es agnóstico de herramienta: qué agentes soporta openspec init en 2.3.0, qué se mantiene igual que con Claude Code y qué cambia."
-openspecVersion: "2.3.0"
-lastReviewed: 2026-12-06
+seoTitle: "OpenSpec con Copilot, Cursor, Codex y otros agentes"
+description: "OpenSpec es agnóstico de herramienta: qué agentes soporta openspec init en 2.4.2, qué se mantiene igual que con Claude Code y qué cambia."
+openspecVersion: "2.4.2"
+lastReviewed: 2026-12-24
 level: intermedio
 sidebar:
   order: 2
@@ -14,7 +15,7 @@ OpenSpec no depende de un asistente concreto: el flujo (proposal, specs, design,
 
 ## Qué agentes soporta
 
-`openspec init --tools` acepta `all`, `none` o una lista separada por comas. En la versión **2.3.0** admite más de 80 herramientas, entre otras:
+`openspec init --tools` acepta `all`, `none` o una lista separada por comas. En la versión **2.4.2** admite más de 80 herramientas, entre otras:
 
 - `claude` (Claude Code)
 - `codex`
@@ -42,7 +43,7 @@ Las herramientas soportadas crecen con cada versión de OpenSpec. No te fíes de
 </Aside>
 
 <Aside type="tip" title="OpenSpec con OpenCode">
-En OpenCode, `openspec init --tools opencode` instala los comandos en `.opencode/commands/` y se invocan con las skills `/openspec-propose`, `/openspec-apply-change` y `/openspec-archive-change`. Tienes una guía paso a paso en español en [Aprende OpenCode](https://open-code-everything-you-need-to-kn.vercel.app/openspec/).
+En OpenCode, `openspec init --tools opencode` instala las skills y se invocan con `/openspec-propose`, `/openspec-apply-change` y `/openspec-archive-change`. Tienes una guía paso a paso en español en [Aprende OpenCode](https://open-code-everything-you-need-to-kn.vercel.app/openspec/).
 </Aside>
 
 ## Instalación en un proyecto

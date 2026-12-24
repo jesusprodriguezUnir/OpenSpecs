@@ -31,6 +31,8 @@ describe('seo: JSON-LD', () => {
 			description: 'Descripción',
 			url: `${SITE}/guias/formato-de-specs/`,
 			lastReviewed: new Date('2026-09-15'),
+			image: `${SITE}/og/guias.png`,
+			author: 'Autora',
 		});
 		expect(article['@type']).toBe('TechArticle');
 		expect(article.dateModified).toBe('2026-09-15');

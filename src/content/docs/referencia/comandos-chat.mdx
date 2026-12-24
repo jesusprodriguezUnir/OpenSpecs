@@ -1,15 +1,15 @@
 ---
 title: "Comandos de chat de OpenSpec"
-description: "Referencia de los skills de chat de OpenSpec 2.3: qué hace cada uno, cuándo usarlo y qué workflows añade el perfil ampliado."
-openspecVersion: "2.3.0"
-lastReviewed: 2026-12-06
+description: "Referencia de las skills de chat de OpenSpec 2.4: qué hace cada uno, cuándo usarlo y qué workflows añade el perfil ampliado."
+openspecVersion: "2.4.2"
+lastReviewed: 2026-12-24
 sidebar:
   order: 1
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Los skills de chat se escriben en el asistente de IA, no en la terminal. `openspec init` los instala para la herramienta elegida; con Claude Code quedan en `.claude/skills/openspec-*/`. Esta página recoge los que instala la versión 2.3.0: el perfil **core** y los workflows del perfil ampliado.
+Las skills de chat se escriben en el asistente de IA, no en la terminal. `openspec init` las instala en `.agents/skills/` y, con Claude Code, las enlaza desde `.claude/skills/`. Esta página recoge las que instala la versión 2.4.2: el perfil **core** y los workflows del perfil ampliado.
 
 <Aside type="note">
 No edites a mano los ficheros generados: `openspec update` los regenera al subir de versión y sobrescribe tus cambios.
@@ -32,7 +32,7 @@ No edites a mano los ficheros generados: `openspec update` los regenera al subir
 | `bulk-archive` | ampliado | `/openspec-bulk-archive-change` | Archiva varios changes terminados a la vez. | Al cerrar un lote de changes en paralelo. |
 | `onboard` | ampliado | `/openspec-onboard` | Tutorial guiado que recorre un change completo sobre tu propio código. | La primera vez que usas OpenSpec en un proyecto. |
 
-El router `/openspec` responde a peticiones generales (dónde está un change, qué toca después) y delega en los skills anteriores.
+El router `/openspec` responde a peticiones generales (dónde está un change, qué toca después) y delega en las skills anteriores. Se instala siempre, con cualquier perfil.
 
 ### Ejemplo en el dominio de reservas
 

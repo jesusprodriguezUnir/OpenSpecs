@@ -4,6 +4,7 @@
  * No client JavaScript.
  */
 import { getCollection } from 'astro:content';
+import { renderInlineMarkdown } from '../lib/inline-markdown';
 import { buildHistoryView, changeFolderUrl, specFileUrl } from '../lib/openspec-history';
 
 const view = buildHistoryView(await getCollection('changelog'), await getCollection('specDomains'));
@@ -28,7 +29,7 @@ const view = buildHistoryView(await getCollection('changelog'), await getCollect
 									{change.name}
 								</a>
 							</div>
-							{change.summary && <p class="history-summary">{change.summary}</p>}
+							{change.summary && <p class="history-summary" set:html={renderInlineMarkdown(change.summary)} />}
 						</li>
 					))}
 				</ol>
@@ -77,6 +78,7 @@ const view = buildHistoryView(await getCollection('changelog'), await getCollect
 	}
 	.history-changes {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 0.75rem;
 	}
 	.history-changes li {
@@ -157,6 +159,15 @@ const view = buildHistoryView(await getCollection('changelog'), await getCollect
 		font-size: var(--sl-text-sm);
 		line-height: 1.55;
 		color: var(--sl-color-gray-2);
+		overflow-wrap: anywhere;
+	}
+	/* The summary arrives as HTML, out of reach of scoped selectors. */
+	.history-summary :global(code) {
+		padding: 0.1em 0.35em;
+		border: 1px solid var(--os-border);
+		border-radius: 0.3rem;
+		background: var(--sl-color-bg-inline-code);
+		font-size: 0.9em;
 	}
 	@media (min-width: 40rem) {
 		.history-domains {

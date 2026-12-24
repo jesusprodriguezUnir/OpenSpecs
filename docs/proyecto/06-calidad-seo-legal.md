@@ -31,8 +31,8 @@
 > No es asesoramiento jurídico; criterio técnico a validar si el sitio se asocia a una actividad económica.
 
 - **Aviso legal (LSSI-CE art. 10)**: obligatorio si el sitio constituye actividad económica (incluida publicidad o promoción de servicios propios, p. ej. enlazar a webdespega). Datos identificativos del titular y contacto.
-- **Cookies (LSSI-CE art. 22.2)**: Starlight guarda el tema elegido en `localStorage`; se considera almacenamiento estrictamente necesario para una funcionalidad solicitada por el usuario → exento de consentimiento. Pagefind no usa cookies. Vercel Web Analytics funciona sin cookies. Resultado: **sin banner** mientras no se añada nada más. Cualquier tercero nuevo (YouTube embebido, fuentes externas, analítica con cookies) obliga a revisar esto.
+- **Cookies (LSSI-CE art. 22.2)**: Starlight guarda el tema elegido en `localStorage`; se considera almacenamiento estrictamente necesario para una funcionalidad solicitada por el usuario → exento de consentimiento. Pagefind no usa cookies. El sitio no usa analítica (retirada en w21). Resultado: **sin banner** mientras no se añada nada más. Cualquier tercero nuevo (YouTube embebido, fuentes externas, analítica con cookies) obliga a revisar esto.
 - **Vídeos de YouTube**: usar `youtube-nocookie.com` y patrón *facade* (miniatura + clic) para no cargar el iframe hasta la interacción.
 - **Fuentes**: autoalojadas (API de fuentes de Astro o `@fontsource`), no Google Fonts remotas: evita transferencia de IP a terceros.
-- **Política de privacidad (RGPD art. 13)**: aunque no haya formularios, informar de los logs del hosting (Vercel) y de la analítica agregada.
+- **Política de privacidad (RGPD art. 13)**: aunque no haya formularios, informar de los logs del hosting (Vercel).
 - Formularios: fuera de alcance v1. Si se añade uno, change propio con base jurídica, casilla no premarcada y registro de consentimiento.

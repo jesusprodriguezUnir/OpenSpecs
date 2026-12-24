@@ -1,8 +1,9 @@
 ---
 title: "Recetas: feature, bugfix, refactor, paralelo"
+seoTitle: "Recetas de OpenSpec: feature, bugfix y refactor"
 description: "Ocho recetas para combinar las skills y comandos de OpenSpec según el trabajo: funcionalidad, bugfix, exploración, paralelo, refactor, multi-repo y más."
-openspecVersion: "2.3.0"
-lastReviewed: 2026-12-06
+openspecVersion: "2.4.2"
+lastReviewed: 2026-12-24
 level: intermedio
 commands: ["/openspec-explore", "/openspec-propose", "/openspec-apply-change", "/openspec-archive-change"]
 sidebar:
@@ -83,20 +84,31 @@ Aunque cada change viva en su propia carpeta, si dos changes modifican la misma 
 
 ## Receta 5: refactor sin cambio de comportamiento
 
-Propuesta y tasks, sin delta specs: el comportamiento no cambia, así que no hay nada que fusionar. Archiva saltando la actualización de specs:
+Propuesta y tasks, sin delta specs: el comportamiento no cambia, así que no hay nada que fusionar. Decláralo en los metadatos del change:
+
+```yaml title="openspec/changes/refactor-repositorio-reservas/.openspec.yaml"
+schema: spec-driven
+skip_specs: true
+```
+
+Sin esa línea, `openspec validate --all --strict` falla mientras el change está activo, porque espera al menos una delta, y bloquea la CI de todo el equipo. Con ella, se valida y se archiva como cualquier otro:
 
 <Tabs syncKey="shell">
   <TabItem label="PowerShell">
 ```powershell title="PowerShell"
-openspec archive refactor-repositorio-reservas --skip-specs
+openspec validate refactor-repositorio-reservas --strict
+openspec archive refactor-repositorio-reservas --yes
 ```
   </TabItem>
   <TabItem label="bash">
 ```bash title="bash"
-openspec archive refactor-repositorio-reservas --skip-specs
+openspec validate refactor-repositorio-reservas --strict
+openspec archive refactor-repositorio-reservas --yes
 ```
   </TabItem>
 </Tabs>
+
+`openspec archive <change> --skip-specs` sirve para saltarse las specs en un archivado puntual, pero no evita el fallo de validación anterior.
 
 ## Receta 6: control incremental (cambios grandes)
 
@@ -132,6 +144,8 @@ openspec context
 </Tabs>
 
 `openspec doctor` verifica que el store declarado en `openspec/config.yaml` está registrado y sano; `openspec context` imprime el contexto combinado que verá el agente.
+
+Si varios agentes trabajan a la vez sobre el mismo store, desde la 2.4 cada worktree puede usar su propia copia: en `openspec/config.yaml`, declara el store como un mapa con `id` y `checkout: dedicated`, y OpenSpec evita que escriban en los mismos ficheros. Todos los puestos deben tener la 2.4 o posterior.
 
 ## Siguiente paso
 

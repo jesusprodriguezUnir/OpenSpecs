@@ -1,14 +1,16 @@
 ---
 title: "Plan de adopción y riesgos"
+seoTitle: "Adoptar OpenSpec en un equipo: plan y riesgos"
 description: "Plan por fases para adoptar OpenSpec en un equipo: elección del piloto, definición de hecho, métricas, riesgos con su mitigación y checklist de arranque."
-openspecVersion: "2.3.0"
-lastReviewed: 2026-12-06
+openspecVersion: "2.4.2"
+lastReviewed: 2026-12-24
 level: avanzado
 sidebar:
   order: 5
 ---
 
 import { Aside } from '@astrojs/starlight/components';
+import Checklist from '../../../components/Checklist.astro';
 
 Adoptar desarrollo guiado por specs sin añadir burocracia al flujo Scrum exige hacerlo de forma incremental y medible. Este plan lo divide en fases con un criterio de salida claro.
 
@@ -19,8 +21,8 @@ Adoptar desarrollo guiado por specs sin añadir burocracia al flujo Scrum exige 
 | 0. Preparación | 1 semana | Formación, elección del piloto, revisión con protección de datos | El equipo tiene el modelo mental y el piloto está elegido |
 | 1. Piloto manual | Sprints 1–2 | `openspec init`, `CLAUDE.md`, `config.yaml`, convención de nombres, revisión de specs en la PR y las [skills](/agentes/skills/) `grill-with-docs` y `tdd`. **Sin MCP** | 5 o más changes archivados y feedback del equipo |
 | 2. Integración con el backlog | Sprint 3 | MCP de solo lectura y comando de ticket a propuesta | Propuestas generadas desde tickets sin retrabajo mayor |
-| 3. Automatización | Sprint 4 en adelante | [Validación en CI](/equipo/ci/) como validación obligatoria (la [verja](/equipo/gobierno/)), hook `Stop`, subagente verificador, CODEOWNERS sobre `openspec/specs/` y estados por automatización | Pipeline obligatoria en `main` |
-| 4. Extensión | Posterior | Resto de proyectos y revisión automática en CI | Adopción en todos los repositorios activos |
+| 3. Automatización | Sprint 4 en adelante | [Validación en CI](/equipo/ci/) como validación obligatoria (la [verja](/equipo/gobierno/)), hook `Stop`, subagente verificador, revisores obligatorios sobre `openspec/specs/` y estados por automatización | Pipeline obligatoria en `main` |
+| 4. Extensión | Posterior | Resto de proyectos, con un [preset](/guias/configuracion/) compartido, y revisión automática en CI | Adopción en todos los repositorios activos |
 
 ## Elegir el proyecto piloto
 
@@ -30,11 +32,15 @@ Busca una aplicación en mantenimiento activo, con cobertura de tests razonable,
 
 Añade a la definición de hecho del equipo:
 
+<Checklist>
+
 - [ ] Change creado y propuesta revisada antes de implementar (o etiqueta `no-spec` justificada).
 - [ ] Tests de los escenarios escritos y vistos en rojo antes de implementar, en cambios con comportamiento nuevo o bugfix.
 - [ ] Cada escenario cubierto por un test automatizado; la tabla del verificador no tiene filas «sin cubrir».
 - [ ] Change archivado en la misma PR y `openspec/specs/` actualizado.
 - [ ] `openspec validate --strict` en verde en la pipeline; el verde local no basta.
+
+</Checklist>
 
 ## Métricas para evaluar el piloto
 
@@ -57,7 +63,7 @@ Criterio de corte: si sube la trazabilidad pero también los defectos y el tiemp
 | Datos personales en tickets y código enviados al modelo | Revisión con protección de datos, plantilla de ticket sin datos reales y `deny` de ficheros sensibles |
 | Specs desalineadas con el código | Archive dentro de la PR, validación en la pipeline y subagente verificador |
 | «Válido» confundido con «correcto»: specs bien formadas pero erróneas pasan la pipeline | El validador solo comprueba la forma; revisión humana del significado y trazabilidad de cada escenario a su test. Ver [Gobierno del cambio](/equipo/gobierno/) |
-| `openspec/specs/` actualizado fuera de una PR | Archive solo dentro de la PR, CODEOWNERS y rama protegida sobre esa carpeta |
+| `openspec/specs/` actualizado fuera de una PR | Archive solo dentro de la PR, rama protegida y revisores obligatorios sobre esa carpeta (CODEOWNERS en GitHub, *Automatically included reviewers* en Azure Repos) |
 | El agente ajusta los tests para que pasen | Tests de los escenarios escritos y revisados antes de implementar; cualquier cambio posterior en ellos se revisa en la PR |
 | El agente modifica el backlog | MCP en solo lectura y estados por automatizaciones nativas |
 | Skills de terceros que se actualizan solas | Cambian el comportamiento del agente sin revisión: instálalas como ficheros versionados y actualízalas por PR. Ver [Skills complementarias](/agentes/skills/) |
@@ -74,7 +80,9 @@ Antes de conectar un agente a tickets, código o repositorios con datos personal
 
 ## Checklist de arranque del piloto
 
-- [ ] OpenSpec 2.3.0 instalado en los puestos del equipo (binario autónomo o vía npm con Node 20.19+).
+<Checklist>
+
+- [ ] OpenSpec 2.4.2 instalado en los puestos del equipo (binario autónomo o vía npm con Node.js 22.20+).
 - [ ] Telemetría desactivada.
 - [ ] `openspec init` ejecutado con las herramientas que usa el equipo.
 - [ ] `CLAUDE.md` y `openspec/config.yaml` redactados con el stack y el dominio reales.
@@ -85,11 +93,15 @@ Antes de conectar un agente a tickets, código o repositorios con datos personal
 - [ ] Delegado de protección de datos informado.
 - [ ] Primer change real elegido para el sprint.
 
+</Checklist>
+
 Las plantillas de PR y de ticket están en [Plantillas](/referencia/plantillas/).
 
 ## Antes de abrir la PR
 
 Repasa esta lista en cada change, no solo durante el piloto:
+
+<Checklist>
 
 - [ ] Cada requisito usa SHALL o MUST y describe comportamiento observable.
 - [ ] Todos los criterios de aceptación de la historia están cubiertos por escenarios, incluidos los errores y los límites.
@@ -101,6 +113,8 @@ Repasa esta lista en cada change, no solo durante el piloto:
 - [ ] El subagente verificador no deja escenarios sin cubrir.
 - [ ] El change está archivado y `openspec/specs/` se actualiza en esta misma PR.
 - [ ] Las migraciones de datos, si las hay, tienen plan de vuelta atrás.
+
+</Checklist>
 
 ## Siguiente paso
 

@@ -1,8 +1,9 @@
 ---
 title: "Escribir specs"
-description: "Cómo se escribe una spec principal y una delta spec (ADDED, MODIFIED, REMOVED) en OpenSpec, con buenas prácticas y una checklist de revisión."
-openspecVersion: "2.3.0"
-lastReviewed: 2026-12-06
+seoTitle: "Cómo escribir specs en OpenSpec: formato y ejemplos"
+description: "Cómo se escribe una spec principal y una delta spec (ADDED, MODIFIED, REMOVED, RENAMED) en OpenSpec, con ejemplos validados y checklist."
+openspecVersion: "2.4.2"
+lastReviewed: 2026-12-24
 level: intermedio
 sidebar:
   order: 1
@@ -16,7 +17,8 @@ Una spec describe **qué hace el sistema**, no cómo está construido. OpenSpec 
 - Cada requisito tiene al menos un `#### Scenario: <nombre>` (cuatro almohadillas; con tres, el validador no lo reconoce).
 - Los escenarios se escriben con **GIVEN / WHEN / THEN / AND** en negrita y en lista.
 - Una capacidad por carpeta: `openspec/specs/<capacidad>/spec.md`.
-- El nombre del requisito es su identificador: las deltas lo localizan por nombre exacto.
+- El nombre del requisito es su identificador: las deltas lo localizan por nombre exacto. Para cambiarlo está `RENAMED`.
+- El nombre de un escenario tampoco se cambia a la ligera: si lo editas en un `MODIFIED`, el validador entiende que has perdido el escenario anterior. Usa nombres cortos y neutros, y cambia solo su contenido.
 
 ## Ejemplo de spec principal
 
@@ -62,9 +64,9 @@ El sistema SHALL permitir cancelar una reserva confirmada hasta 2 horas antes de
 
 ### MODIFIED: cambiar un requisito existente
 
-`MODIFIED` **reescribe el requisito completo**: copia el bloque entero de la spec principal y edítalo. Lo que no incluyas se pierde al archivar. En el ejemplo, la línea eliminada es la versión anterior y las insertadas son lo nuevo.
+`MODIFIED` **reescribe el requisito completo**: copia el bloque entero de la spec principal y edítalo. Si omites un escenario vigente, `validate` y `archive` rechazan el change para que no se pierda por descuido. En el ejemplo, la línea eliminada es la versión anterior y las insertadas son lo nuevo.
 
-```md title="openspec/changes/limite-reservas/specs/reservas/spec.md" del={4} ins={5,12-14}
+```md title="openspec/changes/limite-reservas/specs/reservas/spec.md" del={4} ins={5,17-19}
 ## MODIFIED Requirements
 
 ### Requirement: Crear reserva
@@ -75,6 +77,11 @@ El sistema SHALL permitir reservar una sala libre para una franja horaria de 4 h
 - **GIVEN** la sala "Norte" está libre de 10:00 a 11:00
 - **WHEN** un usuario la reserva para esa franja
 - **THEN** la reserva queda en estado "confirmada"
+
+#### Scenario: Reserva duplicada
+- **GIVEN** la sala "Norte" ya está reservada de 10:00 a 11:00
+- **WHEN** otro usuario intenta reservarla para esa franja
+- **THEN** el sistema rechaza la petición con el código `RESERVA_DUPLICADA`
 
 #### Scenario: Franja demasiado larga
 - **WHEN** un usuario intenta reservar una sala durante 5 horas
@@ -95,6 +102,17 @@ En el fichero real no dejas la línea antigua: los marcadores solo muestran qué
 
 `REMOVED` siempre lleva **Reason** (por qué se retira) y **Migration** (qué ocurre con quien dependía de ese comportamiento).
 
+### RENAMED: cambiar el nombre de un requisito
+
+```md title="openspec/changes/renombrar-alta/specs/reservas/spec.md" del={3} ins={4}
+## RENAMED Requirements
+
+- FROM: `### Requirement: Crear reserva`
+- TO: `### Requirement: Alta de reserva`
+```
+
+`RENAMED` solo cambia el nombre. Si además cambia el comportamiento, añade en la misma delta un `MODIFIED` con el nombre nuevo.
+
 ## Buenas prácticas
 
 - Escribe comportamiento observable, no detalles de implementación (nada de tablas, clases o endpoints concretos salvo que sean el contrato).
@@ -110,6 +128,7 @@ En el fichero real no dejas la línea antigua: los marcadores solo muestran qué
 - ¿Cada requisito tiene al menos un escenario con `####`?
 - ¿Los escenarios cubren el caso feliz y los errores relevantes?
 - ¿Los `MODIFIED` incluyen el requisito completo, con todos sus escenarios?
+- ¿Los escenarios que ya existían conservan su nombre?
 - ¿Los `REMOVED` explican **Reason** y **Migration**?
 - ¿Pasa `openspec validate --strict`?
 

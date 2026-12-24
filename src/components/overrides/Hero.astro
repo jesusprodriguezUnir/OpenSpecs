@@ -60,7 +60,9 @@ const version = isLanding ? referenceVersion(await getCollection('docs')) : unde
 	.landing-hero::before {
 		content: '';
 		position: absolute;
-		inset: -3rem 0 -1rem;
+		inset: -3rem calc(-1 * var(--sl-content-pad-x, 1rem)) -1rem;
+		/* Fades both sides so the glow never ends in a hard edge. */
+		mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
 		z-index: -1;
 		pointer-events: none;
 		background:

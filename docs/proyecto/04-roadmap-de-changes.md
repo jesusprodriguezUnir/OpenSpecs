@@ -23,7 +23,7 @@ Backlog ordenado del proyecto. **Cada fila es un change de OpenSpec** (= una ram
 | 08 | `w08-referencia-y-recursos` | feature + contenido | contenido, busqueda | 03 | archivado |
 | 09 | `w09-como-se-hizo` | feature | showcase | 03 | archivado |
 | 10 | `w10-seo-avanzado` | feature | seo | 04 | archivado |
-| 11 | `w11-legal-y-analitica` | feature | legal | 01 | abierto (falta activar Web Analytics en Vercel) |
+| 11 | `w11-legal-y-analitica` | feature | legal | 01 | abierto (listo para archivar; la analítica se retiró en w21) |
 | 12 | `w12-despliegue-vercel` | feature | despliegue | 02 | archivado |
 | 13 | `w13-rediseno-landing` | feature | landing | — | archivado |
 | 14 | `w14-manual-pdf` | feature | calidad, contenido | — | archivado |
@@ -32,8 +32,10 @@ Backlog ordenado del proyecto. **Cada fila es un change de OpenSpec** (= una ram
 | 17 | `w17-unificar-kb-y-manual` | contenido | contenido | — | archivado |
 | 18 | `w18-rediseno-visual` | feature | calidad, contenido, landing, navegacion | — | abierto (4 tareas pendientes) |
 | 19 | `w19-migracion-openspec-2` | feature | calidad, contenido, seo | — | archivado |
+| 20 | `w20-actualizacion-openspec-2-3` | feature | calidad, contenido | 19 | archivado |
+| 21 | `w21-mejora-integral` | feature | calidad, contenido, seo, navegacion, showcase | 20 | abierto (en revisión) |
 
-Los changes 13–19 surgieron después de planificar el roadmap; su detalle está en su `proposal.md` (archivado o en `openspec/changes/`). Los dominios salen de sus delta specs.
+Los changes 13–21 surgieron después de planificar el roadmap; su detalle está en su `proposal.md` (archivado o en `openspec/changes/`). Los dominios salen de sus delta specs.
 
 > **Orden recomendado**: 01 → 02 → 03 → 12 (desplegar pronto, preview por PR) → 04 → 05… El contenido (05–08) puede ir en paralelo con git worktrees (receta 4).
 

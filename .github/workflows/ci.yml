@@ -14,7 +14,7 @@ permissions:
   contents: read
 
 env:
-  OPENSPEC_VERSION: 2.3.0
+  OPENSPEC_VERSION: 2.4.2
   OPENSPEC_TELEMETRY: '0'
   ASTRO_TELEMETRY_DISABLED: '1'
 
@@ -29,6 +29,8 @@ jobs:
           node-version: 22
       - run: npm i -g @fission-ai/openspec@${{ env.OPENSPEC_VERSION }}
       - run: openspec validate --all --strict --no-interactive
+      # Los ejemplos publicados en la web se validan con la misma CLI (w21). No necesita npm ci.
+      - run: npm run examples:check
 
   escenarios:
     name: Cobertura de escenarios
@@ -71,6 +73,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Los tests de los ejemplos ejecutan la CLI real.
+      - run: npm i -g @fission-ai/openspec@${{ env.OPENSPEC_VERSION }}
       # Instala lychee en el PATH para los tests de fixtures de enlaces.
       - uses: lycheeverse/lychee-action@v2
         with:

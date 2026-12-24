@@ -1,8 +1,9 @@
 ---
 title: "Integración con Azure DevOps"
+seoTitle: "OpenSpec con Azure DevOps: integración paso a paso"
 description: "Cómo integrar OpenSpec con Azure Boards y Azure Repos: convención AB#, servidor MCP local, validación en la branch policy y estados por automatización."
-openspecVersion: "2.3.0"
-lastReviewed: 2026-12-06
+openspecVersion: "2.4.2"
+lastReviewed: 2026-12-24
 level: avanzado
 sidebar:
   order: 2
@@ -48,7 +49,7 @@ Configuración del servidor local, con carga selectiva de dominios y sin secreto
       "type": "stdio",
       "command": "npx",
       "args": [
-        "-y", "@azure-devops/mcp", "${ADO_ORG}",
+        "-y", "@azure-devops/mcp@2.11.1", "${ADO_ORG}",
         "-d", "core", "work", "work-items", "repositories",
         "--authentication", "azcli"
       ]
@@ -57,7 +58,7 @@ Configuración del servidor local, con carga selectiva de dominios y sin secreto
 }
 ```
 
-Necesitas haber hecho `az login` y definir la variable de entorno `ADO_ORG`. Incluye siempre el dominio `core`; añade solo los demás dominios que necesites.
+Necesitas haber hecho `az login` y definir la variable de entorno `ADO_ORG`. Incluye siempre el dominio `core`; añade solo los demás dominios que necesites. Fija también la versión del paquete: sin ella, `npx` descarga la última en cada puesto y el servidor cambia sin pasar por una revisión.
 
 ## Estados: automatización nativa
 
@@ -66,6 +67,8 @@ Con `AB#123` en la PR, activa la opción de completar los work items enlazados a
 ## Validación en la branch policy
 
 Con Azure Repos, el trigger `pr:` del YAML no se aplica. Registra la pipeline de validación como **Build Validation** en la branch policy de `main`. La definición de la pipeline está en [Pipeline y validación en CI](/equipo/ci/).
+
+Azure Repos no interpreta los ficheros CODEOWNERS. Para exigir revisión sobre `openspec/specs/`, añade en la misma política un revisor obligatorio con filtro de ruta (*Automatically included reviewers*).
 
 <Aside type="caution" title="Datos personales y RGPD">
 Los work items pueden contener datos personales que el servidor MCP enviaría al modelo. Revisa el tratamiento con tu delegado de protección de datos antes de conectarlo, usa permisos mínimos y de solo lectura, y añade a `deny` las herramientas de escritura del servidor.

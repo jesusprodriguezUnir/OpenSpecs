@@ -1,8 +1,9 @@
 ---
 title: "Claude Code"
+seoTitle: "OpenSpec con Claude Code: configuración y hooks"
 description: "Cómo configurar Claude Code para trabajar con OpenSpec: estructura versionada, permisos, hook de validación, modelos por fase y subagente verificador."
-openspecVersion: "2.3.0"
-lastReviewed: 2026-12-06
+openspecVersion: "2.4.2"
+lastReviewed: 2026-12-24
 level: intermedio
 sidebar:
   order: 1
@@ -15,16 +16,18 @@ OpenSpec genera las skills `/openspec-*`, pero el trabajo en equipo exige algo m
 ## Estructura versionada en el repositorio
 
 ```text
+.agents/skills/…             # generadas por openspec init (no editar)
 .claude/
-├── skills/…                 # generados por openspec init (no editar)
+├── skills/…                 # enlaces a .agents/skills/
 ├── agents/spec-verifier.md  # subagente de verificación independiente
+├── hooks/validate-specs.mjs # validación al terminar el turno
 └── settings.json            # permisos, hooks y variables de entorno
 .mcp.json                    # servidores MCP del backlog, sin secretos
 CLAUDE.md                    # stack y convenciones de código
 openspec/config.yaml         # contexto de dominio y reglas de specs
 ```
 
-Con `openspec init --tools claude` y el perfil `core` se generan 6 skills en `.claude/skills/`. No los edites a mano: `openspec update` los regenera y los sobrescribe.
+Con `openspec init --tools claude --scope project` y el perfil `core` se generan 7 skills, incluido el router `/openspec`. No las edites a mano: `openspec update` las regenera y las sobrescribe. En Windows, revisa el aviso sobre [enlaces simbólicos](/empieza/instalacion/#estructura-generada).
 
 Versiona todo salvo las preferencias personales, que van en `.claude/settings.local.json`. Así todo el equipo trabaja igual.
 
@@ -67,7 +70,7 @@ Un `.claude/settings.json` razonable para OpenSpec:
         "hooks": [
           {
             "type": "command",
-            "command": "openspec validate --all --strict --no-interactive 1>&2 || exit 2"
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/validate-specs.mjs\""
           }
         ]
       }
@@ -76,8 +79,28 @@ Un `.claude/settings.json` razonable para OpenSpec:
 }
 ```
 
+```js title=".claude/hooks/validate-specs.mjs"
+import { execSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+
+const input = JSON.parse(readFileSync(0, 'utf8') || '{}');
+// Claude ya está corrigiendo por este mismo hook: no lo bloquees otra vez.
+if (input.stop_hook_active) process.exit(0);
+
+const run = (command) => execSync(command, { encoding: 'utf8', stdio: 'pipe' });
+// Sin cambios pendientes en openspec/ no hay nada que validar.
+if (run('git status --porcelain -- openspec').trim() === '') process.exit(0);
+
+try {
+  run('openspec validate --all --strict --no-interactive');
+} catch (error) {
+  console.error(`${error.stdout ?? ''}${error.stderr ?? ''}`);
+  process.exit(2);
+}
+```
+
 - **Lectura sin fricción, escritura con confirmación.** Los comandos de solo lectura de `openspec` se permiten; `archive` y las ediciones sobre `openspec/specs/` piden confirmación, que es justo el punto donde conviene que mires.
-- **Hook `Stop`.** Cuando Claude termina un turno se validan las specs. Si fallan, el código de salida 2 impide finalizar y devuelve los errores al agente para que los corrija. Es una validación local, sin esperar a la CI.
+- **Hook `Stop`.** Cuando Claude termina un turno con cambios en `openspec/`, se validan las specs. Si fallan, el código de salida 2 impide finalizar y devuelve los errores al agente. La comprobación de `stop_hook_active` limita el bloqueo a uno por turno: sin ella, un change a medio escribir obligaría a Claude a seguir justo cuando debería parar para que lo revises.
 - **Telemetría.** `OPENSPEC_TELEMETRY=0` evita enviar métricas desde los puestos del equipo.
 - **Herramientas de escritura de un MCP.** Si conectas un servidor MCP del backlog, consulta sus herramientas con `/mcp` y añade a `deny` las que modifican datos (actualizar work items, transicionar issues). El agente lee el backlog pero no lo cambia.
 
