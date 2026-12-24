@@ -130,6 +130,18 @@ export function checkChatPage(source: string, fixture: CliFixture, page = '/refe
 	return issues;
 }
 
+/** Issues of a page that declares or installs an OpenSpec version other than the pinned one. */
+export function versionMismatches(source: string, expected: string, page: string): string[] {
+	const declared = pageVersion(source);
+	const installed = [
+		...source.matchAll(/@fission-ai\/openspec@([\w.-]+)/g),
+		...source.matchAll(/\bopenspec install (\d[\w.-]*)/g),
+	].map((match) => match[1]);
+	return [...new Set([...(declared ? [declared] : []), ...installed])]
+		.filter((version) => version !== expected)
+		.map((version) => `[version] ${page} usa OpenSpec "${version}" y la CI fija la "${expected}"`);
+}
+
 /** Top-level commands of the fixture that a CLI reference must mention (all but `help`). */
 export const mainCommands = (fixture: CliFixture): string[] =>
 	Object.keys(fixture.commands).filter((name) => !name.includes(' ') && name !== 'help');

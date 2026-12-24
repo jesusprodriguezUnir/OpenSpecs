@@ -1,8 +1,9 @@
 ---
 title: "Glosario"
+seoTitle: "Glosario de OpenSpec y spec-driven development"
 description: "Glosario de OpenSpec y del desarrollo guiado por specs: spec, change, delta spec, archive, spec-anchored, verja, MCP y más, cada uno con ancla estable."
-openspecVersion: "2.3.0"
-lastReviewed: 2026-12-06
+openspecVersion: "2.4.2"
+lastReviewed: 2026-12-24
 sidebar:
   order: 4
 ---
@@ -33,7 +34,7 @@ Carpeta en `openspec/changes/<nombre>/` con una propuesta de cambio: proposal, d
 
 ### Delta spec
 
-Fragmento de spec dentro de un change que marca requisitos como ADDED, MODIFIED o REMOVED respecto a la spec principal.
+Fragmento de spec dentro de un change que marca requisitos como ADDED, MODIFIED, REMOVED o RENAMED respecto a la spec principal.
 
 ### Proposal
 
@@ -69,7 +70,11 @@ Lista local y con nombre de carpetas (por ejemplo, un repositorio de código y u
 
 ### Lifecycle action
 
-Acción reutilizable definida bajo `lifecycle` en `openspec/config.yaml` (en modo `auto` o `suggest`) que se dispara en un punto de control del flujo de OpenSpec y puede inspeccionarse con `openspec lifecycle actions`.
+Instrucción con nombre definida en `lifecycle.actions` de `openspec/config.yaml` y asociada a un punto de control en `lifecycle.triggers` (en modo `auto` o `suggest`). La sigue el agente, no OpenSpec, y se inspecciona con `openspec lifecycle actions`.
+
+### Preset
+
+Configuración de OpenSpec (schema, contexto, reglas y acciones) que varios proyectos enlazan con `openspec preset add` para trabajar igual. Disponible desde la 2.4. Ver [config.yaml](/guias/configuracion/).
 
 ## Gobierno del cambio
 

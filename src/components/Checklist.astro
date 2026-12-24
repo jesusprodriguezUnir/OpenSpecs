@@ -1,0 +1,12 @@
+---
+/**
+ * Wraps a GFM task list so every checkbox gets an accessible name: the item text becomes its label.
+ * Done at build time; no client JavaScript.
+ */
+const ITEM = /(<li class="task-list-item">)\s*(<input\b[^>]*>)([\s\S]*?)<\/li>/g;
+const source = await Astro.slots.render('default');
+const html = source.replace(ITEM, '$1<label>$2$3</label></li>');
+if (html === source) throw new Error('[Checklist] no hay ninguna lista de comprobación (`- [ ]`) que etiquetar');
+---
+
+<Fragment set:html={html} />

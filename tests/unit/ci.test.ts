@@ -21,8 +21,14 @@ describe('calidad: workflow de CI', () => {
 
 	test('Scenario: Versión de OpenSpec fijada', () => {
 		expect(ci).toMatch(/OPENSPEC_VERSION: \d+\.\d+\.\d+\s/);
-		expect(ci).toContain('OPENSPEC_VERSION: 2.3.0');
+		expect(ci).toContain('OPENSPEC_VERSION: 2.4.2');
 		expect(ci).not.toMatch(/openspec@latest/);
+	});
+
+	test('Scenario: Comprobación de ejemplos en la CI', () => {
+		const openspec = job('openspec');
+		expect(openspec).toContain('@fission-ai/openspec@${{ env.OPENSPEC_VERSION }}');
+		expect(openspec).toContain('npm run examples:check');
 	});
 
 	test('Scenario: Un error de tipos falla la CI', () => {

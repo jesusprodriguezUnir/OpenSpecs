@@ -26,12 +26,14 @@ Documentación de proyecto (léela cuando el change lo requiera, no entera en ca
 - Tipos/contenido: `npx astro check`
 - Tests (cuando existan, change w02): `npm run test`, `npm run test:e2e`
 - Specs: `openspec validate --all --strict --no-interactive`
+- Ejemplos de la web contra la CLI: `npm run examples:check`
 
 ## Convenciones
 - Cero JS de cliente por defecto; cualquier isla se justifica en `design.md`.
 - Overrides de Starlight solo en `src/components/overrides/` (Head, Hero, Footer, PageTitle y PageSidebar como máximo; PageTitle añade la cabecera de metadatos y el banner de progreso de las guías, y PageSidebar la caja «Comandos de esta página»; ver ADR-0002 en `docs/proyecto/08-adr-0002-overrides.md`).
 - Imágenes en `src/assets/` con `<Image />`. Fuentes autoalojadas. Ningún tercero que ponga cookies.
 - Ejemplos de specs en la web con dominio neutro (gestión de reservas), sin datos personales.
+- Un bloque con `title="openspec/…"` es un ejemplo ejecutable y la CI lo valida; no pongas ese título a fragmentos parciales.
 - No inventes comandos ni flags de OpenSpec: compruébalos con `openspec --help` / `openspec <cmd> --help`.
 
 ## Spec-driven development (OpenSpec)

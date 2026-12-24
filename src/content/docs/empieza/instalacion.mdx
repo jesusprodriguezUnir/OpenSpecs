@@ -1,8 +1,9 @@
 ---
 title: "Instalación"
-description: "Instala OpenSpec 2.3.0 con binario autónomo o npm, inicializa un repositorio con --scope y conoce la estructura y comandos esenciales."
-openspecVersion: "2.3.0"
-lastReviewed: 2026-12-06
+seoTitle: "Cómo instalar OpenSpec en Windows, macOS y Linux"
+description: "Instala OpenSpec 2.4.2 con binario autónomo o npm, inicializa un repositorio con --scope y conoce la estructura y comandos esenciales."
+openspecVersion: "2.4.2"
+lastReviewed: 2026-12-24
 level: inicio
 sidebar:
   order: 3
@@ -14,7 +15,7 @@ import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 
 - **Git**.
 - Un **asistente de IA compatible** (por ejemplo Claude Code). OpenSpec prepara las skills para él, pero no lo incluye.
-- **Node.js 20.19.0 o superior** solo si eliges instalar la CLI vía npm (el instalador autónomo no requiere Node.js).
+- **Node.js 22.20.0 o superior** solo si eliges instalar la CLI vía npm (el instalador autónomo no requiere Node.js).
 
 ## Instalar la CLI
 
@@ -35,26 +36,26 @@ openspec --version
   </TabItem>
 </Tabs>
 
-Si ya tienes OpenSpec instalado vía npm y quieres pasar al binario autónomo, también puedes ejecutar `openspec install` (o `openspec install 2.3.0` para fijar versión).
+Si ya tienes OpenSpec instalado vía npm y quieres pasar al binario autónomo, también puedes ejecutar `openspec install` (o `openspec install 2.4.2` para fijar versión).
 
 ### Opción 2: mediante npm
 
 <Tabs syncKey="shell">
   <TabItem label="PowerShell">
 ```powershell
-npm install -g @fission-ai/openspec@2.3.0
+npm install -g @fission-ai/openspec@2.4.2
 openspec --version
 ```
   </TabItem>
   <TabItem label="bash">
 ```bash
-npm install -g @fission-ai/openspec@2.3.0
+npm install -g @fission-ai/openspec@2.4.2
 openspec --version
 ```
   </TabItem>
 </Tabs>
 
-También puedes instalarlo con pnpm, yarn, bun o nix. Esta web está escrita contra la versión **2.3.0**.
+También puedes instalarlo con pnpm, yarn, bun o nix. Esta web está escrita contra la versión **2.4.2**.
 
 La telemetría solo recoge el nombre del comando y la versión. En entornos corporativos conviene desactivarla; en CI ya se desactiva sola.
 
@@ -128,7 +129,8 @@ Opciones útiles de `init`:
 
 ```text
 MiProyecto/
-├── .claude/                     # skills de OpenSpec (con --tools claude)
+├── .agents/skills/              # skills de OpenSpec
+├── .claude/skills/              # enlaces a .agents/skills/ (con --tools claude)
 └── openspec/
     ├── config.yaml              # contexto y reglas para la IA
     ├── specs/                   # fuente de verdad, por dominio
@@ -136,7 +138,11 @@ MiProyecto/
         └── archive/             # cambios completados
 ```
 
-Con el perfil `core` y Claude Code se generan 6 skills en `.claude/skills/`. No los edites a mano: `openspec update` los regenera y los sobrescribe.
+Con el perfil `core` se generan 7 skills en `.agents/skills/`: las seis del perfil y el router `/openspec`. Con Claude Code quedan además enlazadas en `.claude/skills/`. No las edites a mano: `openspec update` las regenera y las sobrescribe.
+
+<Aside type="caution" title="Windows y enlaces simbólicos">
+Las entradas de `.claude/skills/` son enlaces simbólicos. Si haces commit de ellas, al clonar en Windows Git las descarga como ficheros de texto salvo que actives el modo de desarrollador y ejecutes `git config --global core.symlinks true` **antes** de clonar. Si el agente no encuentra las skills, `openspec update` las regenera.
+</Aside>
 
 <Tabs syncKey="shell">
   <TabItem label="PowerShell">
@@ -190,7 +196,7 @@ openspec config profile
 
 Fija el schema, inyecta contexto en los artefactos y define reglas por artefacto:
 
-```yaml
+```yaml title="openspec/config.yaml"
 schema: spec-driven
 
 context: |
@@ -216,7 +222,7 @@ rules:
 | Comando | Uso |
 |---|---|
 | `openspec init [path]` | Inicializa el repositorio |
-| `openspec update [path]` | Regenera skills y comandos tras actualizar la versión (`--force`) |
+| `openspec update [path]` | Regenera las skills tras actualizar la versión (`--dry-run`, `--force`) |
 | `openspec list` | Lista changes; con `--specs`, `--changes`, `--archived` o `--json` |
 | `openspec show [item]` | Detalle de un change o spec (`--json`, `--type`) |
 | `openspec validate [item]` | Valida estructura y formato (`--all`, `--strict`, `--json`, `--no-interactive`) |

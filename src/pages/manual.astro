@@ -278,6 +278,10 @@ const siteUrl = MANUAL_ONLINE_URL;
 		--sl-color-hairline: var(--m-line);
 		--sl-color-hairline-light: var(--m-line);
 		--sl-color-bg-inline-code: #eef1f4;
+		--sl-color-black: #fff;
+		--os-surface: #fff;
+		--os-border: var(--m-line);
+		--os-shadow-sm: none;
 		background: #fff;
 		color: var(--m-ink);
 		padding: 0 1rem 2rem;
@@ -621,6 +625,32 @@ const siteUrl = MANUAL_ONLINE_URL;
 	}
 	.manual :global(.task-list-item)::before {
 		content: '☐ ';
+	}
+
+	/* Narrow screens: wide tables scroll on their own instead of widening the page. */
+	@media screen and (max-width: 50rem) {
+		.manual {
+			overflow-x: clip;
+		}
+		.manual :global(table) {
+			display: block;
+			overflow-x: auto;
+		}
+	}
+	/* Titles carry their own rule or none; long identifiers may break, ordinary words may not. */
+	.manual :global(h2.cover-title),
+	.manual :global(h2.section-title),
+	.manual :global(#manual-indice) {
+		padding-bottom: 0;
+		border-bottom: 0;
+	}
+	.manual :global(table th),
+	.manual :global(table td) {
+		overflow-wrap: break-word;
+	}
+	/* The type filter does nothing on paper. */
+	.manual :global(.resources-filter) {
+		display: none;
 	}
 
 	/* Same (zero) side margins on every page: Chromium lays out all pages with one width, so the

@@ -15,7 +15,7 @@
 
 - Todo cambio de **comportamiento** del sitio pasa por un change (`/openspec-propose`).
 - Cambios puramente editoriales (erratas, redacción) no necesitan change: PR con etiqueta `no-spec`.
-- Actualizaciones de dependencias: change sin delta specs, archivado con `--skip-specs`.
+- Actualizaciones de dependencias: change sin delta specs, con `skip_specs: true` en su `.openspec.yaml`.
 - **Nunca** editar `openspec/specs/` a mano.
 - Idioma de los artefactos: español de España; palabras normativas (SHALL/MUST, GIVEN/WHEN/THEN, ADDED/MODIFIED/REMOVED) en inglés.
 - Specs por **dominio funcional del sitio** (`navegacion`, `contenido`, `seo`…), nunca por carpeta técnica.
@@ -34,6 +34,7 @@
 - Cada Scenario → un test (Playwright o Vitest) cuyo nombre contenga el nombre del Scenario, para que `spec-verifier` lo encuentre por búsqueda.
   - `test('Scenario: Ruta inexistente muestra 404 propia', …)`
 - La CI lo comprueba de forma determinista (`npm run scenarios:check`, job `escenarios`). Los escenarios heredados sin test están en `tests/escenarios-sin-test.json`; la lista solo puede menguar: al escribir el test de uno, se quita en el mismo commit.
+- Un bloque de código con `title="openspec/…"` es un ejemplo ejecutable: `npm run examples:check` lo valida con la CLI fijada. Los fragmentos parciales no llevan ese título.
 - Los tests E2E corren contra `astro build && astro preview`, no contra `astro dev`.
 
 ## Definition of Done

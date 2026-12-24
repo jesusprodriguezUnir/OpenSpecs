@@ -112,6 +112,21 @@
   url: https://github.com/Fission-AI/OpenSpec/tree/main/openspec
   type: oficial
   lang: en
+- id: writing-specs
+  title: Writing Specs
+  url: https://github.com/Fission-AI/OpenSpec/blob/main/docs/writing-specs.md
+  type: oficial
+  lang: en
+- id: reviewing-changes
+  title: Reviewing Changes
+  url: https://github.com/Fission-AI/OpenSpec/blob/main/docs/reviewing-changes.md
+  type: oficial
+  lang: en
+- id: team-workflow
+  title: Team Workflow
+  url: https://github.com/Fission-AI/OpenSpec/blob/main/docs/team-workflow.md
+  type: oficial
+  lang: en
 - id: discord
   title: Comunidad en Discord
   url: https://discord.gg/YctCnvvshC

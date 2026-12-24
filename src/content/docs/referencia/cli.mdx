@@ -1,8 +1,9 @@
 ---
 title: "CLI openspec"
-description: "Referencia de la CLI openspec 2.3.0 extraída de su ayuda: instalación, comandos, subcomandos y flags más usados, con variantes para PowerShell y bash."
-openspecVersion: "2.3.0"
-lastReviewed: 2026-12-06
+seoTitle: "CLI de OpenSpec: comandos y opciones"
+description: "Referencia de la CLI openspec 2.4.2 extraída de su ayuda: instalación, comandos, subcomandos y flags más usados, con variantes para PowerShell y bash."
+openspecVersion: "2.4.2"
+lastReviewed: 2026-12-24
 sidebar:
   order: 2
 ---
@@ -17,12 +18,12 @@ Cualquier comando acepta `--help`. Si esta página y tu terminal no coinciden, c
 
 ## Instalación y versión
 
-Puedes instalarla como binario autónomo (sin Node.js) con los scripts de [Instalación](/empieza/instalacion/) o mediante npm (requiere Node.js 20.19 o superior). Fija siempre la versión en lugar de usar `@latest`.
+Puedes instalarla como binario autónomo (sin Node.js) con los scripts de [Instalación](/empieza/instalacion/) o mediante npm (requiere Node.js 22.20 o superior). Fija siempre la versión en lugar de usar `@latest`.
 
 <Tabs syncKey="shell">
   <TabItem label="PowerShell">
 ```powershell title="PowerShell"
-npm install -g @fission-ai/openspec@2.3.0
+npm install -g @fission-ai/openspec@2.4.2
 openspec --version
 # Versión instalada y si hay actualización disponible
 openspec version --check
@@ -33,7 +34,7 @@ $env:OPENSPEC_TELEMETRY = "0"
   </TabItem>
   <TabItem label="bash">
 ```bash title="bash"
-npm install -g @fission-ai/openspec@2.3.0
+npm install -g @fission-ai/openspec@2.4.2
 openspec --version
 # Versión instalada y si hay actualización disponible
 openspec version --check
@@ -53,8 +54,9 @@ Opciones globales: `--no-color` desactiva el color de la salida y `-h` / `--help
 | Comando | Qué hace |
 |---|---|
 | `openspec init [ruta]` | Inicializa OpenSpec en el proyecto. Usa `--scope project` para no escribir en las carpetas globales de skills. `--tools claude` evita el asistente interactivo; `--language` fija el idioma de los artefactos nuevos; `--profile core` o `custom`; `--force` limpia ficheros legacy. |
-| `openspec update [ruta]` | Regenera los ficheros de instrucciones (comandos y skills) tras subir de versión. `--force` los regenera aunque estén al día. |
+| `openspec update [ruta]` | Regenera las skills tras subir de versión. `--dry-run` muestra qué cambiaría y `--force` las regenera aunque estén al día. |
 | `openspec config` | Configuración global: `path`, `list`, `get`, `set`, `unset`, `reset`, `edit` y `profile`. |
+| `openspec preset` | Configuración compartida entre proyectos (desde 2.4): `add` enlaza un preset, `update` lo mueve a su último commit y `extract` lo crea a partir de un proyecto. |
 | `openspec install [version]` | Instala la CLI autónoma de OpenSpec, que funciona sin Node.js. Sin `[version]`, instala la última versión publicada. |
 | `openspec completion` | Autocompletado de la shell: `generate`, `install` y `uninstall`. |
 | `openspec version` | Versión instalada; con `--check` comprueba si hay actualización. |
@@ -70,7 +72,7 @@ Opciones globales: `--no-color` desactiva el color de la salida y `-h` / `--help
 | `openspec view` | Dashboard interactivo de specs y changes. |
 | `openspec status` | Estado de los artefactos de un change (`--change <id>`) o de todos (`--all`). |
 | `openspec validate [elemento]` | Valida changes y specs: `--all`, `--changes`, `--specs`, `--strict`, `--json`, `--no-interactive`. |
-| `openspec archive [change]` | Fusiona las delta specs en `openspec/specs/` y mueve el change a `archive/`. `--skip-specs` para cambios sin comportamiento; `-y` / `--yes` sin confirmaciones. |
+| `openspec archive [change]` | Fusiona las delta specs en `openspec/specs/` y mueve el change a `archive/`. `--skip-specs` omite las specs en ese archivado; `-y` / `--yes` sin confirmaciones. |
 | `openspec change` | Subcomandos `show`, `list` y `validate` sobre changes (`openspec change list` está obsoleto: usa `openspec list`). |
 | `openspec spec` | Subcomandos `show`, `list` y `validate` sobre specs. |
 
@@ -90,7 +92,7 @@ Opciones globales: `--no-color` desactiva el color de la salida y `-h` / `--help
 |---|---|
 | `openspec doctor` | Salud de las relaciones en la raíz OpenSpec resuelta. |
 | `openspec context` | Contexto de trabajo de la raíz resuelta. |
-| `openspec store` | Stores: repositorios OpenSpec independientes registrados en la máquina (`setup`, `register`, `unregister`, `remove`, `list`, `doctor`). Muchos comandos aceptan `--store <id>`. |
+| `openspec store` | Stores: repositorios OpenSpec independientes registrados en la máquina (`setup`, `register`, `unregister`, `remove`, `list`, `doctor`) y sus copias por worktree (`bind`, `unbind`). Muchos comandos aceptan `--store <id>`. |
 | `openspec workset` | Vistas de trabajo personales y locales: `create`, `list`, `open`, `remove`. |
 
 ## Uso diario
@@ -134,9 +136,7 @@ En un repositorio recién inicializado devuelve «No items found to validate.» 
 
 ## Refactor sin cambio de comportamiento
 
-```bash
-openspec archive refactor-repositorio-reservas --skip-specs
-```
+Declara `skip_specs: true` en el `.openspec.yaml` del change; así pasa la validación estricta y se archiva sin flags. Está explicado en la [receta de refactor](/guias/recetas/#receta-5-refactor-sin-cambio-de-comportamiento).
 
 ## Siguiente paso
 

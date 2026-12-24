@@ -1,8 +1,9 @@
 ---
 title: "config.yaml y schemas personalizados"
-description: "Cómo ajustar OpenSpec 2.3.0 con config.yaml (schema, context, rules, operations, lifecycle y store), worksets y schemas personalizados."
-openspecVersion: "2.3.0"
-lastReviewed: 2026-12-06
+seoTitle: "config.yaml de OpenSpec: contexto, reglas y presets"
+description: "Cómo ajustar OpenSpec 2.4.2 con config.yaml (context, rules, operations y lifecycle), presets compartidos, stores, worksets y schemas propios."
+openspecVersion: "2.4.2"
+lastReviewed: 2026-12-24
 level: avanzado
 sidebar:
   order: 5
@@ -32,46 +33,63 @@ rules:
 
 operations:
   apply:
-    guidance: |
-      Ejecuta los tests del módulo afectado tras cada tarea.
+    guidance:
+      - Ejecuta los tests del módulo afectado tras cada tarea.
   archive:
-    guidance: |
-      Comprueba que openspec validate --all --strict pasa antes de archivar.
+    guidance:
+      - Comprueba que openspec validate --all --strict pasa antes de archivar.
 ```
 
 - **`schema`**: el flujo de artefactos que se usa por defecto (`spec-driven` es el estándar).
 - **`context`**: se aplica a **todos** los artefactos. Incluye solo restricciones que el agente no puede deducir leyendo el código; repetir lo obvio solo gasta contexto.
 - **`rules.<artefacto>`**: reglas específicas de un artefacto (`proposal`, `specs`, `design`, `tasks`).
-- **`operations`**: orientación para la ejecución de apply y archive.
-- **`lifecycle`** *(nuevo en 2.3.0)*: acciones reutilizables asociadas a puntos de control del flujo.
+- **`operations`**: orientación para la ejecución de apply y archive. `guidance` es una lista, igual que las reglas.
+- **`lifecycle`** *(desde 2.3.0)*: acciones reutilizables asociadas a puntos de control del flujo.
+- **`skillsScope`**: lo escribe `openspec init --scope project` para que `openspec update` no vuelva a preguntar. Haz commit de esa línea.
 - **`store`** *(beta)*: identificador de un repositorio independiente de planificación al que apunta el proyecto.
 
-<Aside>
-`operations.apply.guidance` y `operations.archive.guidance` separan las instrucciones de ejecución de las reglas de cada artefacto.
+<Aside type="caution" title="Errores que no avisan">
+OpenSpec **ignora** las reglas mal formadas y sigue adelante: solo deja un aviso en la salida de `openspec instructions`. Los dos fallos habituales son escribir `guidance` como texto en lugar de lista y dejar sin comillas una regla que contiene `: `, porque YAML la lee como clave y valor. Compruébalo con `openspec instructions proposal --change <change>`.
 </Aside>
 
-## Lifecycle Actions (OpenSpec 2.3.0)
+## Lifecycle Actions
 
-Desde OpenSpec 2.3.0, puedes extender el flujo del agente con **Lifecycle Actions**: acciones discretas y reutilizables que se disparan en puntos de control concretos del ciclo de vida de un change (antes o después de crear, implementar o archivar). Son opcionales y se configuran bajo la clave `lifecycle` en `openspec/config.yaml`.
+Desde OpenSpec 2.3.0, puedes extender el flujo del agente con **Lifecycle Actions**: instrucciones con nombre que el agente recibe en puntos de control concretos de un change. Son opcionales y se configuran bajo la clave `lifecycle` en `openspec/config.yaml`, en dos partes: `actions` define qué hacer y `triggers`, cuándo.
 
-Cada acción define su modo de ejecución:
+| Punto de control (`on`) | Cuándo ocurre |
+|---|---|
+| `change.create.before` / `change.create.completed` | Antes de crear el change / nada más crearlo, antes de escribir los artefactos |
+| `change.apply.before` / `change.apply.completed` | Antes de tocar código / al completar las tareas |
+| `change.archive.before` / `change.archive.completed` | Antes de fusionar las specs / tras mover el change a `archive/` |
+| `custom.<nombre>` | Cuando lo invoque una skill o un script propio |
+
+Cada trigger define su modo de ejecución:
 
 - **`auto`**: el agente la ejecuta automáticamente al alcanzar el punto de control.
 - **`suggest`**: el agente propone ejecutarla y espera confirmación antes de actuar.
 
 ```yaml title="openspec/config.yaml"
 lifecycle:
-  before-apply:
-    - name: mover-ticket-en-curso
-      mode: suggest
-      instruction: |
-        Si el change referencia un ticket en Jira o GitHub Issues, propone moverlo a "En curso".
-  after-archive:
-    - name: borrador-notas-version
-      mode: suggest
-      instruction: |
+  actions:
+    enlazar-ticket:
+      title: Enlazar la propuesta en el ticket
+      instructions: |
+        Si proposal.md referencia un ticket, propone comentar en él el enlace a la PR.
+        No cambies su estado.
+    borrador-notas-version:
+      title: Borrador de notas de versión
+      instructions: |
         Propone redactar una entrada breve para las notas de versión a partir de proposal.md.
+  triggers:
+    - on: change.apply.before
+      action: enlazar-ticket
+      mode: suggest
+    - on: change.archive.completed
+      action: borrador-notas-version
+      mode: suggest
 ```
+
+OpenSpec no ejecuta nada por su cuenta: solo entrega las instrucciones y es el agente quien las sigue. Por eso una *lifecycle action* **no sustituye a la CI**.
 
 Para inspeccionar qué acciones están configuradas sin ejecutar nada:
 
@@ -79,28 +97,47 @@ Para inspeccionar qué acciones están configuradas sin ejecutar nada:
   <TabItem label="PowerShell">
 ```powershell title="PowerShell"
 openspec lifecycle actions
-openspec lifecycle actions --at after-archive --json
+openspec lifecycle actions --at change.archive.completed --json
 ```
   </TabItem>
   <TabItem label="bash">
 ```bash title="bash"
 openspec lifecycle actions
-openspec lifecycle actions --at after-archive --json
+openspec lifecycle actions --at change.archive.completed --json
 ```
   </TabItem>
 </Tabs>
+
+## Presets: la misma configuración en varios repositorios
+
+Desde la 2.4, un **preset** reúne schema, `context`, `rules`, `operations` y `lifecycle` en un repositorio o una carpeta y se enlaza desde cada proyecto. Encaja cuando el piloto ya funciona y quieres extender las mismas reglas a más equipos.
+
+```bash title="PowerShell o bash"
+# Convertir la configuración de este proyecto en un preset
+openspec preset extract equipo-reservas ../presets
+# Subir ../presets a un repositorio y enlazarlo desde cada proyecto
+openspec preset add equipo-reservas https://github.com/mi-equipo/presets
+# Más adelante, mover el enlace al último commit de ese repositorio
+openspec preset update
+```
+
+Enlázalo siempre desde un repositorio: un preset enlazado por ruta local solo funciona en tu máquina.
+
+<Aside type="caution" title="Actualiza antes todos los puestos">
+Las versiones anteriores a la 2.4 ignoran el enlace al preset **sin avisar**, así que esa persona trabajaría sin las reglas del equipo. Actualiza OpenSpec en todos los puestos y en la CI antes de enlazar el primero.
+</Aside>
 
 ## Trabajo multi-repo con Stores y Worksets (beta)
 
 Cuando un cambio afecta a varios repositorios (por ejemplo, una API de reservas y su cliente web), puedes separar la planificación en un repositorio dedicado llamado **store** y abrirlo junto al código mediante un **workset**.
 
 - En el repositorio de código, `openspec/config.yaml` declara `store: <id>` para apuntar al store registrado en tu máquina.
-- **`openspec store`** gestiona los stores (`setup`, `register`, `unregister`, `list`, `doctor`).
+- **`openspec store`** gestiona los stores (`setup`, `register`, `unregister`, `remove`, `list`, `doctor`) y, desde la 2.4, enlaza copias independientes por worktree (`bind`, `unbind`).
 - **`openspec workset`** guarda listas locales de carpetas (`create`, `list`, `open`, `remove`) y genera un `.code-workspace` temporal para que tu editor y el agente vean código y specs a la vez.
 - **`openspec doctor`** y **`openspec context`** comprueban la salud de las relaciones y muestran el contexto resuelto del proyecto y su store.
 
 <Aside type="caution" title="Superficie en beta">
-Tanto `openspec store` como `openspec workset` siguen en fase beta en OpenSpec 2.3.0. Revisa `openspec store --help` y `openspec workset --help` al actualizar de versión.
+Tanto `openspec store` como `openspec workset` siguen en fase beta en OpenSpec 2.4.2. Revisa `openspec store --help` y `openspec workset --help` al actualizar de versión.
 </Aside>
 
 ## CLAUDE.md o config.yaml

@@ -58,6 +58,7 @@ export const collections = {
         lastReviewed: z.coerce.date().optional(),
         level: z.enum(['inicio', 'intermedio', 'avanzado']).optional(),
         duration: z.number().int().positive().optional(), // minutos
+        seoTitle: z.string().min(10).max(60).optional(), // <title> y og:title si el título visible es corto
       }),
     }),
   }),

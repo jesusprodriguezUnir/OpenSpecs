@@ -6,8 +6,8 @@ Publicada en <https://openspec-ochre.vercel.app> · Manual en PDF: [`/manual-ope
 
 ## Requisitos
 
-- Node.js ≥ 22.12 (Astro 7)
-- OpenSpec CLI 2.2.0 (la misma que fija la CI): `npm i -g @fission-ai/openspec@2.2.0`
+- Node.js ≥ 22.20 (Astro 7 y OpenSpec CLI)
+- OpenSpec CLI 2.4.2 (la misma que fija la CI; requiere Node.js ≥ 22.20): `npm i -g @fission-ai/openspec@2.4.2`
 - Claude Code
 - Opcional: [lychee](https://github.com/lycheeverse/lychee) para `npm run links`
 
@@ -27,6 +27,7 @@ Publicada en <https://openspec-ochre.vercel.app> · Manual en PDF: [`/manual-ope
 | `npm run snapshot:openspec` | Regenera la fixture de `openspec --help` en `tests/fixtures/` |
 | `npm run manual:pdf` | Regenera `public/manual-openspec.pdf` y su hash |
 | `npm run manual:check` | Falla si el PDF no corresponde al contenido actual |
+| `npm run examples:check` | Valida con la CLI los ejemplos de OpenSpec publicados en la web |
 | `openspec validate --all --strict --no-interactive` | Valida specs y changes |
 | `npm run scenarios:check` | Cada Scenario de `openspec/specs/` tiene un test (línea base en `tests/escenarios-sin-test.json`) |
 
@@ -57,7 +58,7 @@ Detalles en [`docs/proyecto/05-convenciones.md`](docs/proyecto/05-convenciones.m
 
 ## CI
 
-[`.github/workflows/ci.yml`](.github/workflows/ci.yml) ejecuta jobs independientes y bloqueantes: validación de specs (`openspec validate --strict`), cobertura de escenarios, `astro check` + build + `manual:check`, tests unitarios, E2E/a11y y enlaces internos sobre `dist/`. Vercel despliega un preview por PR.
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) ejecuta jobs independientes y bloqueantes: validación de specs y de los ejemplos publicados (`openspec validate --strict`, `examples:check`), cobertura de escenarios, `astro check` + build + `manual:check`, tests unitarios, E2E/a11y y enlaces internos sobre `dist/`. Vercel despliega un preview por PR.
 
 ## Estructura
 
@@ -79,4 +80,4 @@ Detalles en [`docs/proyecto/05-convenciones.md`](docs/proyecto/05-convenciones.m
 
 ## Estado
 
-Changes abiertos en `openspec/changes/`: `w11-legal-y-analitica` (falta activar Web Analytics en Vercel), `w18-rediseno-visual` y `w16-caso-completo-reservas` (sin empezar). El resto está archivado en `openspec/changes/archive/`.
+Changes abiertos en `openspec/changes/`: `w11-legal-y-analitica` (falta activar Web Analytics en Vercel), `w18-rediseno-visual` `w16-caso-completo-reservas` (sin empezar), `chore-actualizar-dependencias` (verificación final) y `w21-mejora-integral`. El resto está archivado en `openspec/changes/archive/`.

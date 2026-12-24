@@ -1,8 +1,8 @@
 ---
 title: "Migrar de OpenSpec 1.x a 2.x"
 description: "Pasa un proyecto de OpenSpec 1.x a 2.x: tabla de equivalencias de comandos, openspec update con dry-run y qué se borra y qué se conserva."
-openspecVersion: "2.3.0"
-lastReviewed: 2026-12-06
+openspecVersion: "2.4.2"
+lastReviewed: 2026-12-24
 level: intermedio
 sidebar:
   order: 6
@@ -45,7 +45,7 @@ Actualiza la CLI fijando la versión, y después refresca los ficheros generados
   <TabItem label="PowerShell">
 
 ```powershell
-npm install -g @fission-ai/openspec@2.3.0
+npm install -g @fission-ai/openspec@2.4.2
 openspec --version
 openspec update --dry-run
 openspec update
@@ -55,7 +55,7 @@ openspec update
   <TabItem label="bash">
 
 ```bash
-npm install -g @fission-ai/openspec@2.3.0
+npm install -g @fission-ai/openspec@2.4.2
 openspec --version
 openspec update --dry-run
 openspec update
@@ -64,8 +64,8 @@ openspec update
   </TabItem>
 </Tabs>
 
-<Aside type="caution">
-En nuestras pruebas con 2.x, `openspec update` también escribió en las carpetas de skills globales (`~/.claude/skills` y `~/.agents/skills`), aunque se ejecutara dentro del proyecto. Revisa la salida de `--dry-run` antes de ejecutar la versión real y comprueba las carpetas globales después.
+<Aside>
+La 2.x con npm necesita **Node.js 22.20 o superior**. Desde la 2.3, `openspec update` ya no toca las skills globales (`~/.agents/skills`) cuando el proyecto tiene las suyas; para actualizar las globales, ejecútalo fuera del proyecto. La 2.4 pregunta antes de descartar cambios que hayas hecho en ellas.
 </Aside>
 
 ## Qué cambia y qué no
