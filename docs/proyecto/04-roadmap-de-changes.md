@@ -23,7 +23,7 @@ Backlog ordenado del proyecto. **Cada fila es un change de OpenSpec** (= una ram
 | 08 | `w08-referencia-y-recursos` | feature + contenido | contenido, busqueda | 03 | archivado |
 | 09 | `w09-como-se-hizo` | feature | showcase | 03 | archivado |
 | 10 | `w10-seo-avanzado` | feature | seo | 04 | archivado |
-| 11 | `w11-legal-y-analitica` | feature | legal | 01 | abierto (falta activar Web Analytics en Vercel) |
+| 11 | `w11-legal-y-analitica` | feature | legal | 01 | abierto (listo para archivar; la analítica se retiró en w21) |
 | 12 | `w12-despliegue-vercel` | feature | despliegue | 02 | archivado |
 | 13 | `w13-rediseno-landing` | feature | landing | — | archivado |
 | 14 | `w14-manual-pdf` | feature | calidad, contenido | — | archivado |

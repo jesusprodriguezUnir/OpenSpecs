@@ -33,15 +33,6 @@ export default defineConfig({
 				Footer: './src/components/overrides/Footer.astro',
 				PageSidebar: './src/components/overrides/PageSidebar.astro',
 			},
-			// Vercel Web Analytics, same origin and cookieless (w11).
-			head: [
-				{
-					tag: 'script',
-					content:
-						'window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };',
-				},
-				{ tag: 'script', attrs: { defer: true, src: '/_vercel/insights/script.js' } },
-			],
 			routeMiddleware: './src/route-middleware.ts',
 			customCss: ['./src/styles/custom.css'],
 			sidebar: [

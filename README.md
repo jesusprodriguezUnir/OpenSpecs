@@ -80,4 +80,4 @@ Detalles en [`docs/proyecto/05-convenciones.md`](docs/proyecto/05-convenciones.m
 
 ## Estado
 
-Changes abiertos en `openspec/changes/`: `w11-legal-y-analitica` (falta activar Web Analytics en Vercel), `w18-rediseno-visual` `w16-caso-completo-reservas` (sin empezar), `chore-actualizar-dependencias` (verificación final) y `w21-mejora-integral`. El resto está archivado en `openspec/changes/archive/`.
+Changes abiertos en `openspec/changes/`: `w11-legal-y-analitica` (listo para archivar), `w18-rediseno-visual`, `w16-caso-completo-reservas` (sin empezar), `chore-actualizar-dependencias` (verificación final) y `w21-mejora-integral`. El resto está archivado en `openspec/changes/archive/`.

@@ -30,6 +30,7 @@
 - [x] 6.1 `Checklist.astro`, manual en tema oscuro y desbordamientos en móvil; tests de los cinco escenarios de «Accesibilidad de todas las páginas publicadas»
 - [x] 6.2 Resúmenes de «Cómo se hizo» con formato; tests `Scenario: Código y negrita interpretados` y `Scenario: HTML del resumen escapado`
 - [x] 6.3 Subrayado de encabezados partidos, degradado del hero y espacio ausente en la portada
+- [x] 6.4 Retirar el script de Vercel Web Analytics y actualizar la política de privacidad, sus tests y `w11-legal-y-analitica`
 
 ## 7. Dependencias y documentación
 

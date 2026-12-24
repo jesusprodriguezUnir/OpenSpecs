@@ -23,13 +23,13 @@ La auditoría encontró además defectos visibles (Markdown sin interpretar en �
 - **Consumo por agentes**: `/llms.txt` y `/llms-full.txt`, generados desde las mismas páginas.
 - **Navegación**: enlace para proponer cambios en cada página y enlace al repositorio en la cabecera.
 - **Accesibilidad y aspecto**: axe sobre todas las páginas publicadas en ambos temas y corrección de lo detectado, incluido `/manual/`, ilegible en parte con el tema oscuro (contraste 1,15:1).
+- **Sin analítica**: se retira el script de Vercel Web Analytics, que respondía 404 en producción, y se corrige la política de privacidad. El requisito vive en `w11-legal-y-analitica`, aún abierto, y se actualiza allí.
 - **Dependencias**: Astro 7.5.3, Starlight 0.43.4 y `@astrojs/sitemap` 3.7.8.
 
 ## Fuera de alcance
 
-- Los changes abiertos `w11-legal-y-analitica`, `w16-caso-completo-reservas`, `w18-rediseno-visual` y `chore-actualizar-dependencias`.
+- Los changes abiertos `w16-caso-completo-reservas`, `w18-rediseno-visual` y `chore-actualizar-dependencias`.
 - `docs/openspec-kb/` (histórico) y las skills de OpenSpec versionadas en el repositorio (`openspec update` se hace aparte).
-- Activar Web Analytics en Vercel (tarea 5.1 de w11): hoy `/_vercel/insights/script.js` responde 404 en producción.
 - Dominio propio, versión en inglés y páginas nuevas en el sidebar.
 
 ## Capabilities
@@ -50,9 +50,8 @@ _(Ninguna.)_
 
 - **Código**: `src/lib/`, `src/route-middleware.ts`, `src/pages/llms*.txt.ts`, `src/styles/custom.css`, `astro.config.mjs`, `scripts/doc-examples.mjs`, `.github/workflows/ci.yml`.
 - **Contenido**: las 23 guías y páginas de referencia, `src/data/resources.yaml` y el manual PDF.
-- **JavaScript de cliente, terceros y almacenamiento (LSSI-CE/RGPD)**: no añade scripts, terceros, cookies ni almacenamiento. El enlace a GitHub es un enlace normal. Sin impacto.
+- **JavaScript de cliente, terceros y almacenamiento (LSSI-CE/RGPD)**: no añade scripts, terceros, cookies ni almacenamiento, y retira el único script de medición. El enlace a GitHub es un enlace normal. Sin impacto.
 
 ## Preguntas abiertas
 
-- ¿Se activa Web Analytics o se retira el script? Mientras siga en 404, la política de privacidad describe una analítica que no funciona.
 - El recorrido «Equipo» está marcado como recomendado en la portada, aunque quien llega sin conocer OpenSpec necesita «Inicio». Es una decisión previa (w18) y no se toca.
